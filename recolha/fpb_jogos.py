@@ -1,0 +1,213 @@
+"""Lê o calendário e os resultados do Atlético CP (clube 41) na FPB e grava app/data/jogos.json.
+Uso: python3 fpb_jogos.py  (corre de novo para atualizar)"""
+import json, re, html, subprocess, datetime, pathlib, sys, time, os
+AQUI = pathlib.Path(__file__).resolve().parent
+APP = pathlib.Path(os.environ.get('APP_DIR') or (AQUI.parent / 'app')).resolve()  # no GitHub, a app está na raiz do repositório
+SAIDA = APP / 'data' / 'jogos.json'
+EPOCA = '2026/2027'
+UA = 'Mozilla/5.0'
+MESES = {'JAN':1,'FEV':2,'MAR':3,'ABR':4,'MAI':5,'JUN':6,'JUL':7,'AGO':8,'SET':9,'OUT':10,'NOV':11,'DEZ':12}
+
+def get(url, params=None):
+    cmd = ['curl', '-sL', '-A', UA, '--max-time', '60']
+    if params:
+        cmd += ['-G', url] + sum([['--data-urlencode', f'{k}={v}'] for k, v in params], [])
+    else:
+        cmd += [url]
+    return subprocess.run(cmd, capture_output=True, text=True, check=True).stdout
+
+def limpa(t):
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t))).strip()
+
+def parse(bloco):
+    jogos = []
+    for dia in re.split(r'<!-- DAY ROW\s*-->', bloco)[1:]:
+        m = re.search(r'<h3 class="date">\s*([^<]+?)\s*</h3>', dia)
+        data = None
+        if m:
+            p = m.group(1).split()
+            if len(p) == 3 and p[1] in MESES:
+                data = f'{int(p[2]):04d}-{MESES[p[1]]:02d}-{int(p[0]):02d}'
+        for g in re.findall(r'<a href="/ficha-de-jogo\?internalID=(\d+)"(.*?)</a>', dia, re.S):
+            gid, t = g
+            equipas = [limpa(x) for x in re.findall(r'<span class="sigla">(.*?)</span>', t, re.S)]
+            logos = re.findall(r'<img[^>]+src="([^"]+)"', t)
+            res = [limpa(x) for x in re.findall(r'<h3\s+class="results_text[^"]*">(.*?)</h3>', t, re.S)]
+            hora = re.search(r'<div class="hour[^"]*">\s*<h3>(.*?)</h3>', t, re.S)
+            hora = limpa(hora.group(1)) if hora else ''
+            local = re.search(r'<b>(.*?)</b>', t, re.S)
+            comp = re.search(r'<div class="competition">\s*<span>(.*?)</span>', t, re.S)
+            comp = re.sub(r'<\?.*?\?>', '', comp.group(1), flags=re.S) if comp else ''
+            j = {
+                'id': gid, 'data': data, 'hora': hora if re.match(r'^\d{1,2}H\d{2}$', hora.upper()) else None,
+                'casa': equipas[0] if equipas else '', 'fora': equipas[1] if len(equipas) > 1 else '',
+                'logoCasa': logos[0] if logos else '', 'logoFora': logos[1] if len(logos) > 1 else '',
+                'pavilhao': re.sub(r'\s*,\s*', ', ', limpa(local.group(1))) if local else '',
+                'competicao': limpa(comp),
+            }
+            if len(res) == 2 and all(x.isdigit() for x in res):
+                # 0-0 é o marcador vazio da FPB/ABL para jogos ainda por jogar
+                if int(res[0]) or int(res[1]):
+                    j['ptsCasa'], j['ptsFora'] = int(res[0]), int(res[1])
+            if j['hora']:
+                j['hora'] = j['hora'].upper().replace('H', ':')
+            jogos.append(j)
+    return jogos
+
+# Jogadores por jogo, só nas equipas de séniores (adultos, dados públicos da FPB).
+# Nos escalões de formação não se recolhem nomes: são menores.
+FORMACAO = re.compile(r'Sub|S2[13]|Mini|Juv|Cadet|Infant|Inicia', re.I)
+COLS = ['min', 'pts', 'l2', None, 'l3', None, 'll', None, 'ro', 'rd', 'tr', 'as', 'rb', 'to', 'dl', 'fc', 'fs', 'mm', 'val']
+def box_atletico(f):
+    for bloco in f.split('team-players-table-wrapper')[1:]:
+        eq = re.search(r'<h2 class="label">(.*?)</h2>', bloco, re.S)
+        if not eq or 'Atl' not in eq.group(1) or 'Portugal' not in eq.group(1):
+            continue
+        tabs = re.findall(r'<table.*?</table>', bloco, re.S)
+        if len(tabs) < 2:
+            return []
+        nomes = [(limpa(n), limpa(a), 'is-starter' in cls) for cls, n, a in re.findall(r'<tr class="player-row([^"]*)">\s*<td>(.*?)</td>.*?<a [^>]*>(.*?)</a>', tabs[0], re.S)]
+        linhas = [[limpa(c) for c in re.findall(r'<td>(.*?)</td>', r, re.S)] for r in re.findall(r'<tr class="player-row">(.*?)</tr>', tabs[1], re.S)]
+        out = []
+        for (num, nome, tit), cel in zip(nomes, linhas):
+            j = {'n': int(num) if num.isdigit() else None, 'nome': nome.title() if nome.isupper() else nome, 'tit': tit}
+            for k, v in zip(COLS, cel):
+                if not k:
+                    continue
+                if k == 'min':
+                    m = re.match(r'(\d+):(\d+)', v); j[k] = round(int(m.group(1)) + int(m.group(2)) / 60, 1) if m else 0
+                elif k in ('l2', 'l3', 'll'):
+                    m = re.match(r'(\d+)/(\d+)', v); j[k] = [int(m.group(1)), int(m.group(2))] if m else [0, 0]
+                else:
+                    try: j[k] = float(v) if '.' in v else int(v)
+                    except ValueError: j[k] = 0
+            out.append(j)
+        return out
+    return []
+
+# Páginas de equipa na FPB (só séniores). A equipa B não tem página com plantel conhecida.
+EQUIPAS_FPB = {'sen': '63118'}
+def chave(n):
+    return re.sub(r'\s+', ' ', n).strip().lower()
+def plantel_fpb(eid):
+    f = get(f"https://www.fpb.pt/equipa/equipa_{eid}")
+    jog = {}
+    for nome, pos, num in re.findall(r'roster__player__header__heading">(.*?)</h2>\s*<div class="roster__player__header_position">(.*?)</div>\s*<div class="roster__player__header_jnumber">(.*?)<div', f, re.S):
+        nome = limpa(nome); nome = nome.title() if nome.isupper() else nome
+        num = limpa(num)
+        p = limpa(pos).title().replace(' / ', '/')
+        jog.setdefault(chave(nome), {'nome': nome, 'n': int(num) if num.isdigit() else None, 'pos': p})
+    # estatísticas da época: JOGADOR TJ J5 MIN PTS L2C L2T L2% L3C L3T L3% LLC LLT LL% RO RD TR AS RB PB DL FC FS +/- VAL
+    tab = f.split('ROSTER / PLANTEL')[0]
+    for linha in re.findall(r'<tr class="player-row appear-animation">(.*?)</tr>', tab, re.S):
+        cel = [limpa(c) for c in re.findall(r'<td[^>]*>(.*?)</td>', linha, re.S)]
+        if len(cel) < 25:
+            continue
+        nome = cel[0].title() if cel[0].isupper() else cel[0]
+        num = lambda v: float(v) if '.' in v else int(v or 0)
+        j = jog.setdefault(chave(nome), {'nome': nome, 'n': None, 'pos': ''})
+        st = {'j': num(cel[1]), 'min': num(cel[3]), 'pts': num(cel[4]), 'tr': num(cel[16]), 'as': num(cel[17]), 'rb': num(cel[18]), 'val': num(cel[24])}
+        if 'st' in j:
+            j['st'] = {k: j['st'][k] + st[k] for k in st}
+        else:
+            j['st'] = st
+    return list(jog.values())
+
+def main():
+    res = get(f'https://www.fpb.pt/resultados/clube_41/?clube=41&epoca={EPOCA}')
+    i = res.find('my-loadmore-target')
+    jogos = parse(res[i:])
+    hoje = datetime.date.today().strftime('%Y/%m/%d')
+    cal = json.loads(get('https://www.fpb.pt/wp-admin/admin-ajax.php', [
+        ('action', 'get_more_days'), ('epoca', EPOCA), ('clube', '41'),
+        ('period[time_option]', 'loadmore'), ('period[from_date]', hoje), ('period[to_date]', '2027/07/31')]))
+    r = cal['result']
+    jogos += parse(''.join(r) if isinstance(r, list) else r)
+    vistos, unicos = set(), []
+    for j in jogos:
+        if j['id'] in vistos:
+            continue
+        vistos.add(j['id']); unicos.append(j)
+    unicos.sort(key=lambda j: (j['data'] or '9999', j['hora'] or ''))
+    cache_p = AQUI / 'cache_periodos.json'
+    cache = json.loads(cache_p.read_text()) if cache_p.exists() else {}
+    for j in unicos:
+        if 'ptsCasa' not in j:
+            continue
+        if j['id'] not in cache:
+            f = get(f"https://www.fpb.pt/ficha-de-jogo?internalID={j['id']}")
+            t = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '|', re.sub(r'<script.*?</script>|<style.*?</style>', '', f, flags=re.S))))
+            t = re.sub(r'(\|\s*)+', '|', t)
+            per = [[int(a), int(b)] for a, b in re.findall(r'\|\s*(?:Q\d|P\d|OT\d?)\s*\|\s*(\d+)\s*\|\s*-\s*\|\s*(\d+)', t)]
+            fase = re.search(r'Liga Betclic Feminina\|\s*([^|]{2,40}?)\s*\d*\s*\|\s*\d{1,2} [A-Z]{3} \d{4}', t)
+            cache[j['id']] = {'periodos': per, 'fase': fase.group(1).strip() if fase else ''}
+            time.sleep(0.4)
+        j.update(cache[j['id']])
+    cache_p.write_text(json.dumps(cache))
+    cache_b = AQUI / 'cache_fichas.json'
+    boxes = json.loads(cache_b.read_text()) if cache_b.exists() else {}
+    for j in unicos:
+        if 'ptsCasa' not in j or FORMACAO.search(j['competicao']):
+            continue
+        if j['id'] not in boxes or not boxes[j['id']]:
+            boxes[j['id']] = box_atletico(get(f"https://www.fpb.pt/ficha-de-jogo?internalID={j['id']}"))
+            time.sleep(0.4)
+        if boxes[j['id']]:
+            j['box'] = boxes[j['id']]
+    cache_b.write_text(json.dumps(boxes, ensure_ascii=False))
+    planteis = {}
+    for eq, eid in EQUIPAS_FPB.items():
+        lista = plantel_fpb(eid)
+        # número em falta: o último usado nas fichas de jogo
+        for j in sorted(unicos, key=lambda x: x['data'] or ''):
+            for b in j.get('box', []):
+                for p in lista:
+                    if p['n'] is None and chave(p['nome']) == chave(b['nome']) and b['n'] is not None:
+                        p['n'] = b['n']
+        planteis[eq] = lista
+    # Equipa B (2.ª Divisão) e Sub-21 (Esperanças): a FPB só dá nomes soltos, sem números.
+    # Podem incluir menores, por isso nada se publica: ficam como sugestão para o delegado,
+    # já encurtados para nome próprio + inicial do apelido.
+    def curto(n):
+        t = [w for w in re.split(r'\s+', n.strip()) if w]
+        return (t[0].capitalize() + (' ' + t[-1][0].upper() + '.' if len(t) > 1 else '')) if t else ''
+    nomes_b = sorted({curto(p['nome']) for p in plantel_fpb('63613') if p.get('st')} - {''})
+    sugestoes = {'b': nomes_b, 's21': nomes_b}
+    SAIDA.parent.mkdir(parents=True, exist_ok=True)
+    SAIDA.write_text(json.dumps({'atualizado': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), 'epoca': EPOCA, 'jogos': unicos, 'planteis': planteis, 'sugestoes': sugestoes}, ensure_ascii=False, indent=1))
+    print(len(unicos), 'jogos;', sum('ptsCasa' in j for j in unicos), 'com resultado →', SAIDA)
+
+if __name__ == '__main__':
+    main()
+
+# ---- emblemas como data URI e ficheiro JS para a app (abre sem servidor) ----
+def gerar_js():
+    import base64, hashlib
+    d = json.loads(SAIDA.read_text())
+    pasta = AQUI / 'cache_logos'; pasta.mkdir(exist_ok=True)
+    logos = {}
+    for j in d['jogos']:
+        for k in ('logoCasa', 'logoFora'):
+            u = j[k]
+            if not u: continue
+            h = hashlib.md5(u.encode()).hexdigest()[:10]
+            f = pasta / (h + '.png')
+            if not f.exists():
+                subprocess.run(['curl', '-sL', '-A', UA, '--max-time', '30', '-o', str(f), u])
+            if f.exists() and f.stat().st_size > 100:
+                try:
+                    from PIL import Image
+                    im = Image.open(f).convert('RGBA'); im.thumbnail((160, 160)); im = im.quantize(colors=96, method=Image.FASTOCTREE).convert('RGBA') if False else im
+                    p2 = pasta / (h + '_s.webp'); im.save(p2, 'WEBP', quality=88); f = p2
+                except Exception:
+                    pass
+                logos[h] = ('data:image/webp;base64,' if f.suffix == '.webp' else 'data:image/png;base64,') + base64.b64encode(f.read_bytes()).decode()
+            j[k] = h if h in logos else ''
+    emb = APP / 'img' / 'emblema.png'
+    logos['emblema'] = 'data:image/png;base64,' + base64.b64encode(emb.read_bytes()).decode()
+    js = APP / 'data' / 'jogos.js'
+    js.write_text('window.DADOS=' + json.dumps(d, ensure_ascii=False) + ';\nwindow.LOGOS=' + json.dumps(logos) + ';\n')
+    print('jogos.js', round(js.stat().st_size / 1024), 'KB,', len(logos), 'emblemas')
+
+if __name__ == '__main__':
+    gerar_js()
