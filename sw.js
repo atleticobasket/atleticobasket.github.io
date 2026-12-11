@@ -1,5 +1,5 @@
 /* Funciona sem rede com a última versão guardada; os dados vêm sempre frescos quando há rede. */
-const V = 'acp-20261211154410';
+const V = 'acp-20261211155644';
 const BASE = ['./', 'index.html', 'app.js', 'fb.js', 'manifest.webmanifest', 'img/emblema.png', 'icons/icon-192.png', 'icons/apple-touch-icon.png', 'data/jogos.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(BASE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

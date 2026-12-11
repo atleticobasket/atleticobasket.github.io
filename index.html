@@ -174,8 +174,9 @@ select,input[type=text],input[type=number],input[type=date],input[type=time]{wid
         <div class="f" id="fGame"><label for="sGame" data-en="Game">Jogo</label><select id="sGame"></select></div>
         <div class="f" id="fPlayer" hidden>
           <input type="hidden" id="pNome">
-          <div class="two"><div id="fDe"><label for="pDe" data-en="Player">Jogador</label><select id="pDe"></select></div><div><label for="pNum" data-en="Number">Número</label><input type="number" id="pNum" min="0" max="99" placeholder="7"></div></div>
-          <p class="hint" id="semPlantel" hidden data-en="Names come from the roster. Once the club adds this team’s roster, names show up here.">Os nomes vêm do plantel. Quando o delegado preencher o plantel desta equipa, os nomes aparecem aqui.</p>
+          <div class="two"><div id="fDe"><label for="pDe" data-en="Player">Jogador</label><select id="pDe"></select><input type="text" id="pEsc" maxlength="16" autocomplete="off" autocapitalize="words" placeholder="Primeiro nome" data-en-ph="First name" hidden></div><div><label for="pNum" data-en="Number">Número</label><input type="number" id="pNum" min="0" max="99" placeholder="7"></div></div>
+          <p class="hint" id="semPlantel" hidden data-en="This team’s roster isn’t in yet: type just the first name or nickname.">O plantel desta equipa ainda não está na app: escreve só o primeiro nome ou a alcunha.</p>
+          <p class="hint" id="nomeMau" hidden style="color:var(--r);font-weight:700" data-en="That name can’t be used.">Esse nome não pode ser usado.</p>
           <div class="two" style="margin-top:10px"><div><label for="pPos" data-en="Position">Posição</label><select id="pPos"><option value="" data-en="No position">Sem posição</option><option value="Base" data-en="Guard">Base</option><option value="Extremo" data-en="Forward">Extremo</option><option value="Poste" data-en="Center">Poste</option><option value="Extremo-poste" data-en="Power forward">Extremo-poste</option></select></div><div><label for="pPts" data-en="Points in the game (optional)">Pontos no jogo (opcional)</label><input type="number" id="pPts" min="0" max="99"></div></div>
           
         </div>
@@ -220,9 +221,9 @@ select,input[type=text],input[type=number],input[type=date],input[type=time]{wid
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>window.FB_CONFIG={"apiKey": "AIzaSyAy_btZouc1LoJfKCpEQdpLTV-HgkDjxIc", "authDomain": "atletico-basket.firebaseapp.com", "projectId": "atletico-basket", "storageBucket": "atletico-basket.firebasestorage.app", "messagingSenderId": "578437153656", "appId": "1:578437153656:web:86a0dfced7338e6fa27e8d"};</script>
-<script src="fb.js?v=20261211154410"></script>
+<script src="fb.js?v=20261211155644"></script>
 <script src="data/jogos.js"></script>
-<script src="app.js?v=20261211154410"></script>
+<script src="app.js?v=20261211155644"></script>
 <script>if('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js'));</script>
 </body>
 </html>

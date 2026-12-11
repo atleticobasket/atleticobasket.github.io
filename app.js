@@ -265,8 +265,14 @@ function opcoesJogo() {
   $('fGame').hidden = !m.jogo;
   $('fPlayer').hidden = S.modelo !== 'jogador';
   const pl = plantelDe(S.eq).lista;
-  if ($('pNome').value && !pl.some(j => j.nome === $('pNome').value)) $('pNome').value = '';
-  $('semPlantel').hidden = !!pl.length;
+  // Equipas sem plantel na app (formação): escreve-se o nome, com o filtro de palavrões.
+  const livre = !pl.length;
+  $('pDe').hidden = livre; $('pEsc').hidden = !livre;
+  $('pEsc').placeholder = t('Primeiro nome', 'First name');
+  if (livre) $('pNome').value = palavrao($('pEsc').value) ? '' : $('pEsc').value.trim();
+  else if ($('pNome').value && !pl.some(j => j.nome === $('pNome').value)) $('pNome').value = '';
+  $('semPlantel').hidden = !livre;
+  $('nomeMau').hidden = !(livre && palavrao($('pEsc').value));
   $('pDe').innerHTML = `<option value="">${t('Sem nome (só o número)', 'No name (number only)')}</option>` + pl.map((j, i) => `<option value="${i}" ${j.nome === $('pNome').value ? 'selected' : ''}>${j.n != null ? '#' + j.n + ' ' : ''}${esc(j.nome)}</option>`).join('');
   if (!m.jogo) return;
   let lista = m.jogo === 'futuro' ? futuros(S.eq) : jogados(S.eq).filter(g => !g.atribuido).reverse();
@@ -746,6 +752,7 @@ $('foto').addEventListener('change', e => {
   const im = new Image(); im.onload = () => { largarFundo(); S.foto = im; renderStudio(); }; im.src = url;
 });
 $('semFoto').addEventListener('click', () => { if (gravando) return; largarFundo(); renderStudio(); });
+$('pEsc').addEventListener('input', e => { const v = e.target.value.trim(), mau = palavrao(v); $('nomeMau').hidden = !mau; $('pNome').value = mau ? '' : v; desenhar(); });
 $('pDe').addEventListener('change', e => { const j = e.target.value === '' ? null : plantelDe(S.eq).lista[+e.target.value]; if (j) porJogador(j); else $('pNome').value = ''; desenhar(); });
 ['pNum', 'pPos', 'pPts'].forEach(id => $(id).addEventListener('input', desenhar));
 $('sMsg').addEventListener('change', desenhar);
