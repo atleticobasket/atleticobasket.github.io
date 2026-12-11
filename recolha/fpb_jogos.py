@@ -173,6 +173,13 @@ def main():
         return (t[0].capitalize() + (' ' + t[-1][0].upper() + '.' if len(t) > 1 else '')) if t else ''
     nomes_b = sorted({curto(p['nome']) for p in plantel_fpb('63613') if p.get('st')} - {''})
     sugestoes = {'b': nomes_b, 's21': nomes_b}
+    # No dia do jogo a FPB troca a hora por outra coisa (ao vivo, etc.): guarda a hora que já se conhecia.
+    if SAIDA.exists():
+        try:
+            antes = {j['id']: j.get('hora') for j in json.loads(SAIDA.read_text()).get('jogos', [])}
+            for j in unicos:
+                if not j.get('hora') and antes.get(j['id']): j['hora'] = antes[j['id']]
+        except Exception: pass
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
     SAIDA.write_text(json.dumps({'atualizado': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), 'epoca': EPOCA, 'jogos': unicos, 'planteis': planteis, 'sugestoes': sugestoes}, ensure_ascii=False, indent=1))
     print(len(unicos), 'jogos;', sum('ptsCasa' in j for j in unicos), 'com resultado →', SAIDA)
