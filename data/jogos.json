@@ -1,0 +1,5272 @@
+{
+ "atualizado": "2026-12-11 15:49",
+ "epoca": "2026/2027",
+ "jogos": [
+  {
+   "id": "418417",
+   "data": "2026-09-26",
+   "hora": null,
+   "casa": "Seixal Clube 1925",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/old_uploads/CLU/CLU_3254_LOGO.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão Sede Seixal, Seixal",
+   "competicao": "43ª Seixalíada"
+  },
+  {
+   "id": "419847",
+   "data": "2026-09-27",
+   "hora": null,
+   "casa": "Atlético Clube Portugal",
+   "fora": "Carnide Clube",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/old_uploads/CLU/CLU_106_LOGO.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Torneios de Apresentação - Sub-18 Masculinos",
+   "ptsCasa": 99,
+   "ptsFora": 48,
+   "periodos": [
+    [
+     17,
+     14
+    ],
+    [
+     27,
+     11
+    ],
+    [
+     24,
+     9
+    ],
+    [
+     31,
+     14
+    ]
+   ],
+   "fase": "Apresentação - Atlético"
+  },
+  {
+   "id": "419848",
+   "data": "2026-09-27",
+   "hora": null,
+   "casa": "Atlético Clube Portugal B",
+   "fora": "Real Clube Vale Cavala",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_2941732013783.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Torneios de Apresentação",
+   "ptsCasa": 77,
+   "ptsFora": 70,
+   "periodos": [
+    [
+     24,
+     14
+    ],
+    [
+     21,
+     20
+    ],
+    [
+     20,
+     9
+    ],
+    [
+     12,
+     27
+    ]
+   ],
+   "fase": "Apresentação - Atlético S23"
+  },
+  {
+   "id": "419849",
+   "data": "2026-09-27",
+   "hora": null,
+   "casa": "Atlético Clube Portugal",
+   "fora": "Academia do Lumiar",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9531736592313.jpg",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Torneios de Apresentação",
+   "ptsCasa": 70,
+   "ptsFora": 58,
+   "periodos": [
+    [
+     16,
+     7
+    ],
+    [
+     13,
+     16
+    ],
+    [
+     24,
+     11
+    ],
+    [
+     17,
+     24
+    ]
+   ],
+   "fase": "Apresentação - Atlético"
+  },
+  {
+   "id": "419964",
+   "data": "2026-10-03",
+   "hora": null,
+   "casa": "Atlético Clube Portugal",
+   "fora": "Basket de Loures-B",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_33191683490955.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Distrital Sub 14 Masculinos",
+   "ptsCasa": 20,
+   "ptsFora": 69,
+   "periodos": [
+    [
+     6,
+     18
+    ],
+    [
+     0,
+     23
+    ],
+    [
+     8,
+     16
+    ],
+    [
+     6,
+     12
+    ]
+   ],
+   "fase": "1ª Fase - F1G5-B"
+  },
+  {
+   "id": "419917",
+   "data": "2026-10-04",
+   "hora": null,
+   "casa": "Atlético Clube Portugal",
+   "fora": "PAC-D / Artwear",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_34861671486563.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Distrital Sub 16 Masculinos",
+   "ptsCasa": 55,
+   "ptsFora": 63,
+   "periodos": [
+    [
+     8,
+     15
+    ],
+    [
+     15,
+     16
+    ],
+    [
+     12,
+     19
+    ],
+    [
+     20,
+     13
+    ]
+   ],
+   "fase": "1ª Fase - F1G5-A"
+  },
+  {
+   "id": "416161",
+   "data": "2026-10-10",
+   "hora": null,
+   "casa": "Atlético Clube Portugal B",
+   "fora": "Salesianos Lisboa",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Salesianos_de_Lisboa1602680462.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "2ª Divisão Masculina",
+   "ptsCasa": 76,
+   "ptsFora": 82,
+   "periodos": [
+    [
+     21,
+     20
+    ],
+    [
+     21,
+     24
+    ],
+    [
+     17,
+     24
+    ],
+    [
+     17,
+     14
+    ]
+   ],
+   "fase": "1ª Fase - Série D"
+  },
+  {
+   "id": "419480",
+   "data": "2026-10-10",
+   "hora": null,
+   "casa": "PAC-C / 11 Auto",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_34861671486563.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão Jesus Correia, Paço de Arcos",
+   "competicao": "Campeonato Distrital Sub 18 Masculinos",
+   "ptsCasa": 20,
+   "ptsFora": 0,
+   "periodos": [
+    [
+     14,
+     0
+    ],
+    [
+     17,
+     0
+    ],
+    [
+     19,
+     0
+    ],
+    [
+     25,
+     0
+    ]
+   ],
+   "fase": "1ª Fase - F1G4-A"
+  },
+  {
+   "id": "419921",
+   "data": "2026-10-11",
+   "hora": null,
+   "casa": "Salesianos Lisboa",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Salesianos_de_Lisboa1602680462.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Colégio Salesiano de Lisboa-O.S.J., Lisboa",
+   "competicao": "Campeonato Distrital Sub 16 Masculinos",
+   "ptsCasa": 68,
+   "ptsFora": 58,
+   "periodos": [
+    [
+     24,
+     14
+    ],
+    [
+     16,
+     10
+    ],
+    [
+     15,
+     19
+    ],
+    [
+     13,
+     15
+    ]
+   ],
+   "fase": "1ª Fase - F1G5-A"
+  },
+  {
+   "id": "419967",
+   "data": "2026-10-11",
+   "hora": null,
+   "casa": "SIMECQ",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_991737484055.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão Carlos Alberto Carvalho, Cruz Quebrada",
+   "competicao": "Campeonato Distrital Sub 14 Masculinos",
+   "ptsCasa": 66,
+   "ptsFora": 30,
+   "periodos": [
+    [
+     11,
+     12
+    ],
+    [
+     18,
+     6
+    ],
+    [
+     19,
+     6
+    ],
+    [
+     18,
+     6
+    ]
+   ],
+   "fase": "1ª Fase - F1G5-B"
+  },
+  {
+   "id": "421386",
+   "data": "2026-10-15",
+   "hora": null,
+   "casa": "Sporting CP",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1691784559051.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão Escola Sec.Lumiar, Lisboa",
+   "competicao": "Campeonato Manuel Campos (Sub21Masculino)",
+   "ptsCasa": 82,
+   "ptsFora": 40,
+   "periodos": [
+    [
+     30,
+     5
+    ],
+    [
+     23,
+     8
+    ],
+    [
+     9,
+     15
+    ],
+    [
+     20,
+     12
+    ]
+   ],
+   "fase": "1ª Fase - F1G1"
+  },
+  {
+   "id": "419968",
+   "data": "2026-10-17",
+   "hora": null,
+   "casa": "Atlético Clube Portugal",
+   "fora": "União Mira Sintra",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_36281675351494.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Distrital Sub 14 Masculinos",
+   "ptsCasa": 27,
+   "ptsFora": 139,
+   "periodos": [
+    [
+     4,
+     39
+    ],
+    [
+     12,
+     28
+    ],
+    [
+     3,
+     40
+    ],
+    [
+     8,
+     32
+    ]
+   ],
+   "fase": "1ª Fase - F1G5-B"
+  },
+  {
+   "id": "419481",
+   "data": "2026-10-17",
+   "hora": null,
+   "casa": "Atlético Clube Portugal",
+   "fora": "Clube Basket Queluz-B",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_8661710322416.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Distrital Sub 18 Masculinos",
+   "ptsCasa": 83,
+   "ptsFora": 43,
+   "periodos": [
+    [
+     24,
+     9
+    ],
+    [
+     23,
+     11
+    ],
+    [
+     20,
+     15
+    ],
+    [
+     16,
+     8
+    ]
+   ],
+   "fase": "1ª Fase - F1G4-A"
+  },
+  {
+   "id": "414576",
+   "data": "2026-10-17",
+   "hora": null,
+   "casa": "União de Leiria",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_4401736171274.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão do Lis - Cortes, Cortes",
+   "competicao": "1ª Divisão Masculina",
+   "ptsCasa": 57,
+   "ptsFora": 79,
+   "periodos": [
+    [
+     13,
+     13
+    ],
+    [
+     9,
+     24
+    ],
+    [
+     21,
+     24
+    ],
+    [
+     14,
+     18
+    ]
+   ],
+   "fase": "1ª Fase - Série C",
+   "box": [
+    {
+     "n": 0,
+     "nome": "Pedro Delgado",
+     "tit": false,
+     "min": 7.7,
+     "pts": 5,
+     "l2": [
+      1,
+      2
+     ],
+     "l3": [
+      1,
+      1
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 1,
+     "rb": 1,
+     "to": 1,
+     "dl": 0,
+     "fc": 1,
+     "fs": 0,
+     "mm": -4,
+     "val": 4.5
+    },
+    {
+     "n": 2,
+     "nome": "Martin Varela",
+     "tit": false,
+     "min": 5.3,
+     "pts": 0,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      0,
+      1
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 0,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 1,
+     "fs": 0,
+     "mm": -2,
+     "val": -1.5
+    },
+    {
+     "n": 3,
+     "nome": "João Caeiro",
+     "tit": false,
+     "min": 3.9,
+     "pts": 0,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      0,
+      0
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 0,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 2,
+     "fs": 0,
+     "mm": -3,
+     "val": -1
+    },
+    {
+     "n": 4,
+     "nome": "David Almeida",
+     "tit": false,
+     "min": 12.7,
+     "pts": 2,
+     "l2": [
+      1,
+      2
+     ],
+     "l3": [
+      0,
+      1
+     ],
+     "ll": [
+      0,
+      1
+     ],
+     "ro": 1,
+     "rd": 1,
+     "tr": 2,
+     "as": 2,
+     "rb": 0,
+     "to": 1,
+     "dl": 0,
+     "fc": 3,
+     "fs": 2,
+     "mm": 0,
+     "val": 2
+    },
+    {
+     "n": 5,
+     "nome": "Ricardo Oliveira",
+     "tit": false,
+     "min": 28.3,
+     "pts": 16,
+     "l2": [
+      6,
+      6
+     ],
+     "l3": [
+      1,
+      7
+     ],
+     "ll": [
+      1,
+      4
+     ],
+     "ro": 2,
+     "rd": 3,
+     "tr": 5,
+     "as": 1,
+     "rb": 3,
+     "to": 2,
+     "dl": 1,
+     "fc": 1,
+     "fs": 3,
+     "mm": 23,
+     "val": 17
+    },
+    {
+     "n": 7,
+     "nome": "Jaysen Williams",
+     "tit": true,
+     "min": 23.6,
+     "pts": 7,
+     "l2": [
+      2,
+      5
+     ],
+     "l3": [
+      0,
+      4
+     ],
+     "ll": [
+      3,
+      3
+     ],
+     "ro": 1,
+     "rd": 5,
+     "tr": 6,
+     "as": 0,
+     "rb": 1,
+     "to": 3,
+     "dl": 0,
+     "fc": 4,
+     "fs": 1,
+     "mm": 0,
+     "val": 3
+    },
+    {
+     "n": 8,
+     "nome": "Andrew Gardner",
+     "tit": true,
+     "min": 24.5,
+     "pts": 12,
+     "l2": [
+      4,
+      12
+     ],
+     "l3": [
+      0,
+      3
+     ],
+     "ll": [
+      4,
+      6
+     ],
+     "ro": 0,
+     "rd": 3,
+     "tr": 3,
+     "as": 0,
+     "rb": 3,
+     "to": 1,
+     "dl": 2,
+     "fc": 5,
+     "fs": 6,
+     "mm": 22,
+     "val": 6.5
+    },
+    {
+     "n": 9,
+     "nome": "João Alcântara",
+     "tit": false,
+     "min": 0.0,
+     "pts": 0,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      0,
+      0
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 0,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 0,
+     "fs": 0,
+     "mm": 0,
+     "val": 0
+    },
+    {
+     "n": 11,
+     "nome": "André Silva",
+     "tit": false,
+     "min": 25.9,
+     "pts": 11,
+     "l2": [
+      3,
+      6
+     ],
+     "l3": [
+      1,
+      3
+     ],
+     "ll": [
+      2,
+      4
+     ],
+     "ro": 1,
+     "rd": 2,
+     "tr": 3,
+     "as": 0,
+     "rb": 2,
+     "to": 1,
+     "dl": 0,
+     "fc": 2,
+     "fs": 2,
+     "mm": 30,
+     "val": 8.5
+    },
+    {
+     "n": 15,
+     "nome": "Martim Santos",
+     "tit": true,
+     "min": 27.3,
+     "pts": 9,
+     "l2": [
+      1,
+      1
+     ],
+     "l3": [
+      0,
+      1
+     ],
+     "ll": [
+      7,
+      11
+     ],
+     "ro": 0,
+     "rd": 6,
+     "tr": 6,
+     "as": 4,
+     "rb": 6,
+     "to": 1,
+     "dl": 0,
+     "fc": 1,
+     "fs": 5,
+     "mm": 22,
+     "val": 21
+    },
+    {
+     "n": 17,
+     "nome": "Henrique Martins",
+     "tit": true,
+     "min": 11.9,
+     "pts": 2,
+     "l2": [
+      1,
+      1
+     ],
+     "l3": [
+      0,
+      1
+     ],
+     "ll": [
+      0,
+      2
+     ],
+     "ro": 1,
+     "rd": 4,
+     "tr": 5,
+     "as": 4,
+     "rb": 1,
+     "to": 2,
+     "dl": 0,
+     "fc": 5,
+     "fs": 1,
+     "mm": -3,
+     "val": 5.5
+    },
+    {
+     "n": 20,
+     "nome": "Tomás Graciano",
+     "tit": true,
+     "min": 29.0,
+     "pts": 15,
+     "l2": [
+      5,
+      6
+     ],
+     "l3": [
+      1,
+      3
+     ],
+     "ll": [
+      2,
+      2
+     ],
+     "ro": 2,
+     "rd": 2,
+     "tr": 4,
+     "as": 0,
+     "rb": 1,
+     "to": 3,
+     "dl": 0,
+     "fc": 2,
+     "fs": 2,
+     "mm": 25,
+     "val": 15
+    }
+   ]
+  },
+  {
+   "id": "419924",
+   "data": "2026-10-18",
+   "hora": null,
+   "casa": "Salesianos Estoril",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/old_uploads/CLU/CLU_3060_LOGO.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão dos Salesianos 2, Estoril",
+   "competicao": "Campeonato Distrital Sub 16 Masculinos",
+   "ptsCasa": 64,
+   "ptsFora": 47,
+   "periodos": [
+    [
+     19,
+     10
+    ],
+    [
+     20,
+     15
+    ],
+    [
+     15,
+     5
+    ],
+    [
+     10,
+     17
+    ]
+   ],
+   "fase": "1ª Fase - F1G5-A"
+  },
+  {
+   "id": "416168",
+   "data": "2026-10-18",
+   "hora": null,
+   "casa": "Scalipus CS",
+   "fora": "Atlético Clube Portugal B",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1861736767579.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão Municipal das Manteigadas, São Sebastião - Manteigadas",
+   "competicao": "2ª Divisão Masculina",
+   "ptsCasa": 89,
+   "ptsFora": 54,
+   "periodos": [
+    [
+     30,
+     19
+    ],
+    [
+     27,
+     11
+    ],
+    [
+     15,
+     12
+    ],
+    [
+     17,
+     12
+    ]
+   ],
+   "fase": "1ª Fase - Série D"
+  },
+  {
+   "id": "421391",
+   "data": "2026-10-21",
+   "hora": null,
+   "casa": "Atlético Clube Portugal",
+   "fora": "GDEMAM",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_28431737390349.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Manuel Campos (Sub21Masculino)",
+   "ptsCasa": 76,
+   "ptsFora": 38,
+   "periodos": [
+    [
+     27,
+     9
+    ],
+    [
+     14,
+     8
+    ],
+    [
+     15,
+     13
+    ],
+    [
+     20,
+     8
+    ]
+   ],
+   "fase": "1ª Fase - F1G1"
+  },
+  {
+   "id": "419484",
+   "data": "2026-10-23",
+   "hora": null,
+   "casa": "Linces de Mafra",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_34191697063426.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Escola Básica Hélia Correia, Mafra",
+   "competicao": "Campeonato Distrital Sub 18 Masculinos",
+   "ptsCasa": 68,
+   "ptsFora": 79,
+   "periodos": [
+    [
+     24,
+     26
+    ],
+    [
+     17,
+     17
+    ],
+    [
+     14,
+     21
+    ],
+    [
+     13,
+     15
+    ]
+   ],
+   "fase": "1ª Fase - F1G4-A"
+  },
+  {
+   "id": "414582",
+   "data": "2026-10-24",
+   "hora": null,
+   "casa": "Atlético Clube Portugal",
+   "fora": "Chamusca BC",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_23021762176432.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "1ª Divisão Masculina",
+   "ptsCasa": 117,
+   "ptsFora": 69,
+   "periodos": [
+    [
+     28,
+     8
+    ],
+    [
+     24,
+     23
+    ],
+    [
+     42,
+     14
+    ],
+    [
+     23,
+     24
+    ]
+   ],
+   "fase": "1ª Fase - Série C",
+   "box": [
+    {
+     "n": 0,
+     "nome": "Pedro Delgado",
+     "tit": false,
+     "min": 5.8,
+     "pts": 0,
+     "l2": [
+      0,
+      2
+     ],
+     "l3": [
+      0,
+      1
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 1,
+     "rd": 0,
+     "tr": 1,
+     "as": 0,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 2,
+     "fs": 0,
+     "mm": -3,
+     "val": -2.5
+    },
+    {
+     "n": 1,
+     "nome": "Pedro Cristo",
+     "tit": false,
+     "min": 19.1,
+     "pts": 4,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      0,
+      0
+     ],
+     "ll": [
+      4,
+      4
+     ],
+     "ro": 0,
+     "rd": 1,
+     "tr": 1,
+     "as": 2,
+     "rb": 1,
+     "to": 1,
+     "dl": 1,
+     "fc": 4,
+     "fs": 6,
+     "mm": 20,
+     "val": 9
+    },
+    {
+     "n": 3,
+     "nome": "João Caeiro",
+     "tit": false,
+     "min": 7.5,
+     "pts": 3,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      1,
+      1
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 1,
+     "rd": 0,
+     "tr": 1,
+     "as": 1,
+     "rb": 0,
+     "to": 1,
+     "dl": 0,
+     "fc": 0,
+     "fs": 0,
+     "mm": -3,
+     "val": 4.5
+    },
+    {
+     "n": 4,
+     "nome": "David Almeida",
+     "tit": true,
+     "min": 14.9,
+     "pts": 11,
+     "l2": [
+      2,
+      3
+     ],
+     "l3": [
+      1,
+      1
+     ],
+     "ll": [
+      4,
+      5
+     ],
+     "ro": 3,
+     "rd": 4,
+     "tr": 7,
+     "as": 5,
+     "rb": 2,
+     "to": 1,
+     "dl": 0,
+     "fc": 3,
+     "fs": 3,
+     "mm": 34,
+     "val": 23.5
+    },
+    {
+     "n": 5,
+     "nome": "Ricardo Oliveira",
+     "tit": true,
+     "min": 26.9,
+     "pts": 11,
+     "l2": [
+      2,
+      6
+     ],
+     "l3": [
+      2,
+      7
+     ],
+     "ll": [
+      1,
+      2
+     ],
+     "ro": 1,
+     "rd": 2,
+     "tr": 3,
+     "as": 3,
+     "rb": 3,
+     "to": 1,
+     "dl": 0,
+     "fc": 0,
+     "fs": 1,
+     "mm": 44,
+     "val": 10
+    },
+    {
+     "n": 7,
+     "nome": "Jaysen Williams",
+     "tit": true,
+     "min": 34.4,
+     "pts": 27,
+     "l2": [
+      6,
+      12
+     ],
+     "l3": [
+      3,
+      7
+     ],
+     "ll": [
+      6,
+      6
+     ],
+     "ro": 6,
+     "rd": 10,
+     "tr": 16,
+     "as": 3,
+     "rb": 0,
+     "to": 1,
+     "dl": 1,
+     "fc": 2,
+     "fs": 3,
+     "mm": 52,
+     "val": 39.5
+    },
+    {
+     "n": 8,
+     "nome": "Andrew Gardner",
+     "tit": true,
+     "min": 31.2,
+     "pts": 41,
+     "l2": [
+      8,
+      13
+     ],
+     "l3": [
+      6,
+      9
+     ],
+     "ll": [
+      7,
+      8
+     ],
+     "ro": 1,
+     "rd": 6,
+     "tr": 7,
+     "as": 6,
+     "rb": 4,
+     "to": 1,
+     "dl": 1,
+     "fc": 2,
+     "fs": 6,
+     "mm": 49,
+     "val": 51.5
+    },
+    {
+     "n": 9,
+     "nome": "João Alcântara",
+     "tit": false,
+     "min": 6.0,
+     "pts": 2,
+     "l2": [
+      1,
+      2
+     ],
+     "l3": [
+      0,
+      1
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 2,
+     "rb": 2,
+     "to": 1,
+     "dl": 0,
+     "fc": 1,
+     "fs": 0,
+     "mm": -6,
+     "val": 2.5
+    },
+    {
+     "n": 11,
+     "nome": "André Silva",
+     "tit": false,
+     "min": 13.3,
+     "pts": 3,
+     "l2": [
+      0,
+      2
+     ],
+     "l3": [
+      1,
+      2
+     ],
+     "ll": [
+      0,
+      2
+     ],
+     "ro": 2,
+     "rd": 0,
+     "tr": 2,
+     "as": 0,
+     "rb": 2,
+     "to": 0,
+     "dl": 0,
+     "fc": 3,
+     "fs": 1,
+     "mm": 6,
+     "val": 2
+    },
+    {
+     "n": 16,
+     "nome": "Diogo Lopes",
+     "tit": false,
+     "min": 6.6,
+     "pts": 0,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      0,
+      1
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 1,
+     "tr": 1,
+     "as": 0,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 0,
+     "fs": 0,
+     "mm": -4,
+     "val": 0
+    },
+    {
+     "n": 17,
+     "nome": "Henrique Martins",
+     "tit": false,
+     "min": 16.5,
+     "pts": 3,
+     "l2": [
+      1,
+      1
+     ],
+     "l3": [
+      0,
+      1
+     ],
+     "ll": [
+      1,
+      2
+     ],
+     "ro": 1,
+     "rd": 2,
+     "tr": 3,
+     "as": 0,
+     "rb": 1,
+     "to": 1,
+     "dl": 0,
+     "fc": 1,
+     "fs": 2,
+     "mm": 9,
+     "val": 5
+    },
+    {
+     "n": 20,
+     "nome": "Tomás Graciano",
+     "tit": true,
+     "min": 17.7,
+     "pts": 12,
+     "l2": [
+      2,
+      4
+     ],
+     "l3": [
+      2,
+      4
+     ],
+     "ll": [
+      2,
+      2
+     ],
+     "ro": 0,
+     "rd": 2,
+     "tr": 2,
+     "as": 1,
+     "rb": 3,
+     "to": 1,
+     "dl": 0,
+     "fc": 0,
+     "fs": 1,
+     "mm": 42,
+     "val": 13.5
+    }
+   ]
+  },
+  {
+   "id": "416174",
+   "data": "2026-10-24",
+   "hora": null,
+   "casa": "Atlético Clube Portugal B",
+   "fora": "CD Pinhalnovense",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/old_uploads/CLU/CLU_692_LOGO.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "2ª Divisão Masculina",
+   "ptsCasa": 78,
+   "ptsFora": 73,
+   "periodos": [
+    [
+     15,
+     16
+    ],
+    [
+     24,
+     16
+    ],
+    [
+     13,
+     23
+    ],
+    [
+     26,
+     18
+    ]
+   ],
+   "fase": "1ª Fase - Série D"
+  },
+  {
+   "id": "419972",
+   "data": "2026-10-25",
+   "hora": null,
+   "casa": "Linces de Mafra-B",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_34191697063426.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Escola Básica Hélia Correia, Mafra",
+   "competicao": "Campeonato Distrital Sub 14 Masculinos",
+   "ptsCasa": 96,
+   "ptsFora": 26,
+   "periodos": [
+    [
+     28,
+     2
+    ],
+    [
+     14,
+     8
+    ],
+    [
+     27,
+     11
+    ],
+    [
+     27,
+     5
+    ]
+   ],
+   "fase": "1ª Fase - F1G5-B"
+  },
+  {
+   "id": "419927",
+   "data": "2026-10-25",
+   "hora": null,
+   "casa": "Atlético Clube Portugal",
+   "fora": "Olivais e Moscavide-B",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/3368_1678977524.jpg",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Distrital Sub 16 Masculinos",
+   "ptsCasa": 91,
+   "ptsFora": 46,
+   "periodos": [
+    [
+     22,
+     11
+    ],
+    [
+     18,
+     7
+    ],
+    [
+     20,
+     14
+    ],
+    [
+     31,
+     14
+    ]
+   ],
+   "fase": "1ª Fase - F1G5-A"
+  },
+  {
+   "id": "421395",
+   "data": "2026-10-28",
+   "hora": null,
+   "casa": "Clube Nacional Natação",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1301734460394.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pav.Domingos Fernandes - CNN, Lisboa",
+   "competicao": "Campeonato Manuel Campos (Sub21Masculino)",
+   "ptsCasa": 79,
+   "ptsFora": 82,
+   "periodos": [
+    [
+     15,
+     14
+    ],
+    [
+     19,
+     23
+    ],
+    [
+     23,
+     26
+    ],
+    [
+     15,
+     9
+    ]
+   ],
+   "fase": "1ª Fase - F1G1"
+  },
+  {
+   "id": "419930",
+   "data": "2026-10-31",
+   "hora": null,
+   "casa": "Alenquer Basket Clube",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9141793385307.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Escola Básica 2, 3 Alenquer, Alenquer",
+   "competicao": "Campeonato Distrital Sub 16 Masculinos",
+   "ptsCasa": 65,
+   "ptsFora": 71,
+   "periodos": [
+    [
+     17,
+     15
+    ],
+    [
+     18,
+     13
+    ],
+    [
+     17,
+     14
+    ],
+    [
+     11,
+     21
+    ]
+   ],
+   "fase": "1ª Fase - F1G5-A"
+  },
+  {
+   "id": "416181",
+   "data": "2026-10-31",
+   "hora": null,
+   "casa": "Fisica Torres Vedras",
+   "fora": "Atlético Clube Portugal B",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1961791903181.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão Associação Ed. Física de Torres Vedras, Torres Vedras",
+   "competicao": "2ª Divisão Masculina",
+   "ptsCasa": 89,
+   "ptsFora": 50,
+   "periodos": [
+    [
+     21,
+     16
+    ],
+    [
+     19,
+     11
+    ],
+    [
+     29,
+     8
+    ],
+    [
+     20,
+     15
+    ]
+   ],
+   "fase": "1ª Fase - Série D"
+  },
+  {
+   "id": "414584",
+   "data": "2026-11-01",
+   "hora": null,
+   "casa": "Sporting CP B",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1691784559051.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão João Rocha, Lisboa",
+   "competicao": "1ª Divisão Masculina",
+   "ptsCasa": 74,
+   "ptsFora": 93,
+   "periodos": [
+    [
+     27,
+     20
+    ],
+    [
+     14,
+     24
+    ],
+    [
+     19,
+     27
+    ],
+    [
+     14,
+     22
+    ]
+   ],
+   "fase": "1ª Fase - Série C",
+   "box": [
+    {
+     "n": 0,
+     "nome": "Pedro Delgado",
+     "tit": false,
+     "min": 4.0,
+     "pts": 0,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      0,
+      1
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 1,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 0,
+     "fs": 0,
+     "mm": 0,
+     "val": 0
+    },
+    {
+     "n": 1,
+     "nome": "Pedro Cristo",
+     "tit": false,
+     "min": 19.3,
+     "pts": 15,
+     "l2": [
+      1,
+      2
+     ],
+     "l3": [
+      2,
+      2
+     ],
+     "ll": [
+      7,
+      11
+     ],
+     "ro": 2,
+     "rd": 2,
+     "tr": 4,
+     "as": 2,
+     "rb": 0,
+     "to": 1,
+     "dl": 0,
+     "fc": 2,
+     "fs": 7,
+     "mm": 15,
+     "val": 18.5
+    },
+    {
+     "n": 3,
+     "nome": "João Caeiro",
+     "tit": false,
+     "min": 0.0,
+     "pts": 0,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      0,
+      0
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 0,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 0,
+     "fs": 0,
+     "mm": 0,
+     "val": 0
+    },
+    {
+     "n": 4,
+     "nome": "David Almeida",
+     "tit": true,
+     "min": 13.2,
+     "pts": 5,
+     "l2": [
+      1,
+      1
+     ],
+     "l3": [
+      1,
+      1
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 1,
+     "tr": 1,
+     "as": 1,
+     "rb": 0,
+     "to": 1,
+     "dl": 0,
+     "fc": 1,
+     "fs": 1,
+     "mm": 1,
+     "val": 6
+    },
+    {
+     "n": 5,
+     "nome": "Ricardo Oliveira",
+     "tit": true,
+     "min": 29.0,
+     "pts": 19,
+     "l2": [
+      8,
+      9
+     ],
+     "l3": [
+      1,
+      5
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 5,
+     "rb": 5,
+     "to": 1,
+     "dl": 0,
+     "fc": 1,
+     "fs": 2,
+     "mm": 13,
+     "val": 23.5
+    },
+    {
+     "n": 7,
+     "nome": "Jaysen Williams",
+     "tit": true,
+     "min": 23.4,
+     "pts": 16,
+     "l2": [
+      3,
+      5
+     ],
+     "l3": [
+      2,
+      4
+     ],
+     "ll": [
+      4,
+      4
+     ],
+     "ro": 1,
+     "rd": 5,
+     "tr": 6,
+     "as": 4,
+     "rb": 3,
+     "to": 3,
+     "dl": 3,
+     "fc": 2,
+     "fs": 3,
+     "mm": 6,
+     "val": 26
+    },
+    {
+     "n": 8,
+     "nome": "Andrew Gardner",
+     "tit": true,
+     "min": 26.2,
+     "pts": 11,
+     "l2": [
+      3,
+      9
+     ],
+     "l3": [
+      1,
+      3
+     ],
+     "ll": [
+      2,
+      2
+     ],
+     "ro": 2,
+     "rd": 2,
+     "tr": 4,
+     "as": 1,
+     "rb": 0,
+     "to": 1,
+     "dl": 0,
+     "fc": 1,
+     "fs": 1,
+     "mm": 3,
+     "val": 8
+    },
+    {
+     "n": 11,
+     "nome": "André Silva",
+     "tit": false,
+     "min": 26.0,
+     "pts": 9,
+     "l2": [
+      4,
+      7
+     ],
+     "l3": [
+      0,
+      1
+     ],
+     "ll": [
+      1,
+      2
+     ],
+     "ro": 3,
+     "rd": 3,
+     "tr": 6,
+     "as": 3,
+     "rb": 2,
+     "to": 0,
+     "dl": 0,
+     "fc": 2,
+     "fs": 1,
+     "mm": 18,
+     "val": 16
+    },
+    {
+     "n": 15,
+     "nome": "Martim Santos",
+     "tit": false,
+     "min": 16.5,
+     "pts": 8,
+     "l2": [
+      3,
+      6
+     ],
+     "l3": [
+      0,
+      0
+     ],
+     "ll": [
+      2,
+      2
+     ],
+     "ro": 2,
+     "rd": 2,
+     "tr": 4,
+     "as": 2,
+     "rb": 1,
+     "to": 3,
+     "dl": 0,
+     "fc": 1,
+     "fs": 2,
+     "mm": 8,
+     "val": 10.5
+    },
+    {
+     "n": 16,
+     "nome": "Diogo Lopes",
+     "tit": false,
+     "min": 4.8,
+     "pts": 0,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      0,
+      4
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 0,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 1,
+     "fs": 0,
+     "mm": 8,
+     "val": -4.5
+    },
+    {
+     "n": 17,
+     "nome": "Henrique Martins",
+     "tit": false,
+     "min": 17.1,
+     "pts": 4,
+     "l2": [
+      2,
+      2
+     ],
+     "l3": [
+      0,
+      0
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 3,
+     "rd": 4,
+     "tr": 7,
+     "as": 1,
+     "rb": 1,
+     "to": 2,
+     "dl": 0,
+     "fc": 3,
+     "fs": 1,
+     "mm": 18,
+     "val": 11.5
+    },
+    {
+     "n": 20,
+     "nome": "Tomás Graciano",
+     "tit": true,
+     "min": 20.4,
+     "pts": 6,
+     "l2": [
+      2,
+      2
+     ],
+     "l3": [
+      0,
+      3
+     ],
+     "ll": [
+      2,
+      2
+     ],
+     "ro": 0,
+     "rd": 2,
+     "tr": 2,
+     "as": 0,
+     "rb": 1,
+     "to": 1,
+     "dl": 0,
+     "fc": 3,
+     "fs": 1,
+     "mm": 5,
+     "val": 4
+    }
+   ]
+  },
+  {
+   "id": "419486",
+   "data": "2026-11-01",
+   "hora": null,
+   "casa": "Atlético Clube Portugal",
+   "fora": "NBA",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/3340_1667931919.jpg",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Distrital Sub 18 Masculinos",
+   "ptsCasa": 108,
+   "ptsFora": 27,
+   "periodos": [
+    [
+     23,
+     8
+    ],
+    [
+     35,
+     2
+    ],
+    [
+     22,
+     9
+    ],
+    [
+     28,
+     8
+    ]
+   ],
+   "fase": "1ª Fase - F1G4-A"
+  },
+  {
+   "id": "419976",
+   "data": "2026-11-01",
+   "hora": null,
+   "casa": "Atlético Clube Portugal",
+   "fora": "Belenenses-B",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/old_uploads/CLU/CLU_36_LOGO.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Distrital Sub 14 Masculinos",
+   "ptsCasa": 22,
+   "ptsFora": 92,
+   "periodos": [
+    [
+     3,
+     30
+    ],
+    [
+     9,
+     24
+    ],
+    [
+     5,
+     18
+    ],
+    [
+     5,
+     20
+    ]
+   ],
+   "fase": "1ª Fase - F1G5-B"
+  },
+  {
+   "id": "421400",
+   "data": "2026-11-05",
+   "hora": null,
+   "casa": "Atlético Clube Portugal",
+   "fora": "Basket de Loures",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_33191683490955.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Manuel Campos (Sub21Masculino)",
+   "ptsCasa": 71,
+   "ptsFora": 62,
+   "periodos": [
+    [
+     20,
+     14
+    ],
+    [
+     15,
+     15
+    ],
+    [
+     17,
+     19
+    ],
+    [
+     19,
+     14
+    ]
+   ],
+   "fase": "1ª Fase - F1G1"
+  },
+  {
+   "id": "414589",
+   "data": "2026-11-07",
+   "hora": null,
+   "casa": "Atlético Clube Portugal",
+   "fora": "Sporting Clube Marinhense",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_261700861687.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "1ª Divisão Masculina",
+   "ptsCasa": 105,
+   "ptsFora": 81,
+   "periodos": [
+    [
+     32,
+     15
+    ],
+    [
+     21,
+     22
+    ],
+    [
+     23,
+     24
+    ],
+    [
+     29,
+     20
+    ]
+   ],
+   "fase": "1ª Fase - Série C",
+   "box": [
+    {
+     "n": 0,
+     "nome": "Pedro Delgado",
+     "tit": false,
+     "min": 3.2,
+     "pts": 0,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      0,
+      0
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 1,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 0,
+     "fs": 0,
+     "mm": -4,
+     "val": 1
+    },
+    {
+     "n": 1,
+     "nome": "Pedro Cristo",
+     "tit": false,
+     "min": 11.9,
+     "pts": 8,
+     "l2": [
+      1,
+      3
+     ],
+     "l3": [
+      0,
+      1
+     ],
+     "ll": [
+      6,
+      8
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 0,
+     "rb": 1,
+     "to": 1,
+     "dl": 0,
+     "fc": 1,
+     "fs": 5,
+     "mm": -7,
+     "val": 5
+    },
+    {
+     "n": 4,
+     "nome": "David Almeida",
+     "tit": false,
+     "min": 14.3,
+     "pts": 4,
+     "l2": [
+      2,
+      2
+     ],
+     "l3": [
+      0,
+      1
+     ],
+     "ll": [
+      0,
+      2
+     ],
+     "ro": 1,
+     "rd": 2,
+     "tr": 3,
+     "as": 2,
+     "rb": 3,
+     "to": 2,
+     "dl": 0,
+     "fc": 2,
+     "fs": 3,
+     "mm": 18,
+     "val": 8
+    },
+    {
+     "n": 5,
+     "nome": "Ricardo Oliveira",
+     "tit": true,
+     "min": 28.4,
+     "pts": 12,
+     "l2": [
+      4,
+      5
+     ],
+     "l3": [
+      1,
+      4
+     ],
+     "ll": [
+      1,
+      2
+     ],
+     "ro": 1,
+     "rd": 1,
+     "tr": 2,
+     "as": 2,
+     "rb": 1,
+     "to": 1,
+     "dl": 1,
+     "fc": 3,
+     "fs": 2,
+     "mm": 8,
+     "val": 12
+    },
+    {
+     "n": 7,
+     "nome": "Jaysen Williams",
+     "tit": true,
+     "min": 35.6,
+     "pts": 21,
+     "l2": [
+      9,
+      14
+     ],
+     "l3": [
+      0,
+      5
+     ],
+     "ll": [
+      3,
+      4
+     ],
+     "ro": 9,
+     "rd": 6,
+     "tr": 15,
+     "as": 1,
+     "rb": 4,
+     "to": 3,
+     "dl": 1,
+     "fc": 2,
+     "fs": 2,
+     "mm": 15,
+     "val": 32.5
+    },
+    {
+     "n": 8,
+     "nome": "Andrew Gardner",
+     "tit": true,
+     "min": 36.6,
+     "pts": 31,
+     "l2": [
+      7,
+      9
+     ],
+     "l3": [
+      4,
+      6
+     ],
+     "ll": [
+      5,
+      7
+     ],
+     "ro": 2,
+     "rd": 3,
+     "tr": 5,
+     "as": 7,
+     "rb": 2,
+     "to": 2,
+     "dl": 2,
+     "fc": 4,
+     "fs": 5,
+     "mm": 26,
+     "val": 40.5
+    },
+    {
+     "n": 11,
+     "nome": "André Silva",
+     "tit": false,
+     "min": 18.6,
+     "pts": 6,
+     "l2": [
+      2,
+      5
+     ],
+     "l3": [
+      0,
+      1
+     ],
+     "ll": [
+      2,
+      2
+     ],
+     "ro": 1,
+     "rd": 3,
+     "tr": 4,
+     "as": 1,
+     "rb": 2,
+     "to": 2,
+     "dl": 0,
+     "fc": 2,
+     "fs": 1,
+     "mm": 29,
+     "val": 7
+    },
+    {
+     "n": 12,
+     "nome": "Gonçalo Damas",
+     "tit": false,
+     "min": 1.5,
+     "pts": 1,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      0,
+      0
+     ],
+     "ll": [
+      1,
+      2
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 0,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 0,
+     "fs": 1,
+     "mm": 5,
+     "val": 0.5
+    },
+    {
+     "n": 15,
+     "nome": "Martim Santos",
+     "tit": true,
+     "min": 21.1,
+     "pts": 9,
+     "l2": [
+      2,
+      3
+     ],
+     "l3": [
+      0,
+      3
+     ],
+     "ll": [
+      5,
+      8
+     ],
+     "ro": 1,
+     "rd": 7,
+     "tr": 8,
+     "as": 1,
+     "rb": 1,
+     "to": 1,
+     "dl": 0,
+     "fc": 1,
+     "fs": 7,
+     "mm": 8,
+     "val": 14.5
+    },
+    {
+     "n": 16,
+     "nome": "Diogo Lopes",
+     "tit": false,
+     "min": 3.5,
+     "pts": 0,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      0,
+      0
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 0,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 1,
+     "fs": 0,
+     "mm": 7,
+     "val": -0.5
+    },
+    {
+     "n": 17,
+     "nome": "Henrique Martins",
+     "tit": true,
+     "min": 8.4,
+     "pts": 0,
+     "l2": [
+      0,
+      1
+     ],
+     "l3": [
+      0,
+      0
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 1,
+     "rd": 1,
+     "tr": 2,
+     "as": 0,
+     "rb": 0,
+     "to": 1,
+     "dl": 0,
+     "fc": 2,
+     "fs": 1,
+     "mm": 0,
+     "val": 0
+    },
+    {
+     "n": 20,
+     "nome": "Tomás Graciano",
+     "tit": false,
+     "min": 16.9,
+     "pts": 13,
+     "l2": [
+      5,
+      6
+     ],
+     "l3": [
+      1,
+      3
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 4,
+     "tr": 4,
+     "as": 4,
+     "rb": 1,
+     "to": 0,
+     "dl": 0,
+     "fc": 3,
+     "fs": 0,
+     "mm": 15,
+     "val": 17.5
+    }
+   ]
+  },
+  {
+   "id": "416187",
+   "data": "2026-11-07",
+   "hora": null,
+   "casa": "Atlético Clube Portugal B",
+   "fora": "MBA ROCWORK",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9491742212006.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "2ª Divisão Masculina",
+   "ptsCasa": 54,
+   "ptsFora": 82,
+   "periodos": [
+    [
+     10,
+     15
+    ],
+    [
+     16,
+     29
+    ],
+    [
+     15,
+     19
+    ],
+    [
+     13,
+     19
+    ]
+   ],
+   "fase": "1ª Fase - Série D"
+  },
+  {
+   "id": "415655",
+   "data": "2026-11-08",
+   "hora": null,
+   "casa": "Atlético Clube Portugal",
+   "fora": "Paço de Arcos Clube",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_34861671486563.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Taça de Portugal Masculina",
+   "ptsCasa": 106,
+   "ptsFora": 57,
+   "periodos": [
+    [
+     33,
+     14
+    ],
+    [
+     25,
+     14
+    ],
+    [
+     24,
+     16
+    ],
+    [
+     24,
+     13
+    ]
+   ],
+   "fase": "1ª Fase - 2ª Eliminatoria - Zona Sul",
+   "box": [
+    {
+     "n": 1,
+     "nome": "Pedro Cristo",
+     "tit": false,
+     "min": 12.8,
+     "pts": 6,
+     "l2": [
+      1,
+      1
+     ],
+     "l3": [
+      1,
+      1
+     ],
+     "ll": [
+      1,
+      2
+     ],
+     "ro": 1,
+     "rd": 2,
+     "tr": 3,
+     "as": 2,
+     "rb": 1,
+     "to": 0,
+     "dl": 0,
+     "fc": 1,
+     "fs": 2,
+     "mm": 27,
+     "val": 12
+    },
+    {
+     "n": 3,
+     "nome": "João Caeiro",
+     "tit": false,
+     "min": 11.9,
+     "pts": 6,
+     "l2": [
+      3,
+      3
+     ],
+     "l3": [
+      0,
+      1
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 1,
+     "tr": 1,
+     "as": 0,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 1,
+     "fs": 1,
+     "mm": 2,
+     "val": 6
+    },
+    {
+     "n": 4,
+     "nome": "David Almeida",
+     "tit": false,
+     "min": 16.4,
+     "pts": 0,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      0,
+      1
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 2,
+     "tr": 2,
+     "as": 7,
+     "rb": 0,
+     "to": 1,
+     "dl": 0,
+     "fc": 3,
+     "fs": 2,
+     "mm": 24,
+     "val": 6.5
+    },
+    {
+     "n": 5,
+     "nome": "Ricardo Oliveira",
+     "tit": true,
+     "min": 23.1,
+     "pts": 5,
+     "l2": [
+      2,
+      5
+     ],
+     "l3": [
+      0,
+      6
+     ],
+     "ll": [
+      1,
+      6
+     ],
+     "ro": 4,
+     "rd": 2,
+     "tr": 6,
+     "as": 3,
+     "rb": 2,
+     "to": 1,
+     "dl": 1,
+     "fc": 1,
+     "fs": 3,
+     "mm": 21,
+     "val": 5
+    },
+    {
+     "n": 6,
+     "nome": "Jaysen Williams",
+     "tit": false,
+     "min": 8.3,
+     "pts": 4,
+     "l2": [
+      1,
+      3
+     ],
+     "l3": [
+      0,
+      1
+     ],
+     "ll": [
+      2,
+      2
+     ],
+     "ro": 3,
+     "rd": 1,
+     "tr": 4,
+     "as": 0,
+     "rb": 1,
+     "to": 1,
+     "dl": 0,
+     "fc": 1,
+     "fs": 1,
+     "mm": -5,
+     "val": 6.5
+    },
+    {
+     "n": 8,
+     "nome": "Andrew Gardner",
+     "tit": true,
+     "min": 22.5,
+     "pts": 15,
+     "l2": [
+      4,
+      10
+     ],
+     "l3": [
+      2,
+      5
+     ],
+     "ll": [
+      1,
+      2
+     ],
+     "ro": 4,
+     "rd": 9,
+     "tr": 13,
+     "as": 0,
+     "rb": 3,
+     "to": 0,
+     "dl": 0,
+     "fc": 2,
+     "fs": 2,
+     "mm": 18,
+     "val": 23
+    },
+    {
+     "n": 10,
+     "nome": "Diogo Graciano",
+     "tit": false,
+     "min": 21.9,
+     "pts": 26,
+     "l2": [
+      11,
+      12
+     ],
+     "l3": [
+      1,
+      5
+     ],
+     "ll": [
+      1,
+      2
+     ],
+     "ro": 1,
+     "rd": 9,
+     "tr": 10,
+     "as": 2,
+     "rb": 0,
+     "to": 2,
+     "dl": 3,
+     "fc": 1,
+     "fs": 1,
+     "mm": 41,
+     "val": 33.5
+    },
+    {
+     "n": 15,
+     "nome": "Martim Santos",
+     "tit": true,
+     "min": 6.7,
+     "pts": 5,
+     "l2": [
+      1,
+      1
+     ],
+     "l3": [
+      1,
+      2
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 1,
+     "tr": 1,
+     "as": 0,
+     "rb": 1,
+     "to": 0,
+     "dl": 0,
+     "fc": 1,
+     "fs": 0,
+     "mm": 4,
+     "val": 5.5
+    },
+    {
+     "n": 16,
+     "nome": "Diogo Lopes",
+     "tit": false,
+     "min": 22.8,
+     "pts": 11,
+     "l2": [
+      3,
+      4
+     ],
+     "l3": [
+      1,
+      2
+     ],
+     "ll": [
+      2,
+      3
+     ],
+     "ro": 0,
+     "rd": 3,
+     "tr": 3,
+     "as": 6,
+     "rb": 3,
+     "to": 3,
+     "dl": 0,
+     "fc": 1,
+     "fs": 2,
+     "mm": 29,
+     "val": 17.5
+    },
+    {
+     "n": 17,
+     "nome": "Henrique Martins",
+     "tit": true,
+     "min": 15.5,
+     "pts": 14,
+     "l2": [
+      1,
+      1
+     ],
+     "l3": [
+      4,
+      6
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 2,
+     "tr": 2,
+     "as": 0,
+     "rb": 0,
+     "to": 1,
+     "dl": 0,
+     "fc": 2,
+     "fs": 0,
+     "mm": 32,
+     "val": 12
+    },
+    {
+     "n": 20,
+     "nome": "Tomás Graciano",
+     "tit": false,
+     "min": 17.5,
+     "pts": 8,
+     "l2": [
+      4,
+      6
+     ],
+     "l3": [
+      0,
+      1
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 4,
+     "rd": 2,
+     "tr": 6,
+     "as": 4,
+     "rb": 0,
+     "to": 2,
+     "dl": 0,
+     "fc": 1,
+     "fs": 0,
+     "mm": 29,
+     "val": 14.5
+    }
+   ]
+  },
+  {
+   "id": "414594",
+   "data": "2026-11-14",
+   "hora": null,
+   "casa": "Eléctrico Futebol Clube",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_28391734894783.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão Municipal Ponte de Sor, Ponte de Sor",
+   "competicao": "1ª Divisão Masculina",
+   "ptsCasa": 60,
+   "ptsFora": 92,
+   "periodos": [
+    [
+     13,
+     25
+    ],
+    [
+     17,
+     22
+    ],
+    [
+     17,
+     15
+    ],
+    [
+     13,
+     30
+    ]
+   ],
+   "fase": "1ª Fase - Série C",
+   "box": [
+    {
+     "n": 1,
+     "nome": "Pedro Cristo",
+     "tit": false,
+     "min": 4.5,
+     "pts": 4,
+     "l2": [
+      1,
+      2
+     ],
+     "l3": [
+      0,
+      0
+     ],
+     "ll": [
+      2,
+      2
+     ],
+     "ro": 1,
+     "rd": 1,
+     "tr": 2,
+     "as": 0,
+     "rb": 0,
+     "to": 1,
+     "dl": 0,
+     "fc": 1,
+     "fs": 1,
+     "mm": 0,
+     "val": 4.5
+    },
+    {
+     "n": 3,
+     "nome": "João Caeiro",
+     "tit": false,
+     "min": 3.9,
+     "pts": 0,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      0,
+      0
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 1,
+     "tr": 1,
+     "as": 1,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 0,
+     "fs": 0,
+     "mm": 5,
+     "val": 2
+    },
+    {
+     "n": 4,
+     "nome": "David Almeida",
+     "tit": false,
+     "min": 17.1,
+     "pts": 2,
+     "l2": [
+      1,
+      3
+     ],
+     "l3": [
+      0,
+      0
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 4,
+     "tr": 4,
+     "as": 4,
+     "rb": 2,
+     "to": 2,
+     "dl": 0,
+     "fc": 3,
+     "fs": 2,
+     "mm": 14,
+     "val": 7.5
+    },
+    {
+     "n": 5,
+     "nome": "Ricardo Oliveira",
+     "tit": true,
+     "min": 30.3,
+     "pts": 14,
+     "l2": [
+      5,
+      8
+     ],
+     "l3": [
+      1,
+      3
+     ],
+     "ll": [
+      1,
+      2
+     ],
+     "ro": 0,
+     "rd": 1,
+     "tr": 1,
+     "as": 3,
+     "rb": 2,
+     "to": 3,
+     "dl": 0,
+     "fc": 0,
+     "fs": 1,
+     "mm": 28,
+     "val": 11.5
+    },
+    {
+     "n": 6,
+     "nome": "Martin Varela",
+     "tit": false,
+     "min": 1.5,
+     "pts": 0,
+     "l2": [
+      0,
+      1
+     ],
+     "l3": [
+      0,
+      0
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 1,
+     "rd": 1,
+     "tr": 2,
+     "as": 0,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 1,
+     "fs": 0,
+     "mm": 4,
+     "val": 1
+    },
+    {
+     "n": 7,
+     "nome": "Jaysen Williams",
+     "tit": true,
+     "min": 32.7,
+     "pts": 23,
+     "l2": [
+      4,
+      8
+     ],
+     "l3": [
+      4,
+      6
+     ],
+     "ll": [
+      3,
+      3
+     ],
+     "ro": 0,
+     "rd": 4,
+     "tr": 4,
+     "as": 0,
+     "rb": 2,
+     "to": 1,
+     "dl": 0,
+     "fc": 0,
+     "fs": 2,
+     "mm": 22,
+     "val": 23
+    },
+    {
+     "n": 8,
+     "nome": "Andrew Gardner",
+     "tit": true,
+     "min": 33.9,
+     "pts": 23,
+     "l2": [
+      8,
+      12
+     ],
+     "l3": [
+      1,
+      2
+     ],
+     "ll": [
+      4,
+      6
+     ],
+     "ro": 1,
+     "rd": 10,
+     "tr": 11,
+     "as": 2,
+     "rb": 4,
+     "to": 5,
+     "dl": 1,
+     "fc": 1,
+     "fs": 3,
+     "mm": 26,
+     "val": 30.5
+    },
+    {
+     "n": 11,
+     "nome": "André Silva",
+     "tit": true,
+     "min": 22.8,
+     "pts": 12,
+     "l2": [
+      3,
+      5
+     ],
+     "l3": [
+      2,
+      2
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 1,
+     "rb": 4,
+     "to": 2,
+     "dl": 0,
+     "fc": 3,
+     "fs": 2,
+     "mm": 27,
+     "val": 12.5
+    },
+    {
+     "n": 15,
+     "nome": "Martim Santos",
+     "tit": true,
+     "min": 21.1,
+     "pts": 7,
+     "l2": [
+      2,
+      4
+     ],
+     "l3": [
+      1,
+      3
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 3,
+     "tr": 3,
+     "as": 4,
+     "rb": 3,
+     "to": 0,
+     "dl": 0,
+     "fc": 1,
+     "fs": 2,
+     "mm": 14,
+     "val": 13.5
+    },
+    {
+     "n": 16,
+     "nome": "Diogo Lopes",
+     "tit": false,
+     "min": 3.2,
+     "pts": 0,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      0,
+      1
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 0,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 0,
+     "fs": 0,
+     "mm": -4,
+     "val": -1
+    },
+    {
+     "n": 17,
+     "nome": "Henrique Martins",
+     "tit": false,
+     "min": 10.3,
+     "pts": 0,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      0,
+      3
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 1,
+     "tr": 1,
+     "as": 0,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 1,
+     "fs": 0,
+     "mm": 12,
+     "val": -2.5
+    },
+    {
+     "n": 20,
+     "nome": "Tomás Graciano",
+     "tit": false,
+     "min": 18.9,
+     "pts": 7,
+     "l2": [
+      0,
+      1
+     ],
+     "l3": [
+      2,
+      2
+     ],
+     "ll": [
+      1,
+      2
+     ],
+     "ro": 1,
+     "rd": 2,
+     "tr": 3,
+     "as": 0,
+     "rb": 1,
+     "to": 1,
+     "dl": 0,
+     "fc": 1,
+     "fs": 1,
+     "mm": 12,
+     "val": 8.5
+    }
+   ]
+  },
+  {
+   "id": "423944",
+   "data": "2026-11-14",
+   "hora": null,
+   "casa": "Basket de Loures",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_33191683490955.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão António Feliciano Bastos, Loures",
+   "competicao": "Campeonato Distrital Sub 18 Masculinos"
+  },
+  {
+   "id": "424181",
+   "data": "2026-11-15",
+   "hora": null,
+   "casa": "Atlético Clube Portugal",
+   "fora": "Alenquer Basket Clube",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9141793385307.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Distrital Sub 16 Masculinos",
+   "ptsCasa": 37,
+   "ptsFora": 59,
+   "periodos": [
+    [
+     10,
+     9
+    ],
+    [
+     8,
+     17
+    ],
+    [
+     13,
+     19
+    ],
+    [
+     6,
+     14
+    ]
+   ],
+   "fase": "2ª Fase - F2G8"
+  },
+  {
+   "id": "416194",
+   "data": "2026-11-15",
+   "hora": null,
+   "casa": "TVDE 45/18",
+   "fora": "Atlético Clube Portugal B",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_37271753709220.jpg",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão Desportivo EB Marvila, Lisboa",
+   "competicao": "2ª Divisão Masculina",
+   "ptsCasa": 64,
+   "ptsFora": 49,
+   "periodos": [
+    [
+     16,
+     6
+    ],
+    [
+     18,
+     13
+    ],
+    [
+     22,
+     12
+    ],
+    [
+     8,
+     18
+    ]
+   ],
+   "fase": "1ª Fase - Série D"
+  },
+  {
+   "id": "425135",
+   "data": "2026-11-15",
+   "hora": null,
+   "casa": "Basket de Loures-B",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_33191683490955.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Distrital Sub 14 Masculinos",
+   "ptsCasa": 54,
+   "ptsFora": 45,
+   "periodos": [
+    [
+     14,
+     9
+    ],
+    [
+     12,
+     9
+    ],
+    [
+     15,
+     10
+    ],
+    [
+     13,
+     17
+    ]
+   ],
+   "fase": "2ª Fase - F2G8"
+  },
+  {
+   "id": "424183",
+   "data": "2026-11-21",
+   "hora": null,
+   "casa": "União Mira Sintra",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_36281675351494.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão Municipal da Serra das Minas, Rio de Mouro",
+   "competicao": "Campeonato Distrital Sub 16 Masculinos",
+   "ptsCasa": 41,
+   "ptsFora": 60,
+   "periodos": [
+    [
+     10,
+     14
+    ],
+    [
+     14,
+     15
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     10,
+     16
+    ]
+   ],
+   "fase": "2ª Fase - F2G8"
+  },
+  {
+   "id": "414595",
+   "data": "2026-11-21",
+   "hora": null,
+   "casa": "Estoril Basket",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/old_uploads/CLU/CLU_2428_LOGO.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pav.Desp. Esc.Sec.Alvide, Alvide",
+   "competicao": "1ª Divisão Masculina",
+   "ptsCasa": 53,
+   "ptsFora": 69,
+   "periodos": [
+    [
+     15,
+     23
+    ],
+    [
+     15,
+     19
+    ],
+    [
+     16,
+     11
+    ],
+    [
+     7,
+     16
+    ]
+   ],
+   "fase": "1ª Fase - Série C",
+   "box": [
+    {
+     "n": 0,
+     "nome": "Pedro Delgado",
+     "tit": false,
+     "min": 0.0,
+     "pts": 0,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      0,
+      0
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 0,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 0,
+     "fs": 0,
+     "mm": 0,
+     "val": 0
+    },
+    {
+     "n": 1,
+     "nome": "Pedro Cristo",
+     "tit": false,
+     "min": 3.0,
+     "pts": 0,
+     "l2": [
+      0,
+      1
+     ],
+     "l3": [
+      0,
+      0
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 1,
+     "rb": 0,
+     "to": 1,
+     "dl": 0,
+     "fc": 2,
+     "fs": 0,
+     "mm": -2,
+     "val": -2
+    },
+    {
+     "n": 3,
+     "nome": "João Caeiro",
+     "tit": false,
+     "min": 0.0,
+     "pts": 0,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      0,
+      0
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 0,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 0,
+     "fs": 0,
+     "mm": 0,
+     "val": 0
+    },
+    {
+     "n": 4,
+     "nome": "David Almeida",
+     "tit": false,
+     "min": 19.9,
+     "pts": 2,
+     "l2": [
+      1,
+      1
+     ],
+     "l3": [
+      0,
+      3
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 1,
+     "tr": 1,
+     "as": 2,
+     "rb": 1,
+     "to": 2,
+     "dl": 0,
+     "fc": 3,
+     "fs": 1,
+     "mm": 3,
+     "val": 0
+    },
+    {
+     "n": 5,
+     "nome": "Ricardo Oliveira",
+     "tit": true,
+     "min": 34.3,
+     "pts": 18,
+     "l2": [
+      3,
+      5
+     ],
+     "l3": [
+      4,
+      8
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 2,
+     "rd": 3,
+     "tr": 5,
+     "as": 4,
+     "rb": 1,
+     "to": 3,
+     "dl": 1,
+     "fc": 2,
+     "fs": 0,
+     "mm": 10,
+     "val": 20
+    },
+    {
+     "n": 7,
+     "nome": "Jaysen Williams",
+     "tit": true,
+     "min": 36.7,
+     "pts": 21,
+     "l2": [
+      7,
+      13
+     ],
+     "l3": [
+      2,
+      6
+     ],
+     "ll": [
+      1,
+      1
+     ],
+     "ro": 7,
+     "rd": 13,
+     "tr": 20,
+     "as": 1,
+     "rb": 4,
+     "to": 3,
+     "dl": 2,
+     "fc": 3,
+     "fs": 3,
+     "mm": 20,
+     "val": 38.5
+    },
+    {
+     "n": 8,
+     "nome": "Andrew Gardner",
+     "tit": true,
+     "min": 34.2,
+     "pts": 8,
+     "l2": [
+      2,
+      6
+     ],
+     "l3": [
+      1,
+      3
+     ],
+     "ll": [
+      1,
+      2
+     ],
+     "ro": 1,
+     "rd": 5,
+     "tr": 6,
+     "as": 4,
+     "rb": 1,
+     "to": 3,
+     "dl": 2,
+     "fc": 1,
+     "fs": 2,
+     "mm": 6,
+     "val": 12
+    },
+    {
+     "n": 9,
+     "nome": "João Alcântara",
+     "tit": false,
+     "min": 0.0,
+     "pts": 0,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      0,
+      0
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 0,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 0,
+     "fs": 0,
+     "mm": 0,
+     "val": 0
+    },
+    {
+     "n": 11,
+     "nome": "André Silva",
+     "tit": true,
+     "min": 26.6,
+     "pts": 4,
+     "l2": [
+      2,
+      4
+     ],
+     "l3": [
+      0,
+      0
+     ],
+     "ll": [
+      0,
+      2
+     ],
+     "ro": 3,
+     "rd": 3,
+     "tr": 6,
+     "as": 0,
+     "rb": 3,
+     "to": 3,
+     "dl": 1,
+     "fc": 4,
+     "fs": 3,
+     "mm": 25,
+     "val": 8
+    },
+    {
+     "n": 15,
+     "nome": "Martim Santos",
+     "tit": true,
+     "min": 32.3,
+     "pts": 14,
+     "l2": [
+      5,
+      10
+     ],
+     "l3": [
+      1,
+      3
+     ],
+     "ll": [
+      1,
+      4
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 7,
+     "rb": 5,
+     "to": 4,
+     "dl": 0,
+     "fc": 3,
+     "fs": 5,
+     "mm": 22,
+     "val": 13
+    },
+    {
+     "n": 17,
+     "nome": "Henrique Martins",
+     "tit": false,
+     "min": 4.0,
+     "pts": 0,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      0,
+      0
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 2,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 0,
+     "fs": 0,
+     "mm": -10,
+     "val": 2
+    },
+    {
+     "n": 20,
+     "nome": "Tomás Graciano",
+     "tit": false,
+     "min": 9.1,
+     "pts": 2,
+     "l2": [
+      1,
+      1
+     ],
+     "l3": [
+      0,
+      1
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 0,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 1,
+     "fs": 0,
+     "mm": 6,
+     "val": 0.5
+    }
+   ]
+  },
+  {
+   "id": "416200",
+   "data": "2026-11-21",
+   "hora": null,
+   "casa": "Atlético Clube Portugal B",
+   "fora": "Real Clube Vale Cavala",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_2941732013783.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "2ª Divisão Masculina",
+   "ptsCasa": 83,
+   "ptsFora": 82,
+   "periodos": [
+    [
+     19,
+     19
+    ],
+    [
+     14,
+     18
+    ],
+    [
+     26,
+     13
+    ],
+    [
+     24,
+     32
+    ]
+   ],
+   "fase": "1ª Fase - Série D"
+  },
+  {
+   "id": "425137",
+   "data": "2026-11-22",
+   "hora": null,
+   "casa": "Atlético Clube Portugal",
+   "fora": "Queluz-C",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1901763134433.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Distrital Sub 14 Masculinos",
+   "ptsCasa": 58,
+   "ptsFora": 40,
+   "periodos": [
+    [
+     18,
+     2
+    ],
+    [
+     9,
+     18
+    ],
+    [
+     23,
+     8
+    ],
+    [
+     8,
+     12
+    ]
+   ],
+   "fase": "2ª Fase - F2G8"
+  },
+  {
+   "id": "423951",
+   "data": "2026-11-22",
+   "hora": null,
+   "casa": "Maria Pia",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Maria_Pia_Sport_Clube1603547802.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão Municipal da Graça, Lisboa",
+   "competicao": "Campeonato Distrital Sub 18 Masculinos"
+  },
+  {
+   "id": "421413",
+   "data": "2026-11-25",
+   "hora": null,
+   "casa": "Olivais e Moscavide",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/3368_1678977524.jpg",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pav.Desp.Escola Gaspar Correia, Loures",
+   "competicao": "Campeonato Manuel Campos (Sub21Masculino)",
+   "ptsCasa": 56,
+   "ptsFora": 75,
+   "periodos": [
+    [
+     8,
+     13
+    ],
+    [
+     20,
+     24
+    ],
+    [
+     16,
+     20
+    ],
+    [
+     12,
+     18
+    ]
+   ],
+   "fase": "1ª Fase - F1G1"
+  },
+  {
+   "id": "423952",
+   "data": "2026-11-27",
+   "hora": null,
+   "casa": "Linces de Mafra",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_34191697063426.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão Municipal de Mafra, Mafra",
+   "competicao": "Campeonato Distrital Sub 18 Masculinos"
+  },
+  {
+   "id": "416207",
+   "data": "2026-11-27",
+   "hora": null,
+   "casa": "Odivelas Basket",
+   "fora": "Atlético Clube Portugal B",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_27741709196882.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão E.B.D.Dinis/Odivelas, Odivelas",
+   "competicao": "2ª Divisão Masculina",
+   "ptsCasa": 98,
+   "ptsFora": 57,
+   "periodos": [
+    [
+     17,
+     19
+    ],
+    [
+     32,
+     12
+    ],
+    [
+     28,
+     11
+    ],
+    [
+     21,
+     15
+    ]
+   ],
+   "fase": "1ª Fase - Série D"
+  },
+  {
+   "id": "414600",
+   "data": "2026-11-28",
+   "hora": null,
+   "casa": "Atlético Clube Portugal",
+   "fora": "ABA/IPCB",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/2620_1675810028.jpg",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "1ª Divisão Masculina",
+   "ptsCasa": 86,
+   "ptsFora": 71,
+   "periodos": [
+    [
+     23,
+     15
+    ],
+    [
+     19,
+     14
+    ],
+    [
+     22,
+     19
+    ],
+    [
+     22,
+     23
+    ]
+   ],
+   "fase": "1ª Fase - Série C",
+   "box": [
+    {
+     "n": 0,
+     "nome": "Pedro Delgado",
+     "tit": false,
+     "min": 2.4,
+     "pts": 0,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      0,
+      0
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 0,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 0,
+     "fs": 0,
+     "mm": 0,
+     "val": 0
+    },
+    {
+     "n": 1,
+     "nome": "Pedro Cristo",
+     "tit": false,
+     "min": 8.4,
+     "pts": 2,
+     "l2": [
+      0,
+      1
+     ],
+     "l3": [
+      0,
+      0
+     ],
+     "ll": [
+      2,
+      2
+     ],
+     "ro": 0,
+     "rd": 2,
+     "tr": 2,
+     "as": 1,
+     "rb": 0,
+     "to": 1,
+     "dl": 0,
+     "fc": 0,
+     "fs": 4,
+     "mm": 1,
+     "val": 5
+    },
+    {
+     "n": 3,
+     "nome": "João Caeiro",
+     "tit": false,
+     "min": 2.4,
+     "pts": 0,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      0,
+      0
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 0,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 1,
+     "fs": 0,
+     "mm": 2,
+     "val": -0.5
+    },
+    {
+     "n": 4,
+     "nome": "David Almeida",
+     "tit": false,
+     "min": 21.9,
+     "pts": 11,
+     "l2": [
+      2,
+      4
+     ],
+     "l3": [
+      1,
+      3
+     ],
+     "ll": [
+      4,
+      5
+     ],
+     "ro": 1,
+     "rd": 1,
+     "tr": 2,
+     "as": 4,
+     "rb": 0,
+     "to": 2,
+     "dl": 0,
+     "fc": 4,
+     "fs": 5,
+     "mm": 9,
+     "val": 11
+    },
+    {
+     "n": 5,
+     "nome": "Ricardo Oliveira",
+     "tit": true,
+     "min": 28.9,
+     "pts": 10,
+     "l2": [
+      2,
+      4
+     ],
+     "l3": [
+      2,
+      4
+     ],
+     "ll": [
+      0,
+      2
+     ],
+     "ro": 0,
+     "rd": 5,
+     "tr": 5,
+     "as": 1,
+     "rb": 1,
+     "to": 5,
+     "dl": 1,
+     "fc": 1,
+     "fs": 2,
+     "mm": 10,
+     "val": 7.5
+    },
+    {
+     "n": 6,
+     "nome": "João Félix",
+     "tit": false,
+     "min": 2.0,
+     "pts": 3,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      1,
+      2
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 0,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 1,
+     "fs": 0,
+     "mm": -2,
+     "val": 1.5
+    },
+    {
+     "n": 7,
+     "nome": "Jaysen Williams",
+     "tit": true,
+     "min": 30.1,
+     "pts": 10,
+     "l2": [
+      3,
+      8
+     ],
+     "l3": [
+      1,
+      5
+     ],
+     "ll": [
+      1,
+      1
+     ],
+     "ro": 2,
+     "rd": 5,
+     "tr": 7,
+     "as": 3,
+     "rb": 1,
+     "to": 1,
+     "dl": 2,
+     "fc": 4,
+     "fs": 0,
+     "mm": 23,
+     "val": 12
+    },
+    {
+     "n": 8,
+     "nome": "Andrew Gardner",
+     "tit": true,
+     "min": 34.5,
+     "pts": 22,
+     "l2": [
+      6,
+      12
+     ],
+     "l3": [
+      1,
+      1
+     ],
+     "ll": [
+      7,
+      9
+     ],
+     "ro": 2,
+     "rd": 13,
+     "tr": 15,
+     "as": 4,
+     "rb": 3,
+     "to": 6,
+     "dl": 5,
+     "fc": 1,
+     "fs": 7,
+     "mm": 10,
+     "val": 39
+    },
+    {
+     "n": 11,
+     "nome": "André Silva",
+     "tit": true,
+     "min": 28.5,
+     "pts": 22,
+     "l2": [
+      8,
+      11
+     ],
+     "l3": [
+      1,
+      1
+     ],
+     "ll": [
+      3,
+      3
+     ],
+     "ro": 1,
+     "rd": 2,
+     "tr": 3,
+     "as": 1,
+     "rb": 1,
+     "to": 3,
+     "dl": 0,
+     "fc": 1,
+     "fs": 2,
+     "mm": 23,
+     "val": 22
+    },
+    {
+     "n": 15,
+     "nome": "Martim Santos",
+     "tit": true,
+     "min": 16.1,
+     "pts": 2,
+     "l2": [
+      0,
+      2
+     ],
+     "l3": [
+      0,
+      0
+     ],
+     "ll": [
+      2,
+      2
+     ],
+     "ro": 0,
+     "rd": 2,
+     "tr": 2,
+     "as": 2,
+     "rb": 2,
+     "to": 2,
+     "dl": 0,
+     "fc": 1,
+     "fs": 2,
+     "mm": 4,
+     "val": 4.5
+    },
+    {
+     "n": 17,
+     "nome": "Henrique Martins",
+     "tit": false,
+     "min": 6.8,
+     "pts": 0,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      0,
+      1
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 0,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 1,
+     "fs": 0,
+     "mm": -4,
+     "val": -1.5
+    },
+    {
+     "n": 20,
+     "nome": "Tomás Graciano",
+     "tit": false,
+     "min": 18.1,
+     "pts": 4,
+     "l2": [
+      2,
+      2
+     ],
+     "l3": [
+      0,
+      0
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 1,
+     "rd": 2,
+     "tr": 3,
+     "as": 1,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 3,
+     "fs": 1,
+     "mm": -1,
+     "val": 7.5
+    }
+   ]
+  },
+  {
+   "id": "424187",
+   "data": "2026-11-29",
+   "hora": null,
+   "casa": "Atlético Clube Portugal",
+   "fora": "NBA",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/3340_1667931919.jpg",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Distrital Sub 16 Masculinos",
+   "ptsCasa": 90,
+   "ptsFora": 47,
+   "periodos": [
+    [
+     31,
+     13
+    ],
+    [
+     25,
+     14
+    ],
+    [
+     20,
+     6
+    ],
+    [
+     14,
+     14
+    ]
+   ],
+   "fase": "2ª Fase - F2G8"
+  },
+  {
+   "id": "425262",
+   "data": "2026-11-29",
+   "hora": null,
+   "casa": "Odivelas Basket",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_27741709196882.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão E.B.D.Dinis/Odivelas, Odivelas",
+   "competicao": "Taça de Portugal Masculina",
+   "ptsCasa": 76,
+   "ptsFora": 82,
+   "periodos": [
+    [
+     16,
+     18
+    ],
+    [
+     28,
+     17
+    ],
+    [
+     14,
+     21
+    ],
+    [
+     18,
+     26
+    ]
+   ],
+   "fase": "1ª Fase - 3ª Eliminatoria - Zona Sul"
+  },
+  {
+   "id": "424191",
+   "data": "2026-12-01",
+   "hora": null,
+   "casa": "Atlético Clube Portugal",
+   "fora": "Academia do Lumiar-B",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9531736592313.jpg",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Distrital Sub 16 Masculinos",
+   "ptsCasa": 69,
+   "ptsFora": 54,
+   "periodos": [
+    [
+     21,
+     15
+    ],
+    [
+     10,
+     20
+    ],
+    [
+     18,
+     9
+    ],
+    [
+     20,
+     10
+    ]
+   ],
+   "fase": "2ª Fase - F2G8"
+  },
+  {
+   "id": "416213",
+   "data": "2026-12-01",
+   "hora": null,
+   "casa": "Atlético Clube Portugal B",
+   "fora": "BAC B",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9501697630889.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "2ª Divisão Masculina",
+   "ptsCasa": 76,
+   "ptsFora": 70,
+   "periodos": [
+    [
+     21,
+     19
+    ],
+    [
+     18,
+     12
+    ],
+    [
+     21,
+     16
+    ],
+    [
+     16,
+     23
+    ]
+   ],
+   "fase": "1ª Fase - Série D"
+  },
+  {
+   "id": "421418",
+   "data": "2026-12-03",
+   "hora": null,
+   "casa": "Seixal SUPERVEDA",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/old_uploads/CLU/CLU_3254_LOGO.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão Sede Seixal, Seixal",
+   "competicao": "Campeonato Manuel Campos (Sub21Masculino)",
+   "ptsCasa": 88,
+   "ptsFora": 81,
+   "periodos": [
+    [
+     22,
+     16
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     24,
+     23
+    ],
+    [
+     22,
+     21
+    ]
+   ],
+   "fase": "1ª Fase - F1G1"
+  },
+  {
+   "id": "414604",
+   "data": "2026-12-05",
+   "hora": null,
+   "casa": "Atlético Clube Portugal",
+   "fora": "União de Leiria",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_4401736171274.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "1ª Divisão Masculina",
+   "ptsCasa": 95,
+   "ptsFora": 62,
+   "periodos": [
+    [
+     14,
+     12
+    ],
+    [
+     31,
+     15
+    ],
+    [
+     28,
+     18
+    ],
+    [
+     22,
+     17
+    ]
+   ],
+   "fase": "1ª Fase - Série C"
+  },
+  {
+   "id": "425140",
+   "data": "2026-12-06",
+   "hora": null,
+   "casa": "Salesianos Estoril",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/old_uploads/CLU/CLU_3060_LOGO.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão dos Salesianos 2, Estoril",
+   "competicao": "Campeonato Distrital Sub 14 Masculinos",
+   "ptsCasa": 79,
+   "ptsFora": 34,
+   "periodos": [
+    [
+     20,
+     10
+    ],
+    [
+     21,
+     12
+    ],
+    [
+     16,
+     4
+    ],
+    [
+     22,
+     8
+    ]
+   ],
+   "fase": "2ª Fase - F2G8"
+  },
+  {
+   "id": "424194",
+   "data": "2026-12-08",
+   "hora": null,
+   "casa": "UD Vilafranquense-B",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Uniao_Desportiva_Vilafranquense1606349522.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão Gimnodesportivo José Mario Cerejo, Vila Franca de Xira",
+   "competicao": "Campeonato Distrital Sub 16 Masculinos",
+   "ptsCasa": 40,
+   "ptsFora": 99,
+   "periodos": [
+    [
+     8,
+     19
+    ],
+    [
+     16,
+     24
+    ],
+    [
+     7,
+     29
+    ],
+    [
+     9,
+     27
+    ]
+   ],
+   "fase": "2ª Fase - F2G8"
+  },
+  {
+   "id": "416220",
+   "data": "2026-12-11",
+   "hora": null,
+   "casa": "CAB Grândola Os Javalis",
+   "fora": "Atlético Clube Portugal B",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/835_1777560241.jpg",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Complexo Desportivo Municipal José Afonso, Grândola",
+   "competicao": "2ª Divisão Masculina"
+  },
+  {
+   "id": "414610",
+   "data": "2026-12-12",
+   "hora": "14:30",
+   "casa": "Chamusca BC",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_23021762176432.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão da Escola EB 2, 3 da Chamusca, Chamusca",
+   "competicao": "1ª Divisão Masculina"
+  },
+  {
+   "id": "423963",
+   "data": "2026-12-12",
+   "hora": "18:30",
+   "casa": "SIMECQ-B",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_991737484055.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão Carlos Alberto Carvalho, Cruz Quebrada",
+   "competicao": "Campeonato Distrital Sub 18 Masculinos"
+  },
+  {
+   "id": "424196",
+   "data": "2026-12-13",
+   "hora": "09:30",
+   "casa": "Alenquer Basket Clube",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9141793385307.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Escola Básica 2, 3 Alenquer, Alenquer",
+   "competicao": "Campeonato Distrital Sub 16 Masculinos"
+  },
+  {
+   "id": "425142",
+   "data": "2026-12-13",
+   "hora": "09:30",
+   "casa": "Atlético Clube Portugal",
+   "fora": "Alenquer Basket Clube",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9141793385307.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Distrital Sub 14 Masculinos"
+  },
+  {
+   "id": "421423",
+   "data": "2026-12-17",
+   "hora": "21:30",
+   "casa": "Atlético Clube Portugal",
+   "fora": "Rio Maior Basket MVP",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/2430_1788448960.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Manuel Campos (Sub21Masculino)"
+  },
+  {
+   "id": "414612",
+   "data": "2026-12-19",
+   "hora": "18:30",
+   "casa": "Atlético Clube Portugal",
+   "fora": "Sporting CP B",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1691784559051.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "1ª Divisão Masculina"
+  },
+  {
+   "id": "425145",
+   "data": "2026-12-20",
+   "hora": "11:00",
+   "casa": "Atlético Clube Portugal",
+   "fora": "Basket de Loures-B",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_33191683490955.png",
+   "pavilhao": "Pavilhão Gimnodesportivo Escola José Cardoso Pires, ",
+   "competicao": "Campeonato Distrital Sub 14 Masculinos"
+  },
+  {
+   "id": "424198",
+   "data": "2026-12-20",
+   "hora": "11:30",
+   "casa": "Atlético Clube Portugal",
+   "fora": "União Mira Sintra",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_36281675351494.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Distrital Sub 16 Masculinos"
+  },
+  {
+   "id": "421431",
+   "data": "2027-01-06",
+   "hora": "21:30",
+   "casa": "Atlético Clube Portugal",
+   "fora": "Sporting CP",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1691784559051.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Manuel Campos (Sub21Masculino)"
+  },
+  {
+   "id": "426080",
+   "data": "2027-01-07",
+   "hora": "21:30",
+   "casa": "Sport Algés e Dafundo",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1351685627936.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão Arquiteto Gomes Pereira, Algés",
+   "competicao": "Taça de Portugal Masculina"
+  },
+  {
+   "id": "414617",
+   "data": "2027-01-09",
+   "hora": "19:00",
+   "casa": "Sporting Clube Marinhense",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_261700861687.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão da Escola E.B.2/3 Prof.Nery Capucho, Marinha Grande",
+   "competicao": "1ª Divisão Masculina"
+  },
+  {
+   "id": "425147",
+   "data": "2027-01-10",
+   "hora": "11:15",
+   "casa": "Queluz-C",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1901763134433.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão Henrique Miranda, Queluz",
+   "competicao": "Campeonato Distrital Sub 14 Masculinos"
+  },
+  {
+   "id": "424202",
+   "data": "2027-01-10",
+   "hora": "15:00",
+   "casa": "NBA",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/3340_1667931919.jpg",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão Municipal Bª Janeiro José Caeiro, Amadora",
+   "competicao": "Campeonato Distrital Sub 16 Masculinos"
+  },
+  {
+   "id": "416226",
+   "data": "2027-01-10",
+   "hora": "18:30",
+   "casa": "Atlético Clube Portugal B",
+   "fora": "Sport Algés e Dafundo",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1351685627936.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "2ª Divisão Masculina"
+  },
+  {
+   "id": "414622",
+   "data": "2027-01-16",
+   "hora": "18:30",
+   "casa": "Atlético Clube Portugal",
+   "fora": "Eléctrico Futebol Clube",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_28391734894783.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "1ª Divisão Masculina"
+  },
+  {
+   "id": "423971",
+   "data": "2027-01-17",
+   "hora": "11:30",
+   "casa": "SL Benfica-B",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1271793981707.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Escola Secundária Vergílio Ferreira, Lisboa",
+   "competicao": "Campeonato Distrital Sub 18 Masculinos"
+  },
+  {
+   "id": "424206",
+   "data": "2027-01-17",
+   "hora": "16:30",
+   "casa": "Academia do Lumiar-B",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9531736592313.jpg",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão Escola Sec.Lumiar, Lisboa",
+   "competicao": "Campeonato Distrital Sub 16 Masculinos"
+  },
+  {
+   "id": "421436",
+   "data": "2027-01-21",
+   "hora": "21:30",
+   "casa": "GDEMAM",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_28431737390349.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Escola Básica Maria Alberta Menéres, Tapada das Mercês",
+   "competicao": "Campeonato Manuel Campos (Sub21Masculino)"
+  },
+  {
+   "id": "416227",
+   "data": "2027-01-22",
+   "hora": "21:45",
+   "casa": "Salesianos Lisboa",
+   "fora": "Atlético Clube Portugal B",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Salesianos_de_Lisboa1602680462.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Colégio Salesiano de Lisboa-O.S.J., Lisboa",
+   "competicao": "2ª Divisão Masculina"
+  },
+  {
+   "id": "414623",
+   "data": "2027-01-23",
+   "hora": "18:00",
+   "casa": "Atlético Clube Portugal",
+   "fora": "Estoril Basket",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/old_uploads/CLU/CLU_2428_LOGO.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "1ª Divisão Masculina"
+  },
+  {
+   "id": "425150",
+   "data": "2027-01-24",
+   "hora": "09:30",
+   "casa": "Atlético Clube Portugal",
+   "fora": "Salesianos Estoril",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/old_uploads/CLU/CLU_3060_LOGO.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Distrital Sub 14 Masculinos"
+  },
+  {
+   "id": "424209",
+   "data": "2027-01-24",
+   "hora": "11:30",
+   "casa": "Atlético Clube Portugal",
+   "fora": "UD Vilafranquense-B",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Uniao_Desportiva_Vilafranquense1606349522.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Distrital Sub 16 Masculinos"
+  },
+  {
+   "id": "421440",
+   "data": "2027-01-28",
+   "hora": "21:30",
+   "casa": "Atlético Clube Portugal",
+   "fora": "Clube Nacional Natação",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1301734460394.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Manuel Campos (Sub21Masculino)"
+  },
+  {
+   "id": "416234",
+   "data": "2027-01-30",
+   "hora": "18:45",
+   "casa": "Atlético Clube Portugal B",
+   "fora": "Scalipus CS",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1861736767579.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "2ª Divisão Masculina"
+  },
+  {
+   "id": "425152",
+   "data": "2027-01-31",
+   "hora": "09:30",
+   "casa": "Alenquer Basket Clube",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9141793385307.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão Polidesportivo Municipal do Alenquer, Alenquer",
+   "competicao": "Campeonato Distrital Sub 14 Masculinos"
+  },
+  {
+   "id": "414628",
+   "data": "2027-01-31",
+   "hora": "18:30",
+   "casa": "ABA/IPCB",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/2620_1675810028.jpg",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão Gimnodesportivo da Escola Superior de Educação, Castelo Branco",
+   "competicao": "1ª Divisão Masculina"
+  },
+  {
+   "id": "416240",
+   "data": "2027-02-07",
+   "hora": "11:00",
+   "casa": "CD Pinhalnovense",
+   "fora": "Atlético Clube Portugal B",
+   "logoCasa": "https://sav2.fpb.pt/old_uploads/CLU/CLU_692_LOGO.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão Municipal Pinhal Novo, Pinhal Novo",
+   "competicao": "2ª Divisão Masculina"
+  },
+  {
+   "id": "421445",
+   "data": "2027-02-19",
+   "hora": "21:45",
+   "casa": "Basket de Loures",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_33191683490955.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão Gimnodesportivo Escola José Cardoso Pires, ",
+   "competicao": "Campeonato Manuel Campos (Sub21Masculino)"
+  },
+  {
+   "id": "416247",
+   "data": "2027-02-20",
+   "hora": "20:30",
+   "casa": "Atlético Clube Portugal B",
+   "fora": "Fisica Torres Vedras",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1961791903181.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "2ª Divisão Masculina"
+  },
+  {
+   "id": "421449",
+   "data": "2027-02-24",
+   "hora": "21:30",
+   "casa": "Atlético Clube Portugal",
+   "fora": "SIMECQ",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_991737484055.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Manuel Campos (Sub21Masculino)"
+  },
+  {
+   "id": "416253",
+   "data": "2027-02-27",
+   "hora": "18:30",
+   "casa": "MBA ROCWORK",
+   "fora": "Atlético Clube Portugal B",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9491742212006.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão Municipal nº 1 do Montijo, Montijo",
+   "competicao": "2ª Divisão Masculina"
+  },
+  {
+   "id": "416260",
+   "data": "2027-03-06",
+   "hora": "20:30",
+   "casa": "Atlético Clube Portugal B",
+   "fora": "TVDE 45/18",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_37271753709220.jpg",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "2ª Divisão Masculina"
+  },
+  {
+   "id": "421454",
+   "data": "2027-03-11",
+   "hora": "21:45",
+   "casa": "Queluz",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1901763134433.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão Henrique Miranda, Queluz",
+   "competicao": "Campeonato Manuel Campos (Sub21Masculino)"
+  },
+  {
+   "id": "416266",
+   "data": "2027-03-14",
+   "hora": "11:30",
+   "casa": "Real Clube Vale Cavala",
+   "fora": "Atlético Clube Portugal B",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_2941732013783.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pav Mun Charneca da Caparica, Charneca da Caparica",
+   "competicao": "2ª Divisão Masculina"
+  },
+  {
+   "id": "421458",
+   "data": "2027-03-17",
+   "hora": "21:30",
+   "casa": "Atlético Clube Portugal",
+   "fora": "Olivais e Moscavide",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/3368_1678977524.jpg",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Manuel Campos (Sub21Masculino)"
+  },
+  {
+   "id": "416273",
+   "data": "2027-03-20",
+   "hora": "20:30",
+   "casa": "Atlético Clube Portugal B",
+   "fora": "Odivelas Basket",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_27741709196882.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "2ª Divisão Masculina"
+  },
+  {
+   "id": "416279",
+   "data": "2027-04-08",
+   "hora": "21:15",
+   "casa": "BAC B",
+   "fora": "Atlético Clube Portugal B",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9501697630889.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Complexo Municipal Desportos Cidade Almada, Almada",
+   "competicao": "2ª Divisão Masculina"
+  },
+  {
+   "id": "421463",
+   "data": "2027-04-14",
+   "hora": "21:30",
+   "casa": "Atlético Clube Portugal",
+   "fora": "Seixal SUPERVEDA",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/old_uploads/CLU/CLU_3254_LOGO.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Manuel Campos (Sub21Masculino)"
+  },
+  {
+   "id": "416286",
+   "data": "2027-04-17",
+   "hora": "20:30",
+   "casa": "Atlético Clube Portugal B",
+   "fora": "CAB Grândola Os Javalis",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/835_1777560241.jpg",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "2ª Divisão Masculina"
+  },
+  {
+   "id": "421468",
+   "data": "2027-04-21",
+   "hora": "21:00",
+   "casa": "Rio Maior Basket MVP",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/2430_1788448960.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Manuel Campos (Sub21Masculino)"
+  },
+  {
+   "id": "416292",
+   "data": "2027-04-22",
+   "hora": "21:30",
+   "casa": "Sport Algés e Dafundo",
+   "fora": "Atlético Clube Portugal B",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1351685627936.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão Arquiteto Gomes Pereira, Algés",
+   "competicao": "2ª Divisão Masculina"
+  },
+  {
+   "id": "423966",
+   "data": null,
+   "hora": null,
+   "casa": "Atlético Clube Portugal",
+   "fora": "Maria Pia",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Maria_Pia_Sport_Clube1603547802.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Distrital Sub 18 Masculinos"
+  },
+  {
+   "id": "423967",
+   "data": null,
+   "hora": null,
+   "casa": "Atlético Clube Portugal",
+   "fora": "Linces de Mafra",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_34191697063426.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Distrital Sub 18 Masculinos"
+  }
+ ],
+ "planteis": {
+  "sen": [
+   {
+    "nome": "Andrew Gardner",
+    "n": 8,
+    "pos": "",
+    "st": {
+     "j": 8,
+     "min": 242,
+     "pts": 174,
+     "tr": 61,
+     "as": 26,
+     "rb": 17,
+     "val": 221.5
+    }
+   },
+   {
+    "nome": "André Silva",
+    "n": 11,
+    "pos": "Base/Extremo",
+    "st": {
+     "j": 7,
+     "min": 161,
+     "pts": 67,
+     "tr": 24,
+     "as": 6,
+     "rb": 16,
+     "val": 76
+    }
+   },
+   {
+    "nome": "David Almeida",
+    "n": 4,
+    "pos": "Base",
+    "st": {
+     "j": 8,
+     "min": 130,
+     "pts": 37,
+     "tr": 22,
+     "as": 27,
+     "rb": 8,
+     "val": 64.5
+    }
+   },
+   {
+    "nome": "Diogo Lopes",
+    "n": 16,
+    "pos": "Extremo/Poste",
+    "st": {
+     "j": 5,
+     "min": 33,
+     "pts": 14,
+     "tr": 3,
+     "as": 0,
+     "rb": 0,
+     "val": 6
+    }
+   },
+   {
+    "nome": "Gonçalo Damas",
+    "n": 12,
+    "pos": "Base/Extremo",
+    "st": {
+     "j": 1,
+     "min": 1,
+     "pts": 1,
+     "tr": 0,
+     "as": 0,
+     "rb": 0,
+     "val": 0.5
+    }
+   },
+   {
+    "nome": "Henrique Martins",
+    "n": 17,
+    "pos": "Extremo",
+    "st": {
+     "j": 8,
+     "min": 92,
+     "pts": 17,
+     "tr": 24,
+     "as": 11,
+     "rb": 3,
+     "val": 34.5
+    }
+   },
+   {
+    "nome": "Jaysen Williams",
+    "n": 7,
+    "pos": "",
+    "st": {
+     "j": 8,
+     "min": 239,
+     "pts": 140,
+     "tr": 87,
+     "as": 12,
+     "rb": 18,
+     "val": 197.5
+    }
+   },
+   {
+    "nome": "João Alcântara",
+    "n": 9,
+    "pos": "Base",
+    "st": {
+     "j": 1,
+     "min": 6,
+     "pts": 2,
+     "tr": 0,
+     "as": 2,
+     "rb": 2,
+     "val": 2.5
+    }
+   },
+   {
+    "nome": "João Caeiro",
+    "n": 3,
+    "pos": "Extremo",
+    "st": {
+     "j": 5,
+     "min": 29,
+     "pts": 9,
+     "tr": 3,
+     "as": 2,
+     "rb": 0,
+     "val": 11
+    }
+   },
+   {
+    "nome": "João Félix",
+    "n": 6,
+    "pos": "Extremo",
+    "st": {
+     "j": 2,
+     "min": 9,
+     "pts": 7,
+     "tr": 4,
+     "as": 0,
+     "rb": 1,
+     "val": 8.0
+    }
+   },
+   {
+    "nome": "Martim Santos",
+    "n": 15,
+    "pos": "Base",
+    "st": {
+     "j": 7,
+     "min": 157,
+     "pts": 60,
+     "tr": 26,
+     "as": 26,
+     "rb": 21,
+     "val": 94.5
+    }
+   },
+   {
+    "nome": "Pedro Cristo",
+    "n": 1,
+    "pos": "Base",
+    "st": {
+     "j": 7,
+     "min": 78,
+     "pts": 39,
+     "tr": 12,
+     "as": 8,
+     "rb": 3,
+     "val": 52
+    }
+   },
+   {
+    "nome": "Pedro Delgado",
+    "n": 0,
+    "pos": "Base/Extremo",
+    "st": {
+     "j": 5,
+     "min": 23,
+     "pts": 5,
+     "tr": 1,
+     "as": 3,
+     "rb": 1,
+     "val": 3
+    }
+   },
+   {
+    "nome": "Ricardo Oliveira",
+    "n": 5,
+    "pos": "",
+    "st": {
+     "j": 8,
+     "min": 229,
+     "pts": 105,
+     "tr": 27,
+     "as": 22,
+     "rb": 18,
+     "val": 106.5
+    }
+   },
+   {
+    "nome": "Tomás Graciano",
+    "n": 20,
+    "pos": "Extremo",
+    "st": {
+     "j": 8,
+     "min": 150,
+     "pts": 65,
+     "tr": 21,
+     "as": 8,
+     "rb": 7,
+     "val": 70.5
+    }
+   },
+   {
+    "nome": "Diogo Graciano",
+    "n": 10,
+    "pos": "",
+    "st": {
+     "j": 1,
+     "min": 6,
+     "pts": 5,
+     "tr": 1,
+     "as": 0,
+     "rb": 1,
+     "val": 5.5
+    }
+   },
+   {
+    "nome": "Martin Varela",
+    "n": 2,
+    "pos": "",
+    "st": {
+     "j": 2,
+     "min": 6,
+     "pts": 0,
+     "tr": 2,
+     "as": 0,
+     "rb": 0,
+     "val": -0.5
+    }
+   }
+  ]
+ },
+ "sugestoes": {
+  "b": [
+   "Afonso A.",
+   "Alexandre I.",
+   "Brayan C.",
+   "David S.",
+   "Diogo G.",
+   "Gonçalo A.",
+   "Gonçalo D.",
+   "Joao X.",
+   "Lourenço C.",
+   "Manuel S.",
+   "Miguel P.",
+   "Paulo A."
+  ],
+  "s21": [
+   "Afonso A.",
+   "Alexandre I.",
+   "Brayan C.",
+   "David S.",
+   "Diogo G.",
+   "Gonçalo A.",
+   "Gonçalo D.",
+   "Joao X.",
+   "Lourenço C.",
+   "Manuel S.",
+   "Miguel P.",
+   "Paulo A."
+  ]
+ }
+}
