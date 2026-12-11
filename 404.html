@@ -19,7 +19,10 @@
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{margin:0;height:100%}
-body{background:var(--bg);color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip}
+html{background:var(--b)}
+/* O iOS pinta a zona da hora com a cor de fundo da página: fundo azul por trás, cinzento claro por cima. */
+body{background:transparent;color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;min-height:100%}
+body::before{content:'';position:fixed;inset:0;background:var(--bg);z-index:-1;pointer-events:none}
 button,input,select{font:inherit;color:inherit}
 .top{position:sticky;top:0;z-index:5;background:var(--b);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 0}
 .brand{display:flex;align-items:center;gap:12px;max-width:760px;margin:0 auto}
@@ -221,9 +224,9 @@ select,input[type=text],input[type=number],input[type=date],input[type=time]{wid
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>window.FB_CONFIG={"apiKey": "AIzaSyAy_btZouc1LoJfKCpEQdpLTV-HgkDjxIc", "authDomain": "atletico-basket.firebaseapp.com", "projectId": "atletico-basket", "storageBucket": "atletico-basket.firebasestorage.app", "messagingSenderId": "578437153656", "appId": "1:578437153656:web:86a0dfced7338e6fa27e8d"};</script>
-<script src="fb.js?v=20261211155644"></script>
+<script src="fb.js?v=20261211161756"></script>
 <script src="data/jogos.js"></script>
-<script src="app.js?v=20261211155644"></script>
+<script src="app.js?v=20261211161756"></script>
 <script>if('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js'));</script>
 </body>
 </html>
