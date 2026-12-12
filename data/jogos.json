@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-11 22:30",
+ "atualizado": "2026-12-12 02:03",
  "epoca": "2026/2027",
  "jogos": [
   {
@@ -4521,7 +4521,28 @@
    "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/835_1777560241.jpg",
    "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
    "pavilhao": "Complexo Desportivo Municipal José Afonso, Grândola",
-   "competicao": "2ª Divisão Masculina"
+   "competicao": "2ª Divisão Masculina",
+   "ptsCasa": 73,
+   "ptsFora": 61,
+   "periodos": [
+    [
+     16,
+     9
+    ],
+    [
+     16,
+     13
+    ],
+    [
+     17,
+     20
+    ],
+    [
+     24,
+     19
+    ]
+   ],
+   "fase": "1ª Fase - Série D"
   },
   {
    "id": "414610",
