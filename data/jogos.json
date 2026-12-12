@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-12 19:40",
+ "atualizado": "2026-12-12 22:32",
  "epoca": "2026/2027",
  "jogos": [
   {
@@ -4585,7 +4585,28 @@
    "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_991737484055.png",
    "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
    "pavilhao": "Pavilhão Carlos Alberto Carvalho, Cruz Quebrada",
-   "competicao": "Campeonato Distrital Sub 18 Masculinos"
+   "competicao": "Campeonato Distrital Sub 18 Masculinos",
+   "ptsCasa": 71,
+   "ptsFora": 73,
+   "periodos": [
+    [
+     17,
+     23
+    ],
+    [
+     20,
+     12
+    ],
+    [
+     16,
+     23
+    ],
+    [
+     18,
+     15
+    ]
+   ],
+   "fase": "2ª Fase - F2G5"
   },
   {
    "id": "424196",
