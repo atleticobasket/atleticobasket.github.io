@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-13 05:24",
+ "atualizado": "2026-12-13 08:26",
  "epoca": "2026/2027",
  "jogos": [
   {
@@ -4609,17 +4609,6 @@
    "fase": "2ª Fase - F2G5"
   },
   {
-   "id": "424196",
-   "data": "2026-12-13",
-   "hora": "09:30",
-   "casa": "Alenquer Basket Clube",
-   "fora": "Atlético Clube Portugal",
-   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9141793385307.png",
-   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
-   "pavilhao": "Escola Básica 2, 3 Alenquer, Alenquer",
-   "competicao": "Campeonato Distrital Sub 16 Masculinos"
-  },
-  {
    "id": "425142",
    "data": "2026-12-13",
    "hora": "09:30",
@@ -4629,6 +4618,17 @@
    "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9141793385307.png",
    "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
    "competicao": "Campeonato Distrital Sub 14 Masculinos"
+  },
+  {
+   "id": "424196",
+   "data": "2026-12-13",
+   "hora": "09:30",
+   "casa": "Alenquer Basket Clube",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9141793385307.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Escola Básica 2, 3 Alenquer, Alenquer",
+   "competicao": "Campeonato Distrital Sub 16 Masculinos"
   },
   {
    "id": "421423",
