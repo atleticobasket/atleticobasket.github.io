@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-14 08:57",
+ "atualizado": "2026-12-14 11:20",
  "epoca": "2026/2027",
  "jogos": [
   {
@@ -5049,6 +5049,17 @@
    "competicao": "Campeonato Distrital Sub 16 Masculinos"
   },
   {
+   "id": "426080",
+   "data": "2027-01-06",
+   "hora": "21:30",
+   "casa": "Sport Algés e Dafundo",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1351685627936.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão Arquiteto Gomes Pereira, Algés",
+   "competicao": "Taça de Portugal Masculina"
+  },
+  {
    "id": "421431",
    "data": "2027-01-06",
    "hora": "21:30",
@@ -5058,17 +5069,6 @@
    "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1691784559051.png",
    "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
    "competicao": "Campeonato Manuel Campos (Sub21Masculino)"
-  },
-  {
-   "id": "426080",
-   "data": "2027-01-07",
-   "hora": "21:30",
-   "casa": "Sport Algés e Dafundo",
-   "fora": "Atlético Clube Portugal",
-   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1351685627936.png",
-   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
-   "pavilhao": "Pavilhão Arquiteto Gomes Pereira, Algés",
-   "competicao": "Taça de Portugal Masculina"
   },
   {
    "id": "414617",
