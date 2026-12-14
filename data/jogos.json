@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-14 14:20",
+ "atualizado": "2026-12-14 16:59",
  "epoca": "2026/2027",
  "jogos": [
   {
@@ -3180,17 +3180,6 @@
    ]
   },
   {
-   "id": "423944",
-   "data": "2026-11-14",
-   "hora": null,
-   "casa": "Basket de Loures",
-   "fora": "Atlético Clube Portugal",
-   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_33191683490955.png",
-   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
-   "pavilhao": "Pavilhão António Feliciano Bastos, Loures",
-   "competicao": "Campeonato Distrital Sub 18 Masculinos"
-  },
-  {
    "id": "424181",
    "data": "2026-11-15",
    "hora": null,
@@ -5049,6 +5038,17 @@
    "competicao": "Campeonato Distrital Sub 16 Masculinos"
   },
   {
+   "id": "423948",
+   "data": "2026-12-20",
+   "hora": "17:30",
+   "casa": "Atlético Clube Portugal",
+   "fora": "SIMECQ-B",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_991737484055.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Distrital Sub 18 Masculinos"
+  },
+  {
    "id": "426080",
    "data": "2027-01-06",
    "hora": "21:30",
@@ -5069,6 +5069,17 @@
    "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1691784559051.png",
    "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
    "competicao": "Campeonato Manuel Campos (Sub21Masculino)"
+  },
+  {
+   "id": "423944",
+   "data": "2027-01-08",
+   "hora": "21:30",
+   "casa": "Basket de Loures",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_33191683490955.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Pavilhão Gimnodesportivo Escola José Cardoso Pires, ",
+   "competicao": "Campeonato Distrital Sub 18 Masculinos"
   },
   {
    "id": "414617",
