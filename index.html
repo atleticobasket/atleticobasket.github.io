@@ -24,7 +24,7 @@ html{background:var(--b)}
 body{background:transparent;color:var(--ink);font:16px/1.45 Barlow,system-ui,sans-serif;overflow-x:clip;min-height:100%}
 body::before{content:'';position:fixed;inset:0;background:var(--bg);z-index:-1;pointer-events:none}
 button,input,select{font:inherit;color:inherit}
-.top{position:sticky;top:0;z-index:5;background:var(--b);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 0}
+.top{position:sticky;top:0;z-index:5;background:var(--b);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px 0}
 .brand{display:flex;align-items:center;gap:12px;max-width:760px;margin:0 auto}
 .brand img{width:40px;height:40px;object-fit:contain}
 .brand b{font-family:Anton,Impact,sans-serif;font-weight:400;font-size:24px;letter-spacing:.01em;display:block;line-height:1.05}
@@ -102,7 +102,7 @@ select,input[type=text],input[type=number],input[type=date],input[type=time]{wid
 .toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--n);color:#fff;padding:10px 16px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
 .toast.on{opacity:1}
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:4px 0 calc(6px + env(safe-area-inset-bottom,0px))}
-.lang{position:absolute;right:14px;top:50%;transform:translateY(-60%);display:flex;border:0;padding:3px;border-radius:999px;background:rgba(255,255,255,.16);cursor:pointer}
+.lang{position:absolute;right:14px;top:calc(env(safe-area-inset-top,0px) + 36px);transform:translateY(-50%);display:flex;border:0;padding:3px;border-radius:999px;background:rgba(255,255,255,.16);cursor:pointer}
 .lang b{font:800 13px/1 Barlow,sans-serif;letter-spacing:.04em;color:#fff;padding:7px 10px;border-radius:999px;opacity:.75}
 .lang b.on{background:#ffd100;color:#0b1633;opacity:1}
 .tabs.tres{grid-template-columns:repeat(3,1fr)}
@@ -116,7 +116,8 @@ select,input[type=text],input[type=number],input[type=date],input[type=time]{wid
 .man{list-style:none;margin:0;padding:0}
 .del{border:0;background:none;color:var(--r);font-weight:700;cursor:pointer;min-height:44px;padding:0 8px}
 @media(max-width:640px){.studio{grid-template-columns:minmax(0,1fr)}.pv{position:static;max-width:250px;margin:0 auto}.club{grid-template-columns:repeat(3,minmax(0,1fr))}.club .st b{font-size:22px}}
-@media(min-width:900px){.tabs{top:0;bottom:auto;left:auto;right:max(16px,calc(50% - 560px));width:420px;background:transparent;border:0;padding:18px 0 0}.tabs button{color:#d6e0fb;flex-direction:row;font-size:14px}.tabs button.on{color:#fff}.tabs button svg{width:20px;height:20px}main{padding-bottom:40px}}
+@media(max-width:899px){.brand{padding-right:86px}}
+@media(min-width:900px){.tabs{top:0;bottom:auto;left:auto;right:max(108px,calc(50% - 560px));width:420px;background:transparent;border:0;padding:18px 0 0}.tabs button{color:#d6e0fb;flex-direction:row;font-size:14px}.tabs button.on{color:#fff}.tabs button svg{width:20px;height:20px}main{padding-bottom:40px}}
 .plh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line);scroll-margin-top:90px}
 .plh h2{margin:0}.plh h2 small{font-family:Barlow,sans-serif;font-size:15px;color:var(--mut);font-weight:700;margin-left:4px}
 .plb{display:flex;gap:6px}
@@ -234,15 +235,15 @@ a.pat:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 </nav>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="data/patrocinios.js?v=20261215113030"></script>
+<script src="data/patrocinios.js?v=20261215113809"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>window.FB_CONFIG={"apiKey": "AIzaSyAy_btZouc1LoJfKCpEQdpLTV-HgkDjxIc", "authDomain": "atletico-basket.firebaseapp.com", "projectId": "atletico-basket", "storageBucket": "atletico-basket.firebasestorage.app", "messagingSenderId": "578437153656", "appId": "1:578437153656:web:86a0dfced7338e6fa27e8d"};</script>
-<script src="fb.js?v=20261215113030"></script>
+<script src="fb.js?v=20261215113809"></script>
 <script src="data/jogos.js"></script>
-<script src="app.js?v=20261215113030"></script>
-<script src="instalar.js?v=20261215113030"></script>
+<script src="app.js?v=20261215113809"></script>
+<script src="instalar.js?v=20261215113809"></script>
 <script>if('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js'));</script>
 </body>
 </html>
