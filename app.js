@@ -765,8 +765,8 @@ function aplicarLingua() {
   document.querySelectorAll('[data-en]').forEach(el => { if (el.dataset.pt == null) el.dataset.pt = el.textContent; el.textContent = LANG === 'en' ? el.dataset.en : el.dataset.pt; });
   const fr = $('sMsg').value; $('sMsg').innerHTML = FRASES.map((f, i) => `<option value="${i}">${esc(t(f[0], f[1]))}</option>`).join(''); $('sMsg').value = fr || '0';
   document.querySelectorAll('#lang b').forEach(b => b.classList.toggle('on', b.dataset.l === LANG));
-  $('foot').textContent = t(`Dados públicos da FPB, recolhidos a ${D.atualizado || '—'}. ${G.filter(g => g.jogado).length} resultados e ${G.filter(g => !g.jogado).length} jogos por jogar. Protótipo independente, para apresentar ao clube.`,
-    `Public data from the Portuguese Basketball Federation, pulled ${D.atualizado || '—'}. ${G.filter(g => g.jogado).length} finals and ${G.filter(g => !g.jogado).length} games still to play. Independent prototype, built for the club.`);
+  $('foot').textContent = t(`Dados públicos da FPB, recolhidos a ${D.atualizado || '—'}. ${G.filter(g => g.jogado).length} resultados e ${G.filter(g => !g.jogado).length} jogos por jogar. App independente e gratuita do basquetebol do Atlético.`,
+    `Public data from the Portuguese Basketball Federation, pulled ${D.atualizado || '—'}. ${G.filter(g => g.jogado).length} finals and ${G.filter(g => !g.jogado).length} games still to play. An independent, free app for Atlético basketball.`);
 }
 aplicarLingua();
 $('lang').addEventListener('click', () => {
