@@ -192,7 +192,28 @@ function linha(g) {
   return `<button class="row${g.jogado ? ' past' : ''}" type="button" data-g="${esc(g.id)}"><div class="d">${f ? `<i>${f.dow}</i><b>${f.d}</b><i>${f.mes}</i>` : t('<i>a</i><b>?</b><i>definir</i>', '<i>date</i><b>?</b><i>TBD</i>')}</div><div><div class="t">${quem}</div><div class="s"><span class="tag e">${esc(eq)}</span>${esc(compCurta(g))}${g.manual ? t(' · lançado pelo clube', ' · posted by the club') : ''}${g.atribuido ? (g.win ? t(' · vitória atribuída', ' · awarded W') : t(' · derrota atribuída, ganhámos em campo', ' · forfeit L, we won on the court')) : ''}${atrasado ? t(` · estava marcado para ${fdata(g.data).d} ${fdata(g.data).mes}`, ` · was set for ${fdata(g.data).mes} ${fdata(g.data).d}`) : ''}</div></div>${dir}</button>`;
 }
 
+/* ---------- patrocinador (ecrã inicial, por baixo do jogo em destaque) ---------- */
+let patI = 0, patT = null;
+function renderPat() {
+  const box = $('patBox'); if (!box) return;
+  const P = window.PATROCINIOS || {}, lista = (P.lista || []).filter(p => p && p.nome && (!p.ate || p.ate >= hoje()));
+  clearInterval(patT); patT = null;
+  if (!lista.length) {
+    if (P.mostrarVazio === false) { box.innerHTML = ''; return; }
+    const c = P.contacto ? (/^https?:/.test(P.contacto) ? P.contacto : 'mailto:' + P.contacto + '?subject=' + encodeURIComponent('Patrocinar a app do basquetebol do Atlético')) : '';
+    const dentro = `<div class="ic" aria-hidden="true">+</div><div><div class="pk">${t('Patrocinador', 'Sponsor')}</div><div class="pn">${t('Este espaço pode ser da sua marca', 'Your brand could be here')}</div><div class="pf">${t('Vista por atletas e famílias do Atlético', 'Seen by Atlético players and families')}</div></div>${c ? `<span class="pg">${t('Saber mais', 'Learn more')}</span>` : ''}`;
+    box.innerHTML = c ? `<a class="pat vazio" href="${esc(c)}">${dentro}</a>` : `<div class="pat vazio">${dentro}</div>`;
+    return;
+  }
+  const p = lista[patI % lista.length], tag = p.url ? 'a' : 'div', attrs = p.url ? ` href="${esc(p.url)}" target="_blank" rel="noopener sponsored"` : '';
+  box.innerHTML = p.faixa
+    ? `<div class="patk">${t('Patrocinador', 'Sponsor')}</div><${tag} class="pat faixa"${attrs} aria-label="${esc(t('Patrocinador', 'Sponsor') + ': ' + p.nome)}"><img src="${esc(p.img)}" alt="${esc(p.nome)}"></${tag}>`
+    : `<${tag} class="pat"${attrs}>${p.img ? `<img src="${esc(p.img)}" alt="">` : ''}<div><div class="pk">${t('Com o apoio de', 'Supported by')}</div><div class="pn">${esc(p.nome)}</div>${p.frase ? `<div class="pf">${esc(p.frase)}</div>` : ''}</div>${p.url ? `<span class="pg">${t('Visitar', 'Visit')}</span>` : ''}</${tag}>`;
+  if (lista.length > 1) patT = setInterval(() => { patI++; renderPat(); }, 8000);
+}
+
 function renderHoje() {
+  renderPat();
   const fut = futuros();
   const prox = fut[0];
   if (prox) {
