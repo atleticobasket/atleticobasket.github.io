@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-15 14:08",
+ "atualizado": "2026-12-15 16:56",
  "epoca": "2026/2027",
  "jogos": [
   {
@@ -5005,6 +5005,17 @@
    "competicao": "Campeonato Manuel Campos (Sub21Masculino)"
   },
   {
+   "id": "423966",
+   "data": "2026-12-19",
+   "hora": "10:00",
+   "casa": "Atlético Clube Portugal",
+   "fora": "Maria Pia",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Maria_Pia_Sport_Clube1603547802.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Distrital Sub 18 Masculinos"
+  },
+  {
    "id": "414612",
    "data": "2026-12-19",
    "hora": "18:30",
@@ -5432,17 +5443,6 @@
    "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
    "pavilhao": "Pavilhão Arquiteto Gomes Pereira, Algés",
    "competicao": "2ª Divisão Masculina"
-  },
-  {
-   "id": "423966",
-   "data": null,
-   "hora": null,
-   "casa": "Atlético Clube Portugal",
-   "fora": "Maria Pia",
-   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
-   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Maria_Pia_Sport_Clube1603547802.png",
-   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
-   "competicao": "Campeonato Distrital Sub 18 Masculinos"
   },
   {
    "id": "423967",
