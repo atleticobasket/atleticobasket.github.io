@@ -1,0 +1,52 @@
+name: Avisos de jogo
+on:
+  schedule:
+    - cron: '47 12-20 * * *'   # o programa decide se está na hora (14h ou véspera às 19h, hora de Lisboa)
+  push:
+    branches: [main]
+    paths: ['avisos/ensaio.txt']   # ensaio: só para os telemóveis de teste
+permissions:
+  contents: write
+concurrency: avisos
+jobs:
+  avisos:
+    runs-on: ubuntu-latest
+    env:
+      TZ: Europe/Lisbon
+      APP_DIR: .
+      MSG: /tmp/mensagem.json
+      CHAVES_AVISOS: ${{ secrets.CHAVES_AVISOS }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q pywebpush==2.0.3 pillow
+      - name: Está na hora?
+        id: hora
+        run: |
+          if [ -z "$CHAVES_AVISOS" ]; then echo "Falta a chave CHAVES_AVISOS"; echo "sim=nao" >> $GITHUB_OUTPUT; exit 0; fi
+          if [ "$GITHUB_EVENT_NAME" = push ]; then echo "sim=sim" >> $GITHUB_OUTPUT; exit 0; fi
+          echo "sim=$(python avisos/avisos.py devido)" >> $GITHUB_OUTPUT
+      - name: Reler os jogos na Federação
+        if: steps.hora.outputs.sim == 'sim'
+        continue-on-error: true
+        run: python recolha/fpb_jogos.py
+      - name: Escrever o aviso
+        if: steps.hora.outputs.sim == 'sim'
+        id: msg
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = push ]; then R=$(python avisos/avisos.py preparar --ensaio "$(head -1 avisos/ensaio.txt | tr -cd '0-9-')"); else R=$(python avisos/avisos.py preparar); fi
+          echo "sim=$R" >> $GITHUB_OUTPUT
+          git checkout -- data recolha && git clean -fdq data recolha
+      - name: Marcar como enviado (antes de enviar, para nunca sair duas vezes)
+        if: steps.msg.outputs.sim == 'sim' && github.event_name == 'schedule'
+        run: |
+          git config user.name "atleticobasket"
+          git config user.email "atleticobasket@users.noreply.github.com"
+          git add avisos/enviados.json
+          git commit -q -m "Aviso de jogo $(date '+%Y-%m-%d %H:%M')"
+          git pull -q --rebase && git push -q
+      - name: Enviar
+        if: steps.msg.outputs.sim == 'sim'
+        run: python avisos/avisos.py enviar
