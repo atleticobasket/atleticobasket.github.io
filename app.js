@@ -140,6 +140,8 @@ function montar() {
   G.forEach(g => {
     const casa = NOS(g.casa);
     g.emCasa = casa;
+    // a FPB dá «em casa» jogos marcados noutros pavilhões: só conta como casa o que é na Tapadinha
+    g.tap = casa && (!!g.manual || /Tapadinha/i.test(g.pav || ''));
     g.adv = curto(casa ? g.fora : g.casa);
     g.lAdv = casa ? g.lf : g.lc;
     g.lNos = 'emblema';
@@ -154,6 +156,8 @@ function montar() {
   G.sort((a, b) => (a.data || '9999').localeCompare(b.data || '9999') || (a.hora || '').localeCompare(b.hora || ''));
 }
 
+const pavCurto = g => { if (g.manual) return ''; const v = String(g.pav || ''), i = v.lastIndexOf(','), p = (i > 0 ? v.slice(0, i) : v).trim();
+  return /Tapadinha/i.test(p) ? 'Tapadinha' : p.replace(/^Pav(ilhão|\.)?\s*((Gimnodesportivo|Desportivo|Desp\.|Polidesportivo)\s*)?(d[aeo]s? )?/i, '').replace(/^Escola\b/i, 'Esc.').trim() || p; };
 const jogados = eq => G.filter(g => g.jogado && (!eq || g.eq === eq));
 const futuros = eq => G.filter(g => !g.jogado && g.data && g.data >= hoje() && (!eq || g.eq === eq));
 
@@ -170,7 +174,7 @@ function numeros(eq) {
   let melhorQ = null, qJ = 0, qG = 0;
   j.forEach(g => (g.q || []).forEach(([a, b], i) => { qJ++; if (a > b) qG++; if (!melhorQ || a > melhorQ.pts) melhorQ = {pts: a, contra: b, i, g}; }));
   const remontadas = j.filter(g => g.win && g.q && g.q.length >= 2 && (g.q[0][0] + g.q[1][0]) < (g.q[0][1] + g.q[1][1]));
-  const casa = j.filter(g => g.emCasa), casaV = casa.filter(g => g.win).length;
+  const casa = j.filter(g => g.tap), casaV = casa.filter(g => g.win).length;
   const nervos = j.filter(g => Math.abs(g.nos - g.eles) <= 5), nervosV = nervos.filter(g => g.win).length;
   return {j: todos, n: todos.length, v, d: todos.length - v, seq, pm, ps, med: j.length ? pm / j.length : 0, medS: j.length ? ps / j.length : 0, maior, maisPts, melhorQ, qJ, qG, remontadas, casaN: casa.length, casaV, nervos: nervos.length, nervosV, forma: todos.slice(-5)};
   }
@@ -189,7 +193,7 @@ function linha(g) {
   let dir;
   if (g.jogado) dir = `<div class="sc">${g.pc}–${g.pf}<small><span class="tag ${g.win ? 'v' : 'dd'}">${g.win ? t('V', 'W') : t('D', 'L')}</span></small></div>`;
   else dir = `<div class="sc" style="font-size:18px">${g.hora ? esc(g.hora) : '—'}<small style="color:var(--mut)">${atrasado ? t('por jogar', 'postponed') : g.hora ? '' : t('hora a definir', 'tip-off TBD')}</small></div>`;
-  return `<button class="row${g.jogado ? ' past' : ''}" type="button" data-g="${esc(g.id)}"><div class="d">${f ? `<i>${f.dow}</i><b>${f.d}</b><i>${f.mes}</i>` : t('<i>a</i><b>?</b><i>definir</i>', '<i>date</i><b>?</b><i>TBD</i>')}</div><div><div class="t">${quem}</div><div class="s"><span class="tag e">${esc(eq)}</span>${esc(compCurta(g))}${g.manual ? t(' · lançado pelo clube', ' · posted by the club') : ''}${g.atribuido ? (g.win ? t(' · vitória atribuída', ' · awarded W') : t(' · derrota atribuída, ganhámos em campo', ' · forfeit L, we won on the court')) : ''}${atrasado ? t(` · estava marcado para ${fdata(g.data).d} ${fdata(g.data).mes}`, ` · was set for ${fdata(g.data).mes} ${fdata(g.data).d}`) : ''}</div></div>${dir}</button>`;
+  return `<button class="row${g.jogado ? ' past' : ''}" type="button" data-g="${esc(g.id)}"><div class="d">${f ? `<i>${f.dow}</i><b>${f.d}</b><i>${f.mes}</i>` : t('<i>a</i><b>?</b><i>definir</i>', '<i>date</i><b>?</b><i>TBD</i>')}</div><div><div class="t">${quem}</div><div class="s"><span class="tag e">${esc(eq)}</span>${esc(compCurta(g))}${!g.jogado && pavCurto(g) ? ' · ' + esc(pavCurto(g)) : ''}${g.manual ? t(' · lançado pelo clube', ' · posted by the club') : ''}${g.atribuido ? (g.win ? t(' · vitória atribuída', ' · awarded W') : t(' · derrota atribuída, ganhámos em campo', ' · forfeit L, we won on the court')) : ''}${atrasado ? t(` · estava marcado para ${fdata(g.data).d} ${fdata(g.data).mes}`, ` · was set for ${fdata(g.data).mes} ${fdata(g.data).d}`) : ''}</div></div>${dir}</button>`;
 }
 
 /* ---------- patrocinador (ecrã inicial, por baixo do jogo em destaque) ---------- */
@@ -562,7 +566,9 @@ const DESENHO = {
       const f = g.data ? fdata(g.data) : null;
       txt(f ? `${f.dow} ${f.d}`.toUpperCase() : '', 100, y + 112, 44, {al: 'left', max: 200});
       logo(g.lAdv, 400, y + 76, 100);
-      txt((g.emCasa ? 'vs ' : t('em ', '@ ')) + g.adv, 470, y + 92, 46, {fam: 'Barlow Condensed', peso: '800', al: 'left', max: 340});
+      const foraDaTap = g.emCasa && !g.tap && !g.jogado && pavCurto(g);
+      txt((g.emCasa ? 'vs ' : t('em ', '@ ')) + g.adv, 470, y + (foraDaTap ? 74 : 92), 46, {fam: 'Barlow Condensed', peso: '800', al: 'left', max: 340});
+      if (foraDaTap) txt(pavCurto(g), 470, y + 118, 30, {fam: 'Barlow', peso: '600', cor: p.mut, al: 'left', max: 340});
       txt(g.jogado ? `${g.nos}–${g.eles}` : (g.hora || '--:--'), W - 100, y + 98, 64, {al: 'right', max: 200, cor: g.jogado && g.win ? p.acc : p.fg});
     });
     if (!lista.length) txt(t('Sem jogos esta semana', 'No games this week'), W / 2, 900, 60, {fam: 'Barlow', peso: '700'});
