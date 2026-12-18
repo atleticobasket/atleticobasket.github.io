@@ -69,36 +69,36 @@
   function passos() {
     if (dentro) return {
       tit: t('Abre primeiro no browser', 'Open it in your browser first'),
-      sub: t('Estás a ver isto dentro de outra app (Instagram, Facebook…). Daqui não dá para instalar.', 'You’re inside another app (Instagram, Facebook…). It can’t be installed from here.'),
+      sub: t('Estás a ver isto dentro de outra app (Instagram, Facebook…). Daqui não dá para instalar.', 'You’re viewing this inside another app (Instagram, Facebook…). You can’t install it from here.'),
       li: [t(`Toca em ${ic('pontos')} ou ${ic('menu')}, no canto de cima`, `Tap ${ic('pontos')} or ${ic('menu')} in the top corner`),
         t(`Escolhe <b>«Abrir no ${iOS ? 'Safari' : 'Chrome'}»</b> ou <b>«Abrir no browser»</b>`, `Choose <b>“Open in ${iOS ? 'Safari' : 'Chrome'}”</b> or <b>“Open in browser”</b>`),
-        t('Lá, toca em <b>Instalar</b>', 'There, tap <b>Install</b>')],
+        t('Lá, toca em <b>Instalar</b>', 'Then tap <b>Install</b>')],
       copiar: true
     };
     if (iOS) {
       const onde = qual === 'safari'
-        ? t(`Toca em <b>Partilhar</b> ${ic('share')} na barra do Safari. Se não o vires, toca primeiro em ${ic('pontos')}`, `Tap <b>Share</b> ${ic('share')} in Safari’s bar. If you can’t see it, tap ${ic('pontos')} first`)
+        ? t(`Toca em <b>Partilhar</b> ${ic('share')} na barra do Safari. Se não o vires, toca primeiro em ${ic('pontos')}`, `Tap <b>Share</b> ${ic('share')} in Safari’s toolbar. Don’t see it? Tap ${ic('pontos')} first`)
         : qual === 'chrome'
-          ? t(`Toca em <b>Partilhar</b> ${ic('share')}, ao lado do endereço`, `Tap <b>Share</b> ${ic('share')}, next to the address`)
+          ? t(`Toca em <b>Partilhar</b> ${ic('share')}, ao lado do endereço`, `Tap <b>Share</b> ${ic('share')}, next to the address bar`)
           : t(`Abre o menu ${ic('pontos')} e toca em <b>Partilhar</b> ${ic('share')}`, `Open the ${ic('pontos')} menu and tap <b>Share</b> ${ic('share')}`);
       return {
         tit: t('Põe a app no teu iPhone', 'Add the app to your iPhone'),
-        sub: t('São 3 toques e fica com o ícone do Atlético, como qualquer app.', 'Three taps and you get the Atlético icon, like any app.'),
+        sub: t('São 3 toques e fica com o ícone do Atlético, como qualquer app.', 'Three taps and the Atlético icon is on your Home Screen, just like any other app.'),
         li: [onde,
           t(`Desce na lista e escolhe <b>«Adicionar ao ecrã principal»</b> ${ic('mais')}`, `Scroll down and choose <b>“Add to Home Screen”</b> ${ic('mais')}`),
-          t('Toca em <b>«Adicionar»</b>, em cima à direita', 'Tap <b>“Add”</b>, top right')]
+          t('Toca em <b>«Adicionar»</b>, em cima à direita', 'Tap <b>“Add”</b> in the top right')]
       };
     }
     if (android) return pedido ? {
       tit: t('Põe a app no teu telemóvel', 'Add the app to your phone'),
-      sub: t('Fica com o ícone do Atlético, abre em ecrã inteiro e atualiza-se sozinha. É grátis e não ocupa espaço.', 'You get the Atlético icon, it opens full screen and updates itself. Free, and takes no space.'),
+      sub: t('Fica com o ícone do Atlético, abre em ecrã inteiro e atualiza-se sozinha. É grátis e não ocupa espaço.', 'You get the Atlético icon, it opens full screen and updates on its own. It’s free and takes up no space.'),
       li: [], nativo: true
     } : {
       tit: t('Põe a app no teu telemóvel', 'Add the app to your phone'),
-      sub: t('São 3 toques e fica com o ícone do Atlético, como qualquer app.', 'Three taps and you get the Atlético icon, like any app.'),
-      li: [t(`Toca no menu ${ic('menu')} do browser, em cima à direita`, `Tap the browser menu ${ic('menu')}, top right`),
+      sub: t('São 3 toques e fica com o ícone do Atlético, como qualquer app.', 'Three taps and the Atlético icon is on your Home Screen, just like any other app.'),
+      li: [t(`Toca no menu ${ic('menu')} do browser, em cima à direita`, `Tap the browser menu ${ic('menu')} in the top right`),
         t('Escolhe <b>«Instalar app»</b> ou <b>«Adicionar ao ecrã principal»</b>', 'Choose <b>“Install app”</b> or <b>“Add to Home screen”</b>'),
-        t('Confirma em <b>«Instalar»</b>', 'Confirm with <b>“Install”</b>')]
+        t('Confirma em <b>«Instalar»</b>', 'Tap <b>“Install”</b> to confirm')]
     };
     return pedido ? {
       tit: t('Instalar no computador', 'Install on this computer'),
@@ -123,7 +123,7 @@
       ${p.qr ? `<img class="qr" src="img/qr.png" alt="${t('Código QR da app', 'App QR code')}"><div class="url">${LINK.replace(/^https?:\/\//, '').replace(/\/$/, '')}</div>` : ''}
       <div class="acts">
         ${p.nativo ? `<button class="btn b" type="button" data-a="instalar">${IC.tel.replace('<svg', '<svg width="22" height="22"')} ${t('Instalar', 'Install')}</button>` : ''}
-        ${p.copiar ? `<button class="btn b" type="button" data-a="copiar">${t('Copiar o link', 'Copy the link')}</button>` : ''}
+        ${p.copiar ? `<button class="btn b" type="button" data-a="copiar">${t('Copiar o link', 'Copy link')}</button>` : ''}
         ${!p.nativo && !p.copiar ? `<button class="btn b" type="button" data-a="fechar">${t('Percebi', 'Got it')}</button>` : ''}
         ${p.nativo || p.copiar ? `<button class="depois" type="button" data-a="fechar">${t('Agora não', 'Not now')}</button>` : ''}
       </div></div>`;
@@ -132,7 +132,7 @@
       if (e.target === bg || (a && a.dataset.a === 'fechar')) return fechar();
       if (!a) return;
       if (a.dataset.a === 'copiar') {
-        try { await navigator.clipboard.writeText(LINK); a.textContent = t('Link copiado: cola no browser', 'Link copied: paste it in your browser'); }
+        try { await navigator.clipboard.writeText(LINK); a.textContent = t('Link copiado: cola no browser', 'Link copied. Paste it into your browser.'); }
         catch (err) { a.textContent = LINK.replace(/^https?:\/\//, ''); }
       }
       if (a.dataset.a === 'instalar' && pedido) {
@@ -153,7 +153,7 @@
     if (Date.now() < ate) return;
     if (!movel && !pedido) return;
     bar = document.createElement('div'); bar.className = 'inst-bar';
-    bar.innerHTML = `<img src="icons/icon-192.png" alt=""><div class="tx">${t('Instala a app', 'Get the app')}<small>${t('Com o ícone do Atlético', 'With the Atlético icon')}</small></div>
+    bar.innerHTML = `<img src="icons/icon-192.png" alt=""><div class="tx">${t('Instala a app', 'Get the app')}<small>${t('Com o ícone do Atlético', 'Atlético on your Home Screen')}</small></div>
       <button class="btn" type="button">${t('Instalar', 'Install')}</button><button class="x" type="button" aria-label="${t('Fechar', 'Close')}">×</button>`;
     bar.querySelector('.btn').onclick = abrir;
     bar.querySelector('.x').onclick = () => { guarda('acp-inst-fechou', String(Date.now() + 14 * 864e5)); bar.remove(); bar = null; };

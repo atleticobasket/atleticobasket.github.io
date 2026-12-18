@@ -42,7 +42,7 @@ function palavrao(s) {
 const EQUIPAS = [
   {id: 'sen', nome: 'Seniores', en: 'Senior Team', liga: '1.ª Divisão e Taça de Portugal', ligaEn: '1st Division & Portuguese Cup', m: j => /1ª Divisão|Taça de Portugal|Seixalíada/.test(j.comp) || (/^Torneios de Apresentação$/.test(j.comp) && !/S23/.test(j.fase))},
   {id: 'b', nome: 'Seniores B', en: 'Senior B', liga: '2.ª Divisão', ligaEn: '2nd Division', m: j => /2ª Divisão/.test(j.comp)},
-  {id: 's21', nome: 'Sub-21', en: 'U21', liga: 'Campeonato Manuel Campos', ligaEn: 'U21 Nationals', m: j => /Sub21|Sub-21/.test(j.comp) || /S23/.test(j.fase)},
+  {id: 's21', nome: 'Sub-21', en: 'U21', liga: 'Campeonato Manuel Campos', ligaEn: 'Manuel Campos U21 League', m: j => /Sub21|Sub-21/.test(j.comp) || /S23/.test(j.fase)},
   {id: 's18', nome: 'Sub-18', en: 'U18', liga: 'Distrital de Lisboa', ligaEn: 'Lisbon District League', m: j => /Sub[ -]?18/.test(j.comp)},
   {id: 's16', nome: 'Sub-16', en: 'U16', liga: 'Distrital de Lisboa', ligaEn: 'Lisbon District League', m: j => /Sub[ -]?16/.test(j.comp)},
   {id: 's14', nome: 'Sub-14', en: 'U14', liga: 'Distrital de Lisboa', ligaEn: 'Lisbon District League', m: j => /Sub[ -]?14/.test(j.comp)},
@@ -54,7 +54,7 @@ const EQ = Object.fromEntries(EQUIPAS.map(e => [e.id, e]));
 const compPt = j => j.comp.replace('Campeonato Distrital', 'Distrital').replace(' Masculinos', '').replace(' Masculina', '').replace('Campeonato Manuel Campos (Sub21Masculino)', 'Camp. Manuel Campos').replace('ª Divisão', '.ª Divisão');
 const compCurta = j => { const c = compPt(j); if (LANG !== 'en') return c;
   return c.replace('1.ª Divisão', '1st Division').replace('2.ª Divisão', '2nd Division').replace('Taça de Portugal', 'Portuguese Cup')
-    .replace(/Distrital Sub (\d+)/, 'District U$1').replace('Camp. Manuel Campos', 'U21 Nationals').replace(/Torneios de Apresentação.*/, 'Preseason')
+    .replace(/Distrital Sub (\d+)/, 'Lisbon U$1 League').replace('Camp. Manuel Campos', 'Manuel Campos U21').replace(/Torneios de Apresentação.*/, 'Preseason')
     .replace(/ · lançado pelo delegado/, ' · posted by the club'); };
 const POS_EN = {'Base': 'Guard', 'Extremo': 'Forward', 'Poste': 'Center', 'Extremo-poste': 'Power forward'};
 const posTxt = p => LANG === 'en' ? (POS_EN[p] || p) : p;
@@ -190,11 +190,11 @@ function linha(g) {
   const atrasado = !g.jogado && g.data && g.data < hoje();
   const f = g.data && !atrasado ? fdata(g.data) : null;
   const eq = EQ[g.eq].nome;
-  const quem = g.emCasa ? `Atlético × ${esc(g.adv)}` : `${esc(g.adv)} × Atlético`;
+  const x = t('×', 'vs'), quem = g.emCasa ? `Atlético ${x} ${esc(g.adv)}` : `${esc(g.adv)} ${x} Atlético`;
   let dir;
   if (g.jogado) dir = `<div class="sc">${g.pc}–${g.pf}<small><span class="tag ${g.win ? 'v' : 'dd'}">${g.win ? t('V', 'W') : t('D', 'L')}</span></small></div>`;
   else dir = `<div class="sc" style="font-size:18px">${g.hora ? esc(g.hora) : '—'}<small style="color:var(--mut)">${atrasado ? t('por jogar', 'postponed') : g.hora ? '' : t('hora a definir', 'tip-off TBD')}</small></div>`;
-  return `<button class="row${g.jogado ? ' past' : ''}" type="button" data-g="${esc(g.id)}"><div class="d">${f ? `<i>${f.dow}</i><b>${f.d}</b><i>${f.mes}</i>` : t('<i>a</i><b>?</b><i>definir</i>', '<i>date</i><b>?</b><i>TBD</i>')}</div><div><div class="t">${quem}</div><div class="s"><span class="tag e">${esc(eq)}</span>${esc(compCurta(g))}${!g.jogado && pavCurto(g) ? ' · ' + esc(pavCurto(g)) : ''}${g.manual ? t(' · lançado pelo clube', ' · posted by the club') : ''}${g.atribuido ? (g.win ? t(' · vitória atribuída', ' · awarded W') : t(' · derrota atribuída, ganhámos em campo', ' · forfeit L, we won on the court')) : ''}${atrasado ? t(` · estava marcado para ${fdata(g.data).d} ${fdata(g.data).mes}`, ` · was set for ${fdata(g.data).mes} ${fdata(g.data).d}`) : ''}</div></div>${dir}</button>`;
+  return `<button class="row${g.jogado ? ' past' : ''}" type="button" data-g="${esc(g.id)}"><div class="d">${f ? `<i>${f.dow}</i><b>${f.d}</b><i>${f.mes}</i>` : t('<i>a</i><b>?</b><i>definir</i>', '<i>date</i><b>?</b><i>TBD</i>')}</div><div><div class="t">${quem}</div><div class="s"><span class="tag e">${esc(eq)}</span>${esc(compCurta(g))}${!g.jogado && pavCurto(g) ? ' · ' + esc(pavCurto(g)) : ''}${g.manual ? t(' · lançado pelo clube', ' · posted by the club') : ''}${g.atribuido ? (g.win ? t(' · vitória atribuída', ' · W by forfeit') : t(' · derrota atribuída, ganhámos em campo', ' · forfeit L, we won on the court')) : ''}${atrasado ? t(` · estava marcado para ${fdata(g.data).d} ${fdata(g.data).mes}`, ` · originally ${fdata(g.data).mes} ${fdata(g.data).d}`) : ''}</div></div>${dir}</button>`;
 }
 
 /* ---------- patrocinador (ecrã inicial, por baixo do jogo em destaque) ---------- */
@@ -206,14 +206,14 @@ function renderPat() {
   if (!lista.length) {
     if (P.mostrarVazio === false) { box.innerHTML = ''; return; }
     const c = P.contacto ? (/^https?:/.test(P.contacto) ? P.contacto : 'mailto:' + P.contacto + '?subject=' + encodeURIComponent('Patrocinar a app do basquetebol do Atlético')) : '';
-    const dentro = `<div class="ic" aria-hidden="true">+</div><div><div class="pk">${t('Patrocinador', 'Sponsor')}</div><div class="pn">${t('Este espaço pode ser da sua marca', 'Your brand could be here')}</div><div class="pf">${t('Vista por atletas e famílias do Atlético', 'Seen by Atlético players and families')}</div></div>${c ? `<span class="pg">${t('Saber mais', 'Learn more')}</span>` : ''}`;
+    const dentro = `<div class="ic" aria-hidden="true">+</div><div><div class="pk">${t('Patrocinador', 'Sponsor')}</div><div class="pn">${t('Este espaço pode ser da sua marca', 'Your brand here')}</div><div class="pf">${t('Vista por atletas e famílias do Atlético', 'Seen by Atlético players and families')}</div></div>${c ? `<span class="pg">${t('Saber mais', 'Learn more')}</span>` : ''}`;
     box.innerHTML = c ? `<a class="pat vazio" href="${esc(c)}">${dentro}</a>` : `<div class="pat vazio">${dentro}</div>`;
     return;
   }
   const p = lista[patI % lista.length], tag = p.url ? 'a' : 'div', attrs = p.url ? ` href="${esc(p.url)}" target="_blank" rel="noopener sponsored"` : '';
   box.innerHTML = p.faixa
     ? `<div class="patk">${t('Patrocinador', 'Sponsor')}</div><${tag} class="pat faixa"${attrs} aria-label="${esc(t('Patrocinador', 'Sponsor') + ': ' + p.nome)}"><img src="${esc(p.img)}" alt="${esc(p.nome)}"></${tag}>`
-    : `<${tag} class="pat"${attrs}>${p.img ? `<img src="${esc(p.img)}" alt="">` : ''}<div><div class="pk">${t('Com o apoio de', 'Supported by')}</div><div class="pn">${esc(p.nome)}</div>${p.frase ? `<div class="pf">${esc(p.frase)}</div>` : ''}</div>${p.url ? `<span class="pg">${t('Visitar', 'Visit')}</span>` : ''}</${tag}>`;
+    : `<${tag} class="pat"${attrs}>${p.img ? `<img src="${esc(p.img)}" alt="">` : ''}<div><div class="pk">${t('Com o apoio de', 'Presented by')}</div><div class="pn">${esc(p.nome)}</div>${p.frase ? `<div class="pf">${esc(p.frase)}</div>` : ''}</div>${p.url ? `<span class="pg">${t('Visitar', 'Visit')}</span>` : ''}</${tag}>`;
   if (lista.length > 1) patT = setInterval(() => { patI++; renderPat(); }, 8000);
 }
 
@@ -223,16 +223,16 @@ function renderHoje() {
   const prox = fut[0];
   if (prox) {
     const f = fdata(prox.data), dd = dias(hoje(), prox.data);
-    const quando = dd === 0 ? t('Hoje', 'Tonight') : dd === 1 ? t('Amanhã', 'Tomorrow') : t(`${f.dowl}, ${f.d} ${f.mes}`, `${f.dowl}, ${f.mes} ${f.d}`);
+    const quando = dd === 0 ? t('Hoje', prox.hora && prox.hora >= '18:00' ? 'Tonight' : 'Today') : dd === 1 ? t('Amanhã', 'Tomorrow') : t(`${f.dowl}, ${f.d} ${f.mes}`, `${f.dowl}, ${f.mes} ${f.d}`);
     const casaL = `<div><img src="${logoSrc('emblema')}" alt=""><div class="nm">Atlético</div></div>`;
     const advL = `<div>${prox.lAdv && L[prox.lAdv] ? `<img src="${L[prox.lAdv]}" alt="">` : '<div style="height:70px"></div>'}<div class="nm">${esc(prox.adv)}</div></div>`;
     $('nextBox').innerHTML = `<div class="next"><div class="k"><span>${t('Próximo jogo', 'Next up')} · ${esc(EQ[prox.eq].nome)}</span><span>${esc(compCurta(prox))}</span></div>
       <div class="vs">${prox.emCasa ? casaL + `<div class="mid">${esc(prox.hora || '--:--')}<small>${esc(quando)}</small></div>` + advL : advL + `<div class="mid">${esc(prox.hora || '--:--')}<small>${esc(quando)}</small></div>` + casaL}</div>
       <div class="w">${esc(prox.pav)}</div>
-      <div class="acts"><button class="btn p" type="button" data-story="diajogo" data-g="${esc(prox.id)}">${t('Story do jogo', 'Game day story')}</button><a class="btn g" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(prox.pav)}">${t('Mapa', 'Map')}</a></div></div>`;
+      <div class="acts"><button class="btn p" type="button" data-story="diajogo" data-g="${esc(prox.id)}">${t('Story do jogo', 'Game day story')}</button><a class="btn g" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(prox.pav)}">${t('Mapa', 'Directions')}</a></div></div>`;
   } else $('nextBox').innerHTML = `<div class="empty">${t('Sem jogos marcados.', 'No games on the schedule.')}</div>`;
   const n = numeros(), eqs = new Set(jogados().map(g => g.eq)).size;
-  $('clubNums').innerHTML = `<div class="st"><b>${n.v}</b><span>${t('vitórias', 'Ws')}</span><small>${t(`em ${n.n} jogos oficiais`, `in ${n.n} official games`)}</small></div><div class="st"><b>${n.pm.toLocaleString(LOC())}</b><span>${t('pontos marcados', 'points scored')}</span><small>${t(`${eqs} equipas a jogar`, `${eqs} teams in action`)}</small></div><div class="st"><b>${numeros('sen').seq}</b><span>${t('seguidas', 'straight Ws')}</span><small>${t('dos seniores', 'senior team streak')}</small></div>`;
+  $('clubNums').innerHTML = `<div class="st"><b>${n.v}</b><span>${t('vitórias', 'wins')}</span><small>${t(`em ${n.n} jogos oficiais`, `in ${n.n} official games`)}</small></div><div class="st"><b>${n.pm.toLocaleString(LOC())}</b><span>${t('pontos marcados', 'points scored')}</span><small>${t(`${eqs} equipas a jogar`, `${eqs} teams in action`)}</small></div><div class="st"><b>${numeros('sen').seq}</b><span>${t('seguidas', 'straight wins')}</span><small>${t('dos seniores', 'senior team streak')}</small></div>`;
   const sem = fut.filter(g => dias(hoje(), g.data) <= 7);
   $('semana').innerHTML = sem.length ? sem.map(linha).join('') : `<div class="empty">${t('Nada marcado para os próximos 7 dias.', 'Nothing on the schedule for the next 7 days.')}</div>`;
   $('ultimos').innerHTML = jogados().slice(-8).reverse().map(linha).join('');
@@ -245,7 +245,7 @@ const faseTxt = f => {
   if (!m) return String(f || '');
   const g = m[2].match(/^F\d+G(\d+(?:-[A-Z])?)$/), s = m[2].match(/^Série (.+)$/);
   const grupo = g ? t(`Grupo ${g[1]}`, `Group ${g[1]}`) : s ? t(`Série ${s[1]}`, `Group ${s[1]}`) : m[2];
-  return t(`${m[1]}.ª Fase · ${grupo}`, `Stage ${m[1]} · ${grupo}`);
+  return t(`${m[1]}.ª Fase · ${grupo}`, `Round ${m[1]} · ${grupo}`);
 };
 const clasDe = eq => (D.classificacoes || []).filter(c => c && Array.isArray(c.linhas) && c.linhas.length && (EQUIPAS.find(e => e.m({comp: c.comp || '', fase: ''})) || {}).id === eq);
 const ordinal = n => LANG === 'en' ? n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th') : `${n}.º`;
@@ -262,29 +262,29 @@ function htmlClas(eq) {
   const atual = cs[cs.length - 1], antes = cs.slice(0, -1).reverse();
   return `<h2>${t('Classificação', 'Standings')} <small class="fase">${esc(faseTxt(atual.fase))}</small></h2>${tabelaClas(atual)}`
     + antes.map(c => `<details class="clant"><summary>${esc(faseTxt(c.fase))}</summary>${tabelaClas(c)}</details>`).join('')
-    + `<div class="clnota">${t('Vitória vale 2 pontos, derrota 1. Classificação da FPB.', 'A win is worth 2 points, a loss 1. Standings from the federation.')}</div>`;
+    + `<div class="clnota">${t('Vitória vale 2 pontos, derrota 1. Classificação da FPB.', '2 points for a win, 1 for a loss. Source: Portuguese Basketball Federation.')}</div>`;
 }
 function renderEquipa() {
   $('teamChips').innerHTML = EQUIPAS.map(e => `<button class="chip ${e.id === eqAtual ? 'on' : ''}" type="button" role="tab" aria-selected="${e.id === eqAtual}" data-eq="${e.id}">${esc(e.nome)}</button>`).join('');
   const e = EQ[eqAtual], n = numeros(eqAtual);
   const todos = G.filter(g => g.eq === eqAtual);
   const forma = n.forma.map(g => `<i class="${g.win ? 'v' : 'd'}" title="${esc(g.adv)} ${g.nos}–${g.eles}">${g.win ? t('V', 'W') : t('D', 'L')}</i>`).join('');
-  let h = `<div class="team"><div><h3>${esc(e.nome)}</h3><div class="sub">${esc(e.liga)}</div></div><div class="rec">${n.v}–${n.d}<small>${t('vitórias–derrotas', 'W–L record')}</small></div>${n.n ? `<div class="form">${t('Últimos jogos', 'Last games')} ${forma}</div>` : ''}</div>`;
+  let h = `<div class="team"><div><h3>${esc(e.nome)}</h3><div class="sub">${esc(e.liga)}</div></div><div class="rec">${n.v}–${n.d}<small>${t('vitórias–derrotas', 'W–L record')}</small></div>${n.n ? `<div class="form">${t('Últimos jogos', 'Last 5')} ${forma}</div>` : ''}</div>`;
   if (n.n) {
     const tiles = [];
     const cl = clasDe(eqAtual).slice(-1)[0], nos = cl && cl.linhas.find(l => l.nos);
     if (nos) tiles.push([ordinal(nos.p), t('na classificação', 'in the standings'), faseTxt(cl.fase)]);
-    if (n.d === 0) tiles.push([t('Invictos', 'Unbeaten'), t(`${n.v} jogos sem perder`, `${n.v}-0 start`), t('a época toda', 'perfect season so far')]);
-    else if (n.seq >= 2) tiles.push([n.seq, t('vitórias seguidas', 'game win streak'), t('sequência atual', 'and counting')]);
+    if (n.d === 0) tiles.push([t('Invictos', 'Undefeated'), t(`${n.v} jogos sem perder`, `${n.v}-0 start`), t('a época toda', 'perfect season so far')]);
+    else if (n.seq >= 2) tiles.push([n.seq, t('vitórias seguidas', 'straight wins'), t('sequência atual', 'and counting')]);
     tiles.push([dec(n.med.toFixed(1)), t('pontos por jogo', 'points per game'), t(`sofremos ${dec(n.medS.toFixed(1))}`, `allowing ${dec(n.medS.toFixed(1))}`)]);
     if (n.maior) tiles.push([`+${n.maior.nos - n.maior.eles}`, t('maior vitória', 'biggest blowout'), t(`${n.maior.nos}–${n.maior.eles} ao ${n.maior.adv}`, `${n.maior.nos}–${n.maior.eles} vs ${n.maior.adv}`)]);
     if (n.maisPts) tiles.push([n.maisPts.nos, t('recorde de pontos', 'season high'), t(`frente ao ${n.maisPts.adv}`, `vs ${n.maisPts.adv}`)]);
     if (n.melhorQ) tiles.push([n.melhorQ.pts, t('pontos num período', 'points in a quarter'), t(`${n.melhorQ.i + 1}.º período ao ${n.melhorQ.g.adv}`, `Q${n.melhorQ.i + 1} vs ${n.melhorQ.g.adv}`)]);
     if (n.qJ) tiles.push([`${Math.round(n.qG / n.qJ * 100)}%`, t('períodos ganhos', 'quarters won'), t(`${n.qG} de ${n.qJ}`, `${n.qG} of ${n.qJ}`)]);
-    if (n.remontadas.length) tiles.push([n.remontadas.length, n.remontadas.length === 1 ? t('reviravolta', 'comeback W') : t('reviravoltas', 'comeback Ws'), t('a perder ao intervalo e ganhámos', 'down at the half, won it anyway')]);
+    if (n.remontadas.length) tiles.push([n.remontadas.length, n.remontadas.length === 1 ? t('reviravolta', 'comeback win') : t('reviravoltas', 'comeback wins'), t('a perder ao intervalo e ganhámos', 'down at the half, won it anyway')]);
     const mm = plantelDe(eqAtual).lista.filter(j => j.st && j.st.j).sort((a, b) => b.st.pts - a.st.pts)[0];
     if (mm) tiles.push([umaCasa(mm.st.pts / mm.st.j), t(`pontos por jogo de ${mm.nome}`, `PPG for ${mm.nome}`), t(`melhor marcador, ${mm.st.pts} na época`, `leading scorer, ${mm.st.pts} on the season`)]);
-    if (n.casaN) tiles.push([`${n.casaV}–${n.casaN - n.casaV}`, t('em casa', 'at home'), t('na Tapadinha', 'at the Tapadinha')]);
+    if (n.casaN) tiles.push([`${n.casaV}–${n.casaN - n.casaV}`, t('em casa', 'at home'), t('na Tapadinha', 'at Tapadinha')]);
     if (n.nervos) tiles.push([`${n.nervosV}–${n.nervos - n.nervosV}`, t('finais de nervos', 'in clutch games'), t('jogos decididos por 5 ou menos', 'decided by 5 or fewer')]);
     h += `<div class="stats">${tiles.map(t => `<div class="st"><b>${esc(t[0])}</b><span>${esc(t[1])}</span><small>${esc(t[2])}</small></div>`).join('')}</div>`;
     h += `<div class="acts" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn b" type="button" data-story="epoca" data-eq="${eqAtual}">${t('Story da época', 'Season story')}</button><button class="btn" type="button" data-story="numeros" data-eq="${eqAtual}">${t('Story dos números', 'Stats story')}</button></div>`;
@@ -292,17 +292,17 @@ function renderEquipa() {
   h += htmlClas(eqAtual);
   h += htmlPlantel();
   const fut = todos.filter(g => !g.jogado && g.data && g.data >= hoje()).concat(todos.filter(g => !g.jogado && (!g.data || g.data < hoje()))), pas = todos.filter(g => g.jogado).reverse();
-  h += `<h2>${t('Próximos jogos', 'Upcoming games')}</h2>${fut.length ? fut.map(linha).join('') : `<div class="empty">${eqAtual === 'mini' ? t('O minibasquete não aparece na FPB: os jogos lançam-se no separador Lançar.', 'Minis games are not on the federation site: the club posts them here.') : t('Sem jogos marcados.', 'No games on the schedule.')}</div>`}`;
-  h += `<h2>${t('Resultados', 'Scores')}</h2>${pas.length ? pas.map(linha).join('') : `<div class="empty">${t('Ainda sem resultados.', 'No finals yet.')}</div>`}`;
+  h += `<h2>${t('Próximos jogos', 'Upcoming games')}</h2>${fut.length ? fut.map(linha).join('') : `<div class="empty">${eqAtual === 'mini' ? t('O minibasquete não aparece na FPB: os jogos lançam-se no separador Lançar.', 'Mini basketball games aren’t on the federation site, so the club posts them here.') : t('Sem jogos marcados.', 'No games on the schedule.')}</div>`}`;
+  h += `<h2>${t('Resultados', 'Scores')}</h2>${pas.length ? pas.map(linha).join('') : `<div class="empty">${t('Ainda sem resultados.', 'No final scores yet.')}</div>`}`;
   $('teamBox').innerHTML = h;
 }
 
 /* ---------- stories ---------- */
 const MODELOS = [
-  {id: 'vitoria', t: 'Vitória', te: 'Final', s: 'resultado de um jogo', se: 'game result', jogo: 'jogado'},
+  {id: 'vitoria', t: 'Vitória', te: 'Final score', s: 'resultado de um jogo', se: 'game result', jogo: 'jogado'},
   {id: 'diajogo', t: 'Dia de jogo', te: 'Game day', s: 'hora e pavilhão', se: 'tip-off and gym', jogo: 'futuro'},
   {id: 'contagem', t: 'Contagem', te: 'Countdown', s: 'faltam X dias', se: 'X days to go', jogo: 'futuro'},
-  {id: 'epoca', t: 'A nossa época', te: 'Our season', s: 'registo e forma', se: 'record and form', jogo: null},
+  {id: 'epoca', t: 'A nossa época', te: 'Our season', s: 'registo e forma', se: 'record and last 5', jogo: null},
   {id: 'numeros', t: 'Números', te: 'By the numbers', s: 'os recordes da equipa', se: 'team highs', jogo: null},
   {id: 'jogador', t: 'Cartão de jogador', te: 'Player card', s: 'nome, número, foto', se: 'name, number, photo', jogo: 'opcional'},
   {id: 'semana', t: 'Fim de semana', te: 'Weekend slate', s: 'todos os jogos do clube', se: 'every game, every team', jogo: null}
@@ -331,7 +331,7 @@ function opcoesJogo() {
   if (!m.jogo) return;
   let lista = m.jogo === 'futuro' ? futuros(S.eq) : jogados(S.eq).filter(g => !g.atribuido).reverse();
   if (m.jogo === 'opcional') lista = jogados(S.eq).filter(g => !g.atribuido).reverse();
-  const op = lista.map(g => { const f = g.data ? fdata(g.data) : null; return `<option value="${esc(g.id)}">${f ? `${f.dow} ${f.d} ${f.mes}` : t('a definir', 'TBD')} · ${g.emCasa ? 'vs' : t('em', '@')} ${esc(g.adv)}${g.jogado ? ` · ${g.nos}–${g.eles}` : ''}</option>`; });
+  const op = lista.map(g => { const f = g.data ? fdata(g.data) : null; return `<option value="${esc(g.id)}">${f ? t(`${f.dow} ${f.d} ${f.mes}`, `${f.dow}, ${f.mes} ${f.d}`) : t('a definir', 'TBD')} · ${g.emCasa ? 'vs' : t('em', '@')} ${esc(g.adv)}${g.jogado ? ` · ${g.nos}–${g.eles}` : ''}</option>`; });
   if (m.jogo === 'opcional') op.unshift(`<option value="">${t('Sem jogo', 'No game')}</option>`);
   $('sGame').innerHTML = op.join('') || `<option value="">${t('Sem jogos para este modelo', 'No games for this template')}</option>`;
   if (S.jogo && lista.some(g => g.id === S.jogo)) $('sGame').value = S.jogo;
@@ -443,12 +443,12 @@ const DESENHO = {
   vitoria() {
     const g = G.find(x => x.id === S.jogo);
     topo(eqLbl(g));
-    if (!g) { txt(t('SEM RESULTADO', 'NO FINAL YET'), W / 2, 900, 120); txt(t('Escolhe uma equipa com jogos', 'Pick a team with games'), W / 2, 980, 44, {fam: 'Barlow', peso: '600'}); return base(); }
+    if (!g) { txt(t('SEM RESULTADO', 'NO SCORE YET'), W / 2, 900, 120); txt(t('Escolhe uma equipa com jogos', 'Pick a team with games'), W / 2, 980, 44, {fam: 'Barlow', peso: '600'}); return base(); }
     const p = P();
     const titulo = g.win ? t('VITÓRIA', 'GOT THE W') : t('JOGO FEITO', 'FINAL');
     txt(titulo, W / 2, 620, g.win ? 260 : 200, {max: W - 120});
     const dif = g.nos - g.eles;
-    txt(g.win ? (dif >= 20 ? t(`+${dif} PONTOS DE DIFERENÇA`, `+${dif} BLOWOUT`) : dif <= 5 ? t('GANHO NO SUFOCO', 'CLUTCH W') : t(`+${dif} NO MARCADOR`, `WON BY ${dif}`)) : t('CABEÇA ERGUIDA', 'HEADS UP. NEXT ONE.'), W / 2, 715, 58, {fam: 'Barlow Condensed', peso: '800', cor: p.acc});
+    txt(g.win ? (dif >= 20 ? t(`+${dif} PONTOS DE DIFERENÇA`, `${dif}-POINT BLOWOUT`) : dif <= 5 ? t('GANHO NO SUFOCO', 'CLUTCH W') : t(`+${dif} NO MARCADOR`, `WON BY ${dif}`)) : t('CABEÇA ERGUIDA', 'HEADS HIGH. ON TO THE NEXT.'), W / 2, 715, 58, {fam: 'Barlow Condensed', peso: '800', cor: p.acc});
     placar(g, 820);
     let y = periodos(g, 1340) + 40;
     let frase = '';
@@ -466,7 +466,7 @@ const DESENHO = {
     topo(eqLbl(g));
     if (!g) { txt(t('SEM JOGOS', 'NO GAMES'), W / 2, 900, 140); return base(); }
     const p = P(), dd = g.data ? dias(hoje(), g.data) : 99;
-    txt(dd === 0 ? t('DIA DE JOGO', 'GAME DAY') : dd === 1 ? t('AMANHÃ HÁ JOGO', 'GAME DAY EVE') : t('PRÓXIMO JOGO', 'NEXT UP'), W / 2, 520, 170, {max: W - 120});
+    txt(dd === 0 ? t('DIA DE JOGO', 'GAME DAY') : dd === 1 ? t('AMANHÃ HÁ JOGO', 'GAME TOMORROW') : t('PRÓXIMO JOGO', 'NEXT UP'), W / 2, 520, 170, {max: W - 120});
     txt(compCurta(g).toUpperCase(), W / 2, 600, 46, {fam: 'Barlow Condensed', peso: '800', cor: p.acc});
     const a = g.emCasa ? ['emblema', 'Atlético'] : [g.lAdv, g.adv], b = g.emCasa ? [g.lAdv, g.adv] : ['emblema', 'Atlético'];
     logo(a[0], 280, 850, 300); logo(b[0], W - 280, 850, 300);
@@ -496,7 +496,7 @@ const DESENHO = {
   epoca() {
     topo(eqLbl());
     const n = numeros(S.eq), p = P();
-    const tit = n.n === 0 ? t('A COMEÇAR', 'SEASON TIP-OFF') : n.d === 0 ? t('INVICTOS', 'UNBEATEN') : n.seq >= 2 ? t(`${n.seq} SEGUIDAS`, `${n.seq} STRAIGHT`) : t('A NOSSA ÉPOCA', 'OUR SEASON');
+    const tit = n.n === 0 ? t('A COMEÇAR', 'SEASON TIP-OFF') : n.d === 0 ? t('INVICTOS', 'UNDEFEATED') : n.seq >= 2 ? t(`${n.seq} SEGUIDAS`, `${n.seq} STRAIGHT`) : t('A NOSSA ÉPOCA', 'OUR SEASON');
     txt(tit, W / 2, 560, 210, {max: W - 120});
     txt(EQ[S.eq].liga.toUpperCase(), W / 2, 650, 50, {fam: 'Barlow Condensed', peso: '800', cor: p.acc});
     txt(`${n.v}–${n.d}`, W / 2, 1010, 340, {max: W - 160});
@@ -507,7 +507,7 @@ const DESENHO = {
       ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fillStyle = g.win ? p.acc : p.box; ctx.fill();
       txt(g.win ? t('V', 'W') : t('D', 'L'), cx, cy + 18, 48, {cor: g.win ? (p.acc === '#ffd100' ? '#0b1633' : '#fff') : p.fg});
     });
-    if (ult.length) txt(t('os últimos jogos, do mais antigo ao mais recente', 'last games, oldest to newest'), W / 2, 1330, 34, {fam: 'Barlow', peso: '600', cor: p.mut});
+    if (ult.length) txt(t('os últimos jogos, do mais antigo ao mais recente', 'last games, oldest first'), W / 2, 1330, 34, {fam: 'Barlow', peso: '600', cor: p.mut});
     rr(70, 1400, W - 140, 220, 36, p.box);
     txt(dec(n.med.toFixed(1)), W / 4 + 40, 1530, 110); txt(t('pontos por jogo', 'points per game'), W / 4 + 40, 1585, 34, {fam: 'Barlow', peso: '700', max: 380});
     txt(n.maior ? `+${n.maior.nos - n.maior.eles}` : '—', W * 3 / 4 - 40, 1530, 110); txt(t('maior vitória', 'biggest blowout'), W * 3 / 4 - 40, 1585, 34, {fam: 'Barlow', peso: '700', max: 380});
@@ -523,7 +523,7 @@ const DESENHO = {
       [n.maisPts ? n.maisPts.nos : '—', n.maisPts ? t(`recorde, ao ${n.maisPts.adv}`, `season high, vs ${n.maisPts.adv}`) : t('recorde num jogo', 'season high')],
       [n.melhorQ ? n.melhorQ.pts : '—', t('pontos num só período', 'points in one quarter')],
       [n.qJ ? Math.round(n.qG / n.qJ * 100) + '%' : '—', t('períodos ganhos', 'quarters won')],
-      [n.remontadas.length, n.remontadas.length === 1 ? t('reviravolta', 'comeback W') : t('reviravoltas', 'comeback Ws')],
+      [n.remontadas.length, n.remontadas.length === 1 ? t('reviravolta', 'comeback win') : t('reviravoltas', 'comeback wins')],
       [n.casaN ? `${n.casaV}–${n.casaN - n.casaV}` : '—', t('em casa', 'at home')]
     ];
     const cw = (W - 140 - 30) / 2, ch = 250;
@@ -553,10 +553,10 @@ const DESENHO = {
     base();
   },
   semana() {
-    topo(t('Clube inteiro', 'Whole club'));
+    topo(t('Clube inteiro', 'All teams'));
     const p = P();
     let lista = futuros().filter(g => dias(hoje(), g.data) <= 7), titulo = t('FIM DE SEMANA', 'WEEKEND SLATE'), sub = t('OS JOGOS DE TODAS AS EQUIPAS', 'EVERY TEAM, EVERY GAME');
-    if (!lista.length) { lista = jogados().filter(g => !g.atribuido && g.data && dias(g.data, hoje()) <= 7).reverse(); titulo = t('A SEMANA', 'WEEK IN REVIEW'); sub = t('OS RESULTADOS DE TODAS AS EQUIPAS', 'ALL THE FINALS, ALL TEAMS'); }
+    if (!lista.length) { lista = jogados().filter(g => !g.atribuido && g.data && dias(g.data, hoje()) <= 7).reverse(); titulo = t('A SEMANA', 'WEEK IN REVIEW'); sub = t('OS RESULTADOS DE TODAS AS EQUIPAS', 'EVERY SCORE, EVERY TEAM'); }
     lista = lista.slice(0, 7);
     txt(titulo, W / 2, 500, 190, {max: W - 120});
     txt(sub, W / 2, 580, 46, {fam: 'Barlow Condensed', peso: '800', cor: p.acc});
@@ -568,7 +568,7 @@ const DESENHO = {
       txt(f ? `${f.dow} ${f.d}`.toUpperCase() : '', 100, y + 112, 44, {al: 'left', max: 200});
       logo(g.lAdv, 400, y + 76, 100);
       // por baixo do adversário, onde se joga: em casa na Tapadinha, ou o nome do pavilhão
-      const onde = g.jogado ? '' : g.tap ? t('Jogamos em casa, na Tapadinha', 'Home game at the Tapadinha') : pavStory(g);
+      const onde = g.jogado ? '' : g.tap ? t('Jogamos em casa, na Tapadinha', 'Home game at Tapadinha') : pavStory(g);
       txt('vs ' + g.adv, 470, y + (onde ? 72 : 92), 46, {fam: 'Barlow Condensed', peso: '800', al: 'left', max: 340});
       if (onde) txt(onde, 470, y + 120, 25, {fam: 'Barlow', peso: '500', cor: p.acc, al: 'left', max: 360});
       txt(g.jogado ? `${g.nos}–${g.eles}` : (g.hora || '--:--'), W - 100, y + 98, 64, {al: 'right', max: 200, cor: g.jogado && g.win ? p.acc : p.fg});
@@ -601,7 +601,7 @@ function tiposVideo() {
 }
 async function gravarVideo() {
   const v = S.foto, mime = tiposVideo();
-  if (!mime) { toast(t('Este browser não grava vídeo: experimente o Chrome ou o Safari recente', 'This browser can’t record video: try a recent Chrome or Safari')); return null; }
+  if (!mime) { toast(t('Este browser não grava vídeo: experimente o Chrome ou o Safari recente', 'This browser can’t record video. Try the latest Chrome or Safari.')); return null; }
   const dur = Math.min(isFinite(v.duration) ? v.duration : VID_MAX, VID_MAX);
   gravando = true; $('dl').disabled = $('sh').disabled = true;
   const rotulo = $('dl').textContent;
@@ -640,7 +640,7 @@ async function descarregar(pronto) {
   const b = fs.blob;
   if (DLS) {
     try { await DLS.save({filename: fs.nome, data: b}); toast(t('Story descarregado', 'Story saved')); }
-    catch (e) { toast(t('Descarga cancelada', 'Download cancelled')); }
+    catch (e) { toast(t('Descarga cancelada', 'Download canceled')); }
     return;
   }
   const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = fs.nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast(t('Story descarregado', 'Story saved'));
@@ -694,9 +694,9 @@ function htmlPlantel() {
       <p class="hint">Só o nome próprio. Se houver dois iguais, a inicial do apelido (Martim S.). Quem não tiver autorização não aparece.</p>
       <div style="display:flex;gap:8px;margin-top:10px"><button class="btn b" type="button" id="plGuardar" style="flex:1">Guardar plantel</button><button class="btn" type="button" id="plCancelar">Cancelar</button></div></div>`;
   } else if (lista.length) {
-    h += `<div class="plantel">${lista.map((j, i) => `<button class="pl" type="button" data-pl="${i}"><b>${j.n ?? '–'}</b><span>${esc(j.nome)}</span><small>${j.st && j.st.j ? `${umaCasa(j.st.pts / j.st.j)} ${t('pts', 'PPG')} · ${umaCasa(j.st.tr / j.st.j)} ${t('res', 'RPG')}` : esc(posTxt(j.pos) || t('Jogador', 'Player'))}</small></button>`).join('')}</div><p class="hint">${fpb ? t('Plantel e números da FPB, por jogo. ', 'Roster and per-game stats from the federation. ') : ''}${t('Toque num jogador para fazer o cartão dele.', 'Tap a player to make his card.')}</p>`;
+    h += `<div class="plantel">${lista.map((j, i) => `<button class="pl" type="button" data-pl="${i}"><b>${j.n ?? '–'}</b><span>${esc(j.nome)}</span><small>${j.st && j.st.j ? `${umaCasa(j.st.pts / j.st.j)} ${t('pts', 'PPG')} · ${umaCasa(j.st.tr / j.st.j)} ${t('res', 'RPG')}` : esc(posTxt(j.pos) || t('Jogador', 'Player'))}</small></button>`).join('')}</div><p class="hint">${fpb ? t('Plantel e números da FPB, por jogo. ', 'Roster and per-game stats from the federation. ') : ''}${t('Toque num jogador para fazer o cartão dele.', 'Tap a player to make their card.')}</p>`;
   } else {
-    h += `<div class="empty">${PODE ? t('Ainda sem plantel. Carregue em «Editar plantel» para meter os nomes e os números.', 'No roster yet. Tap «Edit» to add names and numbers.') : t('O plantel ainda não foi preenchido.', 'Roster coming soon.')}</div>`;
+    h += `<div class="empty">${PODE ? t('Ainda sem plantel. Carregue em «Editar plantel» para meter os nomes e os números.', 'No roster yet. Tap “Edit” to add names and numbers.') : t('O plantel ainda não foi preenchido.', 'Roster coming soon.')}</div>`;
   }
   return h;
 }
@@ -823,7 +823,7 @@ function aplicarLingua() {
   const fr = $('sMsg').value; $('sMsg').innerHTML = FRASES.map((f, i) => `<option value="${i}">${esc(t(f[0], f[1]))}</option>`).join(''); $('sMsg').value = fr || '0';
   document.querySelectorAll('#lang b').forEach(b => b.classList.toggle('on', b.dataset.l === LANG));
   $('foot').textContent = t(`Dados públicos da FPB, recolhidos a ${D.atualizado || '—'}. ${G.filter(g => g.jogado).length} resultados e ${G.filter(g => !g.jogado).length} jogos por jogar. App independente e gratuita do basquetebol do Atlético.`,
-    `Public data from the Portuguese Basketball Federation, pulled ${D.atualizado || '—'}. ${G.filter(g => g.jogado).length} finals and ${G.filter(g => !g.jogado).length} games still to play. An independent, free app for Atlético basketball.`);
+    `Public data from the Portuguese Basketball Federation, updated ${D.atualizado || '—'}. ${G.filter(g => g.jogado).length} final scores, ${G.filter(g => !g.jogado).length} games to go. A free, independent app for Atlético basketball.`);
 }
 aplicarLingua();
 $('lang').addEventListener('click', () => {

@@ -74,10 +74,10 @@
     bg = document.createElement('div'); bg.className = 'av-bg';
     bg.innerHTML = `<div class="av" role="dialog" aria-modal="true" aria-labelledby="avT">
       <h3 id="avT">${on ? t('Avisos de jogo ligados', 'Game alerts are on') : t('O Atlético joga em casa? Nós avisamos', 'Home game? We’ll let you know')}</h3>
-      <p class="sub">${t('Recebes um aviso quando há jogo na Tapadinha. Chega no próprio dia ou na véspera, se o jogo for de manhã.', 'You get an alert when there’s a game at Tapadinha. It comes on game day, or the evening before if it’s a morning game.')}</p>
+      <p class="sub">${t('Recebes um aviso quando há jogo na Tapadinha. Chega no próprio dia ou na véspera, se o jogo for de manhã.', 'You’ll get an alert whenever there’s a home game at Tapadinha: on game day, or the night before for morning games.')}</p>
       <div class="q">${t('Que equipas queres seguir?', 'Which teams do you follow?')}</div>
       <div class="eqs">${EQS.map(e => `<button type="button" class="eq" data-e="${e[0]}" aria-pressed="${sel.has(e[0])}"><i aria-hidden="true">✓</i>${t(e[1], e[2])}</button>`).join('')}</div>
-      <div class="msg" role="status" ${negado ? '' : 'hidden'}>${negado ? t('Os avisos desta app estão bloqueados no telemóvel. Abre as Definições, procura «Atlético» nas notificações e permite-as.', 'Alerts for this app are blocked on your phone. Open Settings, find “Atlético” under notifications and allow them.') : ''}</div>
+      <div class="msg" role="status" ${negado ? '' : 'hidden'}>${negado ? t('Os avisos desta app estão bloqueados no telemóvel. Abre as Definições, procura «Atlético» nas notificações e permite-as.', 'Alerts for this app are blocked on your phone. Open Settings, find “Atlético” under Notifications and allow them.') : ''}</div>
       <div class="acts"><button class="btn b" type="button" data-a="ok" ${negado ? 'disabled' : ''}>${on ? t('Guardar', 'Save') : t('Ligar avisos', 'Turn on alerts')}</button>
       <button class="depois" type="button" data-a="${on ? 'off' : 'fechar'}">${on ? t('Desligar avisos', 'Turn off alerts') : t('Agora não', 'Not now')}</button></div></div>`;
     const msg = bg.querySelector('.msg'), ok = bg.querySelector('[data-a=ok]');
@@ -97,7 +97,7 @@
           fechar(); barra(); rodape(); return;
         }
         // O pedido de autorização tem de sair logo no toque, senão o iPhone recusa.
-        if (await Notification.requestPermission() !== 'granted') { diz(t('Sem a tua autorização não conseguimos avisar. Podes ligar mais tarde, no fundo da página.', 'We can’t alert you without permission. You can turn this on later, at the bottom of the page.')); a.disabled = false; return; }
+        if (await Notification.requestPermission() !== 'granted') { diz(t('Sem a tua autorização não conseguimos avisar. Podes ligar mais tarde, no fundo da página.', 'We can’t send alerts without your permission. You can turn them on later at the bottom of the page.')); a.disabled = false; return; }
         ok.textContent = t('A ligar…', 'Turning on…');
         await grava(await inscreve(), eq);
         bg && (bg.querySelector('.av').innerHTML = `<h3>${t('Está feito. Vemo-nos na Tapadinha!', 'All set. See you at Tapadinha!')}</h3><p class="sub">${t('Da próxima vez que o Atlético jogar em casa, o aviso chega cá.', 'Next time Atlético plays at home, you’ll hear from us.')}</p><div class="acts"><button class="btn b" type="button" data-a="fechar">${t('Vamos a isso', 'Let’s go')}</button></div>`);
@@ -113,7 +113,7 @@
     if (bar) bar.remove(); bar = null;
     if (!visivel() || !(instalada || ensaio()) || ligados() || le('acp-avisos-fechou') || Notification.permission === 'denied') return;
     bar = document.createElement('div'); bar.className = 'av-bar';
-    bar.innerHTML = `${SINO}<div class="tx">${t('Avisos de jogo', 'Game alerts')}<small>${t('Quando o Atlético joga em casa', 'When Atlético plays at home')}</small></div><button class="btn" type="button">${t('Receber', 'Get them')}</button><button class="x" type="button" aria-label="${t('Fechar', 'Close')}">×</button>`;
+    bar.innerHTML = `${SINO}<div class="tx">${t('Avisos de jogo', 'Game alerts')}<small>${t('Quando o Atlético joga em casa', 'When Atlético plays at home')}</small></div><button class="btn" type="button">${t('Receber', 'Turn on')}</button><button class="x" type="button" aria-label="${t('Fechar', 'Close')}">×</button>`;
     bar.querySelector('.btn').onclick = abrir;
     bar.querySelector('.x').onclick = () => { guarda('acp-avisos-fechou', '1'); bar.remove(); bar = null; };
     const v = document.getElementById('v-hoje'); v.insertBefore(bar, v.firstChild);

@@ -88,7 +88,7 @@ def mensagem(jogos, quando, dia, lang='pt'):
         when = 'Home game today 🏀' if quando == 'dia' else 'Home game tomorrow 🏀'
         if len(jogos) > 1: when = f"{len(jogos)} home games {'today' if quando == 'dia' else 'tomorrow'} 🏀"
         corpo = ' · '.join(f"{EQUIPAS[j['eq']][1]} vs {adversario(j['adv'], True)}, {hora(j['hora'], True)}" for j in jogos)
-        return {'t': when, 'b': corpo + '. Tapadinha, Alcântara. Come be loud.'}
+        return {'t': when, 'b': corpo + '. Tapadinha, Alcântara. Come get loud.'}
     if len(jogos) > 1:
         n = len(jogos)
         corpo = '. '.join(f"{hora(j['hora'])}: {EQUIPAS[j['eq']][0]} contra {adversario(j['adv'])}" for j in jogos)
