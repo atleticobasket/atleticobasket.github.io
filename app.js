@@ -9,6 +9,7 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '
 let LANG = 'pt';
 try { LANG = localStorage.getItem('acp-lang') || (/^pt/i.test(navigator.language || 'pt') ? 'pt' : 'en'); } catch (e) {}
 const t = (pt, en) => LANG === 'en' ? en : pt;
+const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const dec = v => LANG === 'en' ? String(v) : String(v).replace('.', ',');
 const LOC = () => LANG === 'en' ? 'en-US' : 'pt-PT';
 const DOWS = {pt: ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'], en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']};
@@ -345,7 +346,7 @@ function renderStudio() {
   $('bgs').innerHTML = FUNDOS.map(f => `<button type="button" aria-label="Fundo ${f.id}" class="${f.id === S.fundo && !S.foto ? 'on' : ''}" data-bg="${f.id}" style="background:${f.c}"></button>`).join('');
   $('semFoto').hidden = !S.foto;
   $('semFoto').textContent = eVideo() ? t('Tirar o vídeo', 'Remove video') : t('Tirar a foto', 'Remove photo');
-  $('dl').textContent = eVideo() ? t('Descarregar vídeo', 'Download video') : t('Descarregar', 'Download');
+  $('dl').textContent = IOS ? t('Guardar nas Fotos', 'Save to Photos') : eVideo() ? t('Descarregar vídeo', 'Download video') : t('Descarregar', 'Download');
   opcoesJogo();
   desenhar();
 }
@@ -649,7 +650,6 @@ async function descarregar(pronto) {
    O telemóvel só deixa abrir a folha de partilha logo a seguir a um toque. Uma imagem fica pronta num instante;
    gravar o vídeo demora, e nessa altura o toque já «passou»: por isso, quando o vídeo acaba, pede-se um toque novo.
    No iPhone uma página não consegue escrever nas Fotos: o caminho mais curto é a folha de partilha («Guardar imagem/vídeo»). */
-const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const ficheiro = fs => new File([fs.blob], fs.nome, {type: fs.type});
 const podePartilhar = fs => { try { return !!(navigator.share && navigator.canShare && navigator.canShare({files: [ficheiro(fs)]})); } catch (e) { return false; } };
 async function partilhar(fs) {
