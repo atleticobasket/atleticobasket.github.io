@@ -645,16 +645,43 @@ async function descarregar(pronto) {
   }
   const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = fs.nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast(t('Story descarregado', 'Story saved'));
 }
-$('dl').addEventListener('click', () => descarregar());
-$('sh').addEventListener('click', async () => {
+/* Partilhar e guardar.
+   O telemóvel só deixa abrir a folha de partilha logo a seguir a um toque. Uma imagem fica pronta num instante;
+   gravar o vídeo demora, e nessa altura o toque já «passou»: por isso, quando o vídeo acaba, pede-se um toque novo.
+   No iPhone uma página não consegue escrever nas Fotos: o caminho mais curto é a folha de partilha («Guardar imagem/vídeo»). */
+const IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const ficheiro = fs => new File([fs.blob], fs.nome, {type: fs.type});
+const podePartilhar = fs => { try { return !!(navigator.share && navigator.canShare && navigator.canShare({files: [ficheiro(fs)]})); } catch (e) { return false; } };
+async function partilhar(fs) {
+  try { await navigator.share({files: [ficheiro(fs)]}); return 'ok'; }
+  catch (e) { return e && e.name === 'AbortError' ? 'fechou' : 'falhou'; }
+}
+function videoPronto(fs) {
+  const bg = document.createElement('div'); bg.className = 'pronto-bg';
+  bg.innerHTML = `<div class="pronto" role="dialog" aria-modal="true"><h3>${t('O vídeo está pronto', 'Your video is ready')}</h3>
+    <p>${IOS ? t('Na folha que abre a seguir, escolhe o Instagram para publicar ou «Guardar vídeo» para ficar nas Fotos.', 'On the next sheet, pick Instagram to post it, or “Save Video” to keep it in Photos.') : t('Leva-o para o Instagram ou guarda-o no telemóvel.', 'Send it to Instagram or save it to your phone.')}</p>
+    <button class="btn b" type="button" data-a="sh">${IOS ? t('Partilhar ou guardar', 'Share or save') : t('Partilhar', 'Share')}</button>
+    ${IOS ? '' : `<button class="btn" type="button" data-a="dl">${t('Descarregar', 'Download')}</button>`}
+    <button class="x" type="button" data-a="x">${t('Fechar', 'Close')}</button></div>`;
+  document.body.appendChild(bg);
+  bg.addEventListener('click', async e => {
+    const a = e.target === bg ? 'x' : (e.target.closest('[data-a]') || {dataset: {}}).dataset.a;
+    if (!a) return;
+    if (a === 'sh') { const r = await partilhar(fs); if (r === 'fechou') return; if (r === 'falhou') descarregar(fs); }
+    if (a === 'dl') descarregar(fs);
+    bg.remove();
+  });
+}
+async function sair(guardar) {
   if (gravando) return;
+  if (guardar && !IOS) return descarregar();
   const fs = await ficheiroStory(); if (!fs) return;
-  const f = new File([fs.blob], fs.nome, {type: fs.type});
-  try {
-    if (navigator.canShare && navigator.canShare({files: [f]})) { await navigator.share({files: [f]}); return; }
-  } catch (e) { if (e.name === 'AbortError') return; }
-  descarregar(fs);
-});
+  if (!podePartilhar(fs)) return descarregar(fs);
+  if (/^video/.test(fs.type)) return videoPronto(fs);
+  if (await partilhar(fs) === 'falhou') descarregar(fs);
+}
+$('dl').addEventListener('click', () => sair(true));
+$('sh').addEventListener('click', () => sair(false));
 
 /* ---------- plantel ---------- */
 const posApp = p => { const a = String(p || '').split('/'); return a.length > 1 && /extremo/i.test(a[0]) && /poste/i.test(a[1]) ? 'Extremo-poste' : (['Base', 'Extremo', 'Poste'].find(x => x.toLowerCase() === (a[0] || '').trim().toLowerCase()) || ''); };
