@@ -158,6 +158,7 @@ function montar() {
 
 const pavCurto = g => { if (g.manual) return ''; const v = String(g.pav || ''), i = v.lastIndexOf(','), p = (i > 0 ? v.slice(0, i) : v).trim();
   return /Tapadinha/i.test(p) ? 'Tapadinha' : p.replace(/^Pav(ilhão|\.)?\s*((Gimnodesportivo|Desportivo|Desp\.|Polidesportivo)\s*)?(d[aeo]s? )?/i, '').replace(/^Escola\b/i, 'Esc.').trim() || p; };
+const pavStory = g => { const c = pavCurto(g); return c && /^Pav/i.test(String(g.pav || '')) && !/^Esc\./.test(c) ? 'Pav. ' + c : c; };
 const jogados = eq => G.filter(g => g.jogado && (!eq || g.eq === eq));
 const futuros = eq => G.filter(g => !g.jogado && g.data && g.data >= hoje() && (!eq || g.eq === eq));
 
@@ -566,9 +567,10 @@ const DESENHO = {
       const f = g.data ? fdata(g.data) : null;
       txt(f ? `${f.dow} ${f.d}`.toUpperCase() : '', 100, y + 112, 44, {al: 'left', max: 200});
       logo(g.lAdv, 400, y + 76, 100);
-      const foraDaTap = g.emCasa && !g.tap && !g.jogado && pavCurto(g);
-      txt((g.emCasa ? 'vs ' : t('em ', '@ ')) + g.adv, 470, y + (foraDaTap ? 74 : 92), 46, {fam: 'Barlow Condensed', peso: '800', al: 'left', max: 340});
-      if (foraDaTap) txt(pavCurto(g), 470, y + 118, 30, {fam: 'Barlow', peso: '600', cor: p.mut, al: 'left', max: 340});
+      // por baixo do adversário, onde se joga: em casa na Tapadinha, ou o nome do pavilhão
+      const onde = g.jogado ? '' : g.tap ? t('Jogamos em casa, na Tapadinha', 'Home game at the Tapadinha') : pavStory(g);
+      txt('vs ' + g.adv, 470, y + (onde ? 72 : 92), 46, {fam: 'Barlow Condensed', peso: '800', al: 'left', max: 340});
+      if (onde) txt(onde, 470, y + 120, 25, {fam: 'Barlow', peso: '500', cor: p.acc, al: 'left', max: 360});
       txt(g.jogado ? `${g.nos}–${g.eles}` : (g.hora || '--:--'), W - 100, y + 98, 64, {al: 'right', max: 200, cor: g.jogado && g.win ? p.acc : p.fg});
     });
     if (!lista.length) txt(t('Sem jogos esta semana', 'No games this week'), W / 2, 900, 60, {fam: 'Barlow', peso: '700'});
