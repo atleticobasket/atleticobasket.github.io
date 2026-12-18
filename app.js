@@ -21,6 +21,9 @@ const dias = (a, b) => Math.round((dt(b) - dt(a)) / 864e5);
 const fdata = iso => { const d = dt(iso); return {dow: DOWS[LANG][d.getDay()], dowl: DOWLS[LANG][d.getDay()], d: d.getDate(), mes: MESS[LANG][d.getMonth()]}; };
 
 /* Frase de baixo dos stories: só estas (decisão do Gonçalo, 10/12/2026). */
+const SITIO = 'atleticobasket.pt';
+/* Endereço no fundo dos stories e story «A app»: feitos a 18/12/2026, desligados até o Gonçalo dar o ok. */
+const NOVOS_STORIES = false;
 const FRASES = [
   ['#sempreatletico  #ViverLutarVencer', '#sempreatletico  #ViverLutarVencer'],
   ['#sempreatletico', '#sempreatletico'],
@@ -125,7 +128,7 @@ if (PARTILHADO) {
 let G = [];
 function montar() {
   const fpb = D.jogos.map(j => {
-    const g = {id: j.id, data: j.data, hora: j.hora, casa: j.casa, fora: j.fora, lc: j.logoCasa, lf: j.logoFora, pav: j.pavilhao, comp: j.competicao, fase: j.fase || '', pc: j.ptsCasa, pf: j.ptsFora, per: j.periodos || [], box: Array.isArray(j.box) ? j.box : null};
+    const g = {id: j.id, data: j.data, hora: j.hora, video: j.video, casa: j.casa, fora: j.fora, lc: j.logoCasa, lf: j.logoFora, pav: j.pavilhao, comp: j.competicao, fase: j.fase || '', pc: j.ptsCasa, pf: j.ptsFora, per: j.periodos || [], box: Array.isArray(j.box) ? j.box : null};
     g.eq = (EQUIPAS.find(e => e.m(g)) || EQ.sen).id;
     return g;
   });
@@ -187,6 +190,19 @@ const $ = id => document.getElementById(id);
 const logoSrc = k => L[k] || '';
 const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2200); };
 
+/* ---------- YouTube do clube: ver em direto e rever o jogo ----------
+   A recolha liga cada jogo ao vídeo do canal (g.video). Nos Seniores na Tapadinha, que o clube costuma transmitir,
+   no dia do jogo o botão aparece mesmo sem vídeo agendado e abre o direto do canal. */
+const CANAL_YT = 'https://www.youtube.com/@atleticocp/live';
+const ytUrl = g => g.video ? 'https://www.youtube.com/watch?v=' + encodeURIComponent(g.video) : CANAL_YT;
+const daDireto = g => !g.jogado && !!g.data && g.data >= hoje() && (!!g.video || (g.data === hoje() && g.eq === 'sen' && g.tap && !g.manual));
+const aDar = g => { if (g.jogado || g.data !== hoje() || !g.hora) return false; const [h, m] = g.hora.split(':').map(Number), d = new Date(), min = d.getHours() * 60 + d.getMinutes() - (h * 60 + m); return min >= -40 && min <= 150; };
+const PLAY = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#e30613"/><path d="M10 7.8v8.4l6.6-4.2z" fill="#fff"/></svg>';
+function tiraYT(g) {
+  if (g.jogado && g.video) return `<a class="yt" target="_blank" rel="noopener" href="${ytUrl(g)}">${PLAY}<span>${t('Rever o jogo', 'Watch the replay')}</span><small>YouTube</small></a>`;
+  if (daDireto(g)) return `<a class="yt${aDar(g) ? ' agora' : ''}" target="_blank" rel="noopener" href="${ytUrl(g)}">${aDar(g) ? '<i class="pt"></i>' : PLAY}<span>${aDar(g) ? t('A dar agora: ver em direto', 'Live now: watch') : t('Em direto no YouTube', 'Live on YouTube')}</span><small>${aDar(g) ? 'YouTube' : esc(g.hora || '')}</small></a>`;
+  return '';
+}
 function linha(g) {
   const atrasado = !g.jogado && g.data && g.data < hoje();
   const f = g.data && !atrasado ? fdata(g.data) : null;
@@ -195,7 +211,8 @@ function linha(g) {
   let dir;
   if (g.jogado) dir = `<div class="sc">${g.pc}–${g.pf}<small><span class="tag ${g.win ? 'v' : 'dd'}">${g.win ? t('V', 'W') : t('D', 'L')}</span></small></div>`;
   else dir = `<div class="sc" style="font-size:18px">${g.hora ? esc(g.hora) : '—'}<small style="color:var(--mut)">${atrasado ? t('por jogar', 'postponed') : g.hora ? '' : t('hora a definir', 'tip-off TBD')}</small></div>`;
-  return `<button class="row${g.jogado ? ' past' : ''}" type="button" data-g="${esc(g.id)}"><div class="d">${f ? `<i>${f.dow}</i><b>${f.d}</b><i>${f.mes}</i>` : t('<i>a</i><b>?</b><i>definir</i>', '<i>date</i><b>?</b><i>TBD</i>')}</div><div><div class="t">${quem}</div><div class="s"><span class="tag e">${esc(eq)}</span>${esc(compCurta(g))}${!g.jogado && pavCurto(g) ? ' · ' + esc(pavCurto(g)) : ''}${g.manual ? t(' · lançado pelo clube', ' · posted by the club') : ''}${g.atribuido ? (g.win ? t(' · vitória atribuída', ' · W by forfeit') : t(' · derrota atribuída, ganhámos em campo', ' · forfeit L, we won on the court')) : ''}${atrasado ? t(` · estava marcado para ${fdata(g.data).d} ${fdata(g.data).mes}`, ` · originally ${fdata(g.data).mes} ${fdata(g.data).d}`) : ''}</div></div>${dir}</button>`;
+  const yt = tiraYT(g);
+  return `<button class="row${g.jogado ? ' past' : ''}${yt ? ' tv' : ''}" type="button" data-g="${esc(g.id)}"><div class="d">${f ? `<i>${f.dow}</i><b>${f.d}</b><i>${f.mes}</i>` : t('<i>a</i><b>?</b><i>definir</i>', '<i>date</i><b>?</b><i>TBD</i>')}</div><div><div class="t">${quem}</div><div class="s"><span class="tag e">${esc(eq)}</span>${esc(compCurta(g))}${!g.jogado && pavCurto(g) ? ' · ' + esc(pavCurto(g)) : ''}${g.manual ? t(' · lançado pelo clube', ' · posted by the club') : ''}${g.atribuido ? (g.win ? t(' · vitória atribuída', ' · W by forfeit') : t(' · derrota atribuída, ganhámos em campo', ' · forfeit L, we won on the court')) : ''}${atrasado ? t(` · estava marcado para ${fdata(g.data).d} ${fdata(g.data).mes}`, ` · originally ${fdata(g.data).mes} ${fdata(g.data).d}`) : ''}</div></div>${dir}</button>${yt}`;
 }
 
 /* ---------- patrocinador (ecrã inicial, por baixo do jogo em destaque) ---------- */
@@ -230,7 +247,7 @@ function renderHoje() {
     $('nextBox').innerHTML = `<div class="next"><div class="k"><span>${t('Próximo jogo', 'Next up')} · ${esc(EQ[prox.eq].nome)}</span><span>${esc(compCurta(prox))}</span></div>
       <div class="vs">${prox.emCasa ? casaL + `<div class="mid">${esc(prox.hora || '--:--')}<small>${esc(quando)}</small></div>` + advL : advL + `<div class="mid">${esc(prox.hora || '--:--')}<small>${esc(quando)}</small></div>` + casaL}</div>
       <div class="w">${esc(prox.pav)}</div>
-      <div class="acts"><button class="btn p" type="button" data-story="diajogo" data-g="${esc(prox.id)}">${t('Story do jogo', 'Game day story')}</button><a class="btn g" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(prox.pav)}">${t('Mapa', 'Directions')}</a></div></div>`;
+      <div class="acts"><button class="btn p" type="button" data-story="diajogo" data-g="${esc(prox.id)}">${t('Story do jogo', 'Game day story')}</button><a class="btn g" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(prox.pav)}">${t('Mapa', 'Directions')}</a>${daDireto(prox) ? `<a class="btn dir" target="_blank" rel="noopener" href="${ytUrl(prox)}"><i class="pt"></i>${t('Ver em direto', 'Watch live')}</a>` : ''}</div></div>`;
   } else $('nextBox').innerHTML = `<div class="empty">${t('Sem jogos marcados.', 'No games on the schedule.')}</div>`;
   const n = numeros(), eqs = new Set(jogados().map(g => g.eq)).size;
   $('clubNums').innerHTML = `<div class="st"><b>${n.v}</b><span>${t('vitórias', 'wins')}</span><small>${t(`em ${n.n} jogos oficiais`, `in ${n.n} official games`)}</small></div><div class="st"><b>${n.pm.toLocaleString(LOC())}</b><span>${t('pontos marcados', 'points scored')}</span><small>${t(`${eqs} equipas a jogar`, `${eqs} teams in action`)}</small></div><div class="st"><b>${numeros('sen').seq}</b><span>${t('seguidas', 'straight wins')}</span><small>${t('dos seniores', 'senior team streak')}</small></div>`;
@@ -306,8 +323,9 @@ const MODELOS = [
   {id: 'epoca', t: 'A nossa época', te: 'Our season', s: 'registo e forma', se: 'record and last 5', jogo: null},
   {id: 'numeros', t: 'Números', te: 'By the numbers', s: 'os recordes da equipa', se: 'team highs', jogo: null},
   {id: 'jogador', t: 'Cartão de jogador', te: 'Player card', s: 'nome, número, foto', se: 'name, number, photo', jogo: 'opcional'},
-  {id: 'semana', t: 'Fim de semana', te: 'This weekend', s: 'todos os jogos do clube', se: 'every game, every team', jogo: null}
-];
+  {id: 'semana', t: 'Fim de semana', te: 'This weekend', s: 'todos os jogos do clube', se: 'every game, every team', jogo: null},
+  {id: 'app', t: 'A app', te: 'The app', s: 'convida a malta a instalar', se: 'get people to install it', jogo: null}
+].filter(m => NOVOS_STORIES || m.id !== 'app');
 const FUNDOS = [{id: 'azul', c: '#1f4fbf'}, {id: 'noite', c: '#0b1633'}, {id: 'amarelo', c: '#ffd100'}, {id: 'vermelho', c: '#e30613'}];
 const S = {eq: 'sen', modelo: 'vitoria', jogo: null, fundo: 'azul', foto: null};
 const cv = $('cv'), ctx = cv.getContext('2d');
@@ -409,10 +427,17 @@ function topo(lbl) {
 function base(extra) {
   const p = P();
   const fr = FRASES[+$('sMsg').value] || FRASES[0], msg = t(fr[0], fr[1]);
-  if (extra) txt(extra, W / 2, H - 200, 36, {fam: 'Barlow', peso: '600', cor: p.mut});
-  txt(msg, W / 2, H - 130, 44, {fam: 'Barlow Condensed', peso: '800'});
-  const y = H - 60; [['#ffd100', 0], ['#e30613', 1], ['#1f4fbf', 2]].forEach(([c, i]) => { ctx.fillStyle = c; ctx.fillRect(i * W / 3, y, W / 3 + 1, 60); });
+  const sobe = NOVOS_STORIES ? 26 : 0;
+  if (extra) txt(extra, W / 2, H - 200 - sobe + (sobe ? 2 : 0), 36, {fam: 'Barlow', peso: '600', cor: p.mut});
+  txt(msg, W / 2, H - 130 - sobe - (sobe ? 2 : 0), 44, {fam: 'Barlow Condensed', peso: '800'});
+  if (!NOVOS_STORIES) return faixa();
+  // o endereço da app, com o emblema: cada story partilhado leva quem o vê até cá
+  ctx.font = '600 30px Barlow, sans-serif'; const wa = ctx.measureText(SITIO).width, xa = (W - wa - 50) / 2;
+  logo('emblema', xa + 18, H - 97, 40);
+  txt(SITIO, xa + 50, H - 86, 30, {fam: 'Barlow', peso: '600', cor: p.mut, al: 'left'});
+  faixa();
 }
+function faixa() { const y = H - 60; [['#ffd100', 0], ['#e30613', 1], ['#1f4fbf', 2]].forEach(([c, i]) => { ctx.fillStyle = c; ctx.fillRect(i * W / 3, y, W / 3 + 1, 60); }); }
 function eqLbl(g) { return EQ[g ? g.eq : S.eq].nome; }
 function quando(g) { if (!g.data) return t('Data a definir', 'Date TBD'); const f = fdata(g.data); return t(`${f.dowl}, ${f.d} ${f.mes}`, `${f.dowl}, ${f.mes} ${f.d}`); }
 function placar(g, y) {
@@ -576,6 +601,57 @@ const DESENHO = {
     });
     if (!lista.length) txt(t('Sem jogos esta semana', 'No games this week'), W / 2, 900, 60, {fam: 'Barlow', peso: '700'});
     base();
+  },
+  /* Story para dar a conhecer a app: um telemóvel com o próximo jogo e os últimos resultados a sério, e o endereço em grande. */
+  app() {
+    topo(t('Basquetebol', 'Basketball'));
+    const p = P(), N = '#0b1633', M = '#5b6680', BC = 'Barlow Condensed';
+    txt(t('O ATLÉTICO', 'ATLÉTICO'), W / 2, 428, 164, {max: W - 160});
+    txt(t('NO TEU TELEMÓVEL', 'ON YOUR PHONE'), W / 2, 566, 116, {cor: p.acc, max: W - 160});
+    const corta = (x, max, f) => { ctx.font = f; if (ctx.measureText(x).width <= max) return x; while (x.length > 3 && ctx.measureText(x + '…').width > max) x = x.slice(0, -1); return x.trim() + '…'; };
+    const fw = 440, fh = 820, fx = (W - fw) / 2, fy = 632, sx = fx + 14, sy = fy + 14, sw = fw - 28, sh = fh - 28, cx = W / 2;
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.45)'; ctx.shadowBlur = 70; ctx.shadowOffsetY = 34; rr(fx, fy, fw, fh, 64, '#070b18'); ctx.restore();
+    ctx.beginPath(); ctx.roundRect(fx + 1.5, fy + 1.5, fw - 3, fh - 3, 63); ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 3; ctx.stroke();
+    ctx.save(); ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh, 52); ctx.clip();
+    ctx.fillStyle = '#f2f4f9'; ctx.fillRect(sx, sy, sw, sh);
+    ctx.fillStyle = '#1f4fbf'; ctx.fillRect(sx, sy, sw, 128);
+    rr(cx - 56, sy + 14, 112, 28, 14, '#070b18');
+    logo('emblema', sx + 52, sy + 86, 56);
+    txt('Atlético Basket', sx + 92, sy + 98, 38, {fam: BC, peso: '800', cor: '#fff', al: 'left', max: sw - 120});
+    // próximo jogo do clube
+    const g = futuros().filter(x => x.hora)[0], cy = sy + 148;
+    rr(sx + 18, cy, sw - 36, 262, 26, '#fff');
+    txt(t('PRÓXIMO JOGO', 'NEXT GAME'), sx + 42, cy + 44, 24, {fam: BC, peso: '800', cor: M, al: 'left', max: 240});
+    if (g) {
+      txt(EQ[g.eq].nome.toUpperCase(), sx + sw - 42, cy + 44, 24, {fam: BC, peso: '800', cor: '#1f4fbf', al: 'right', max: 150});
+      logo(g.emCasa ? 'emblema' : g.lAdv, cx - 96, cy + 118, 96); logo(g.emCasa ? g.lAdv : 'emblema', cx + 96, cy + 118, 96);
+      txt('VS', cx, cy + 132, 38, {cor: N, max: 80});
+      const f = fdata(g.data);
+      txt(`${f.dow} ${f.d} ${f.mes} · ${g.hora}`.toUpperCase(), cx, cy + 212, 36, {fam: BC, peso: '800', cor: N, max: sw - 80});
+      txt(g.tap ? 'Tapadinha' : pavStory(g), cx, cy + 244, 22, {fam: 'Barlow', peso: '500', cor: M, max: sw - 80});
+    } else txt(t('Calendário a sair', 'Schedule coming soon'), cx, cy + 150, 30, {fam: 'Barlow', peso: '600', cor: N, max: sw - 80});
+    // últimos resultados
+    const ry = cy + 298;
+    txt(t('ÚLTIMOS RESULTADOS', 'LATEST SCORES'), sx + 42, ry, 24, {fam: BC, peso: '800', cor: M, al: 'left', max: 300});
+    jogados().filter(x => !x.atribuido).slice(-3).reverse().forEach((r, i) => {
+      const y = ry + 18 + i * 80;
+      rr(sx + 18, y, sw - 36, 68, 20, '#fff');
+      txt(EQ[r.eq].nome, sx + 42, y + 30, 26, {fam: BC, peso: '800', cor: N, al: 'left', max: 170});
+      txt(corta('vs ' + r.adv, 168, '500 19px Barlow, sans-serif'), sx + 42, y + 55, 19, {fam: 'Barlow', peso: '500', cor: M, al: 'left', max: 400});
+      ctx.beginPath(); ctx.arc(sx + sw - 60, y + 34, 19, 0, 7); ctx.fillStyle = r.win ? '#12924a' : '#e30613'; ctx.fill();
+      txt(r.win ? t('V', 'W') : t('D', 'L'), sx + sw - 60, y + 43, 24, {fam: BC, peso: '800', cor: '#fff', max: 30});
+      txt(`${r.nos}–${r.eles}`, sx + sw - 96, y + 47, 36, {cor: N, al: 'right', max: 130});
+    });
+    // barra de baixo da app
+    ctx.fillStyle = '#fff'; ctx.fillRect(sx, sy + sh - 86, sw, 86);
+    [[t('Hoje', 'Today'), 1], [t('Equipas', 'Teams'), 0], ['Stories', 0]].forEach(([n, on], i) => txt(n, sx + sw * (i + .5) / 3, sy + sh - 36, 23, {fam: 'Barlow', peso: '700', cor: on ? '#1f4fbf' : M, max: 120}));
+    ctx.restore();
+    // o endereço, em grande
+    rr((W - 780) / 2, 1506, 780, 132, 66, p.acc);
+    txt(SITIO, W / 2, 1598, 78, {cor: p.acc === '#ffd100' ? N : '#fff', max: 700});
+    txt(t('Jogos, resultados, classificações e stories', 'Games, scores, standings and stories'), W / 2, 1716, 38, {fam: 'Barlow', peso: '600', max: W - 160});
+    txt(t('Grátis. Instala-se num minuto.', 'Free. Takes a minute to install.'), W / 2, 1770, 34, {fam: 'Barlow', peso: '500', cor: p.mut, max: W - 160});
+    faixa();
   }
 };
 

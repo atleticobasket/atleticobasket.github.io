@@ -173,6 +173,89 @@ def classificacoes(comps):
     cache_p.write_text(json.dumps(cache))
     return out
 
+# ---- transmissões no YouTube do clube (diretos e jogos para rever) ----
+import unicodedata
+CANAL = 'UCrCYjGhMzIwY2UFIlQnUCkw'   # youtube.com/@atleticocp
+YT_UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0 Safari/537.36'
+SEM_PESO = {'clube', 'club', 'basket', 'basquetebol', 'basquete', 'sporting', 'sport', 'uniao', 'associacao', 'academica', 'atletico', 'grupo',
+            'desportivo', 'desportiva', 'futebol', 'ginasio', 'sociedade', 'recreativa', 'cultural', 'centro', 'nucleo', 'escola', 'sub'}
+def palavras(t):
+    t = ''.join(c for c in unicodedata.normalize('NFD', html.unescape(t).lower()) if not unicodedata.combining(c))
+    return re.findall(r'[a-z0-9]+', t)
+def yt(url):
+    return subprocess.run(['curl', '-sL', '-A', YT_UA, '-H', 'Cookie: SOCS=CAI; CONSENT=YES+1', '-H', 'Accept-Language: pt-PT', '--max-time', '40', url],
+                          capture_output=True, text=True, check=True).stdout
+def videos_canal():
+    """Vídeos do canal, guardados de recolha para recolha: {id: {t: título, p: dia em que apareceu, d: dia do direto}}."""
+    cache_p = AQUI / 'cache_videos.json'
+    cache = json.loads(cache_p.read_text()) if cache_p.exists() else {}
+    try:  # a lista oficial dos últimos vídeos (inclui os diretos agendados)
+        for e in re.findall(r'<entry>(.*?)</entry>', yt(f'https://www.youtube.com/feeds/videos.xml?channel_id={CANAL}'), re.S):
+            vid, tit, pub = (re.search(r, e) for r in (r'<yt:videoId>(.*?)<', r'<title>(.*?)<', r'<published>(.*?)<'))
+            if vid and tit:
+                v = cache.setdefault(vid.group(1), {})
+                v['t'] = html.unescape(tit.group(1)); v.setdefault('p', pub.group(1)[:10] if pub else None)
+    except Exception as e: print('youtube: lista falhou', e)
+    try:  # a página dos diretos, para os mais antigos (se o YouTube a der)
+        m = re.search(r'var ytInitialData = (\{.*?\});</script>', yt('https://www.youtube.com/@atleticocp/streams'), re.S)
+        def anda(o):
+            if isinstance(o, dict):
+                if 'lockupViewModel' in o:
+                    l = o['lockupViewModel']; tit = l.get('metadata', {}).get('lockupMetadataViewModel', {}).get('title', {}).get('content')
+                    if l.get('contentId') and tit: cache.setdefault(l['contentId'], {}).setdefault('t', tit)
+                elif 'videoRenderer' in o:
+                    r = o['videoRenderer']; tit = ''.join(x.get('text', '') for x in r.get('title', {}).get('runs', [])) or r.get('title', {}).get('simpleText')
+                    if r.get('videoId') and tit: cache.setdefault(r['videoId'], {}).setdefault('t', tit)
+                for x in o.values(): anda(x)
+            elif isinstance(o, list):
+                for x in o: anda(x)
+        if m: anda(json.loads(m.group(1)))
+    except Exception as e: print('youtube: página dos diretos falhou', e)
+    lisboa = None
+    try:
+        from zoneinfo import ZoneInfo
+        lisboa = ZoneInfo('Europe/Lisbon')
+    except Exception: pass
+    for vid, v in cache.items():  # a hora a que o direto começou, uma vez por vídeo (até 4 tentativas)
+        if v.get('d') or v.get('n', 0) >= 4 or not re.search(r'basquet|basket', v.get('t', ''), re.I): continue
+        try:
+            m = re.search(r'"startTimestamp":"([^"]+)"', yt(f'https://www.youtube.com/watch?v={vid}'))
+            if m:
+                quando = datetime.datetime.fromisoformat(m.group(1))
+                v['d'] = (quando.astimezone(lisboa) if lisboa else quando).strftime('%Y-%m-%d')
+            else: v['n'] = v.get('n', 0) + 1
+        except Exception: v['n'] = v.get('n', 0) + 1
+        time.sleep(0.3)
+    cache_p.write_text(json.dumps(cache, ensure_ascii=False, indent=0))
+    return cache
+def liga_videos(jogos):
+    """Põe em cada jogo em casa o vídeo do canal que lhe corresponde (campo «video»)."""
+    dia = lambda iso: datetime.date.fromisoformat(iso).toordinal()
+    casa = [j for j in jogos if j.get('data') and re.match(r'Atlético Clube', j.get('casa') or '')]
+    escolha = {}
+    for vid, v in videos_canal().items():
+        if not re.search(r'basquet|basket', v.get('t', ''), re.I): continue
+        tit = set(palavras(v['t'])); melhor = None
+        for j in casa:
+            if v.get('d'): perto = j['data'] == v['d']
+            elif v.get('p'): perto = dia(v['p']) - 1 <= dia(j['data']) <= dia(v['p']) + 10   # agendado dias antes, ou publicado na manhã seguinte
+            else: perto = False
+            if not perto: continue
+            comp, adv = j.get('competicao') or '', [w for w in palavras(j.get('fora') or '') if len(w) >= 3]
+            nome = any(w in tit for w in ([w for w in adv if w not in SEM_PESO] or adv))
+            div = ('cn1' in tit and '1ª Divisão' in comp) or ('cn2' in tit and '2ª Divisão' in comp) or ('taca' in tit and 'Taça' in comp)
+            outra = ('cn1' in tit and '1ª Divisão' not in comp) or ('cn2' in tit and '2ª Divisão' not in comp)
+            pts = 2 * nome + div
+            if outra or not (nome or (v.get('d') and div)): continue
+            if not melhor or pts > melhor[0]: melhor = (pts, j['id'])
+        if melhor:
+            ant = escolha.get(melhor[1])
+            if not ant or (bool(v.get('d')), v.get('d') or v.get('p') or '') > (bool(ant[1].get('d')), ant[1].get('d') or ant[1].get('p') or ''): escolha[melhor[1]] = (vid, v)
+    for j in jogos:
+        if j['id'] in escolha: j['video'] = escolha[j['id']][0]
+        else: j.pop('video', None)
+    return len(escolha)
+
 def main():
     res = get(f'https://www.fpb.pt/resultados/clube_41/?clube=41&epoca={EPOCA}')
     i = res.find('my-loadmore-target')
@@ -252,6 +335,17 @@ def main():
             tenho = {c['comp'] for c in clas}
             clas += [c for c in antigas if c['comp'] not in tenho]
         except Exception: pass
+    # Transmissões no YouTube do clube: se falhar, ficam os vídeos que já se conheciam.
+    try:
+        print(liga_videos(unicos), 'jogos com vídeo no YouTube')
+    except Exception as e:
+        print('youtube: falhou', e)
+        if SAIDA.exists():
+            try:
+                antes = {j['id']: j.get('video') for j in json.loads(SAIDA.read_text()).get('jogos', [])}
+                for j in unicos:
+                    if antes.get(j['id']): j['video'] = antes[j['id']]
+            except Exception: pass
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
     SAIDA.write_text(json.dumps({'atualizado': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), 'epoca': EPOCA, 'jogos': unicos, 'planteis': planteis, 'sugestoes': sugestoes, 'classificacoes': clas}, ensure_ascii=False, indent=1))
     print(len(unicos), 'jogos;', sum('ptsCasa' in j for j in unicos), 'com resultado;', len(clas), 'classificações →', SAIDA)
