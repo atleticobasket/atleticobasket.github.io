@@ -61,7 +61,8 @@ def em_casa(dia):
     js = [j for j in json.loads(JOGOS.read_text())['jogos']
           if j.get('data') == dia and j.get('hora') and 'ptsCasa' not in j
           and re.match(r'Atlético Clube Portugal', j['casa'], re.I) and 'Tapadinha' in (j.get('pavilhao') or '')]
-    return sorted(({'eq': equipa(j), 'hora': j['hora'].zfill(5), 'adv': j['fora']} for j in js), key=lambda j: j['hora'])
+    return sorted(({'eq': equipa(j), 'hora': j['hora'].zfill(5), 'adv': j['fora']} | ({'video': j['video']} if re.fullmatch(r'[\w-]{11}', j.get('video') or '') else {})
+                   for j in js), key=lambda j: j['hora'])
 
 # ---------- textos ----------
 # {e} equipa · {a} adversário com artigo · {h} hora
@@ -82,24 +83,32 @@ def ordem(dia):
     """Quantos dias de jogo em casa já houve: faz as frases rodar sem se repetirem de seguida."""
     return len({j['data'] for j in json.loads(JOGOS.read_text())['jogos'] if (j.get('data') or '9') < dia and 'Tapadinha' in (j.get('pavilhao') or '')})
 
+def direto(jogos, en=False):
+    """Última linha do aviso, para quem não pode ir: só quando o clube já tem o direto agendado no YouTube."""
+    com = [j for j in jogos if j.get('video')]
+    if not com: return ''
+    if len(com) == len(jogos): return ' Can’t make it? Watch live on YouTube.' if en else ' Não podes vir? Dá em direto no YouTube.'
+    e = EQUIPAS[com[0]['eq']]
+    return f' Can’t make it? The {e[1]} game is live on YouTube.' if en else f' Não podes vir? Os {e[0]} dão em direto no YouTube.'
+
 def mensagem(jogos, quando, dia, lang='pt'):
     en = lang == 'en'
     if en:
         when = 'Home game today 🏀' if quando == 'dia' else 'Home game tomorrow 🏀'
         if len(jogos) > 1: when = f"{len(jogos)} home games {'today' if quando == 'dia' else 'tomorrow'} 🏀"
         corpo = ' · '.join(f"{EQUIPAS[j['eq']][1]} vs {adversario(j['adv'], True)}, {hora(j['hora'], True)}" for j in jogos)
-        return {'t': when, 'b': corpo + '. Tapadinha, Alcântara. Come get loud.'}
+        return {'t': when, 'b': corpo + '. Tapadinha, Alcântara. Come get loud.' + direto(jogos, True)}
     if len(jogos) > 1:
         n = len(jogos)
         corpo = '. '.join(f"{hora(j['hora'])}: {EQUIPAS[j['eq']][0]} contra {adversario(j['adv'])}" for j in jogos)
-        return {'t': VARIOS[quando].format(n=EXTENSO.get(n, n)), 'b': f"{corpo}. {VARIOS_FIM.get(n, 'Dia inteiro no bairro.')}"}
+        return {'t': VARIOS[quando].format(n=EXTENSO.get(n, n)), 'b': f"{corpo}. {VARIOS_FIM.get(n, 'Dia inteiro no bairro.')}" + direto(jogos)}
     j = jogos[0]
     if quando == 'vespera' and j['hora'] < '13:00': lista = MANHA if j['eq'] in ADULTOS else MANHA_MIUDOS
     elif quando == 'vespera': lista = [('Amanhã o Atlético joga em casa 🏀', '{e} contra {a}, às {h}, na Tapadinha. Combina já com a malta do bairro.')]
     else: lista = NOITE if j['hora'] >= '20:00' else TARDE
     tit, corpo = lista[ordem(dia) % len(lista)]
     d = {'e': EQUIPAS[j['eq']][0], 'a': adversario(j['adv']), 'h': hora(j['hora'])}
-    return {'t': tit, 'b': corpo.format(**d)}
+    return {'t': tit, 'b': corpo.format(**d) + direto(jogos)}
 
 # ---------- quando ----------
 def devido(agora):
@@ -160,6 +169,10 @@ def enviar():
         js = [j for j in m['jogos'] if j['eq'] in p['eq']]
         if not js: fora += 1; continue
         corpo = mensagem(js, m['slot'], m['dia'], p.get('l', 'pt')) | {'g': f"{m['slot']}-{m['dia']}", 'u': SITE + '#hoje'}
+        # Com direto agendado: o vídeo e a hora do jogo, para o toque abrir a transmissão enquanto o jogo está a dar.
+        tv = next((j for j in js if j.get('video')), None)
+        if tv: corpo |= {'v': tv['video'], 'i': int(dt.datetime.fromisoformat(f"{m['dia']}T{tv['hora']}").replace(tzinfo=LX).timestamp() * 1000),
+                         'a': 'Watch live' if p.get('l') == 'en' else 'Ver em direto'}
         fim = dt.datetime.fromisoformat(f"{m['dia']}T{js[-1]['hora']}").replace(tzinfo=LX)
         ttl = max(600, min(86400, int((fim - dt.datetime.now(LX)).total_seconds())))
         try:
