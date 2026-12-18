@@ -60,7 +60,36 @@
 .inst .acts .btn{width:100%;min-height:50px;font-size:17px}
 .inst .depois{border:0;background:none;color:var(--mut);font-weight:700;min-height:40px;cursor:pointer}
 .inst .qr{display:block;width:190px;height:190px;margin:16px auto 6px;image-rendering:pixelated}
-.inst .url{text-align:center;font-weight:800;color:var(--b);font-size:17px}`;
+.inst .url{text-align:center;font-weight:800;color:var(--b);font-size:17px}
+.gi-bg{position:fixed;inset:0;z-index:50;background:rgba(11,22,51,.5);opacity:0;transition:opacity .2s}
+.gi-bg.on{opacity:1}
+.gi{position:absolute;top:0;left:0;right:0;max-width:520px;margin:0 auto;background:#fff;color:var(--ink);border-radius:0 0 22px 22px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 12px 16px;box-shadow:0 10px 30px rgba(11,22,51,.35);transform:translateY(-16px);transition:transform .25s}
+.gi-bg.on .gi{transform:none}
+.gi .cab{display:flex;align-items:center;gap:10px}
+.gi .cab img{width:40px;height:40px;border-radius:10px;flex:none}
+.gi h3{flex:1;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:21px;line-height:1.1;margin:0}
+.gi .x{border:0;background:#eef1f6;color:var(--n);width:36px;height:36px;border-radius:50%;font-size:22px;line-height:1;cursor:pointer;flex:none;padding:0}
+.gi ol{list-style:none;margin:6px 0 0;padding:0;counter-reset:p}
+.gi li{counter-increment:p;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;padding:7px 0;border-top:1px solid var(--line);font-size:15.5px;line-height:1.3}
+.gi li::before{content:counter(p);width:30px;height:30px;border-radius:50%;background:var(--b);color:#fff;font:400 16px/30px Anton,Impact,sans-serif;text-align:center}
+.gi li b{white-space:nowrap}
+.gi li small{display:block;color:var(--mut);font-size:13px;margin-top:3px}
+.gi .ic{display:inline-flex;vertical-align:-7px;width:28px;height:28px;padding:4px;border-radius:8px;background:#e8eefb;color:var(--b);margin:0 1px}
+.gi .ic svg{width:100%;height:100%}
+.gi .ios{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;background:#f2f2f7;color:#000;border-radius:11px;padding:8px 12px;font:400 15.5px/1.2 -apple-system,system-ui,sans-serif}
+.gi .ios svg{width:22px;height:22px;flex:none}
+.gi .barra{display:flex;align-items:center;gap:8px;margin-top:6px;background:#eef0f3;color:#3c4043;border-radius:999px;padding:4px 5px 4px 14px;font:400 14.5px/1.2 -apple-system,system-ui,sans-serif}
+.gi .barra>span:first-child{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gi .barra .ic{background:#fff;border-radius:50%;box-shadow:0 0 0 3px var(--y);margin:3px;vertical-align:0;flex:none}
+.gi .ios.az{display:inline-flex;color:#007aff;font-weight:600;padding:7px 14px}
+.gi-seta{position:absolute;bottom:calc(10px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--y);font-weight:800;font-size:15px;filter:drop-shadow(0 2px 6px rgba(11,22,51,.55));animation:gis 1.1s ease-in-out infinite;pointer-events:none}
+.gi-seta.dir{right:12px;align-items:flex-end}.gi-seta.dir svg{margin-right:10px}
+.gi-seta.meio{left:50%;margin-left:-60px;width:120px}
+.gi-seta span{background:var(--y);color:var(--n);border-radius:999px;padding:5px 12px}
+.gi-seta svg{width:34px;height:34px}
+@keyframes gis{50%{transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.gi-seta{animation:none}}
+@media(max-height:600px){.gi li{padding:6px 0;font-size:15px}.gi li small{display:none}.gi .barra{margin-top:3px;padding:1px 3px 1px 14px}.gi .barra .ic{width:26px;height:26px}.gi .cab img{width:34px;height:34px}.gi .x{width:32px;height:32px}.gi .ios{margin-top:4px;padding:6px 12px}.gi h3{font-size:19px}}`;
   document.head.appendChild(css);
 
   let pedido = null, bar = null, bg = null;
@@ -75,20 +104,6 @@
         t('Lá, toca em <b>Instalar</b>', 'Then tap <b>Install</b>')],
       copiar: true
     };
-    if (iOS) {
-      const onde = qual === 'safari'
-        ? t(`Toca em <b>Partilhar</b> ${ic('share')} na barra do Safari. Se não o vires, toca primeiro em ${ic('pontos')}`, `Tap <b>Share</b> ${ic('share')} in Safari’s toolbar. Don’t see it? Tap ${ic('pontos')} first`)
-        : qual === 'chrome'
-          ? t(`Toca em <b>Partilhar</b> ${ic('share')}, ao lado do endereço`, `Tap <b>Share</b> ${ic('share')}, next to the address bar`)
-          : t(`Abre o menu ${ic('pontos')} e toca em <b>Partilhar</b> ${ic('share')}`, `Open the ${ic('pontos')} menu and tap <b>Share</b> ${ic('share')}`);
-      return {
-        tit: t('Põe a app no teu iPhone', 'Add the app to your iPhone'),
-        sub: t('São 3 toques e fica com o ícone do Atlético, como qualquer app.', 'Three taps and the Atlético icon is on your Home Screen, just like any other app.'),
-        li: [onde,
-          t(`Desce na lista e escolhe <b>«Adicionar ao ecrã principal»</b> ${ic('mais')}`, `Scroll down and choose <b>“Add to Home Screen”</b> ${ic('mais')}`),
-          t('Toca em <b>«Adicionar»</b>, em cima à direita', 'Tap <b>“Add”</b> in the top right')]
-      };
-    }
     if (android) return pedido ? {
       tit: t('Põe a app no teu telemóvel', 'Add the app to your phone'),
       sub: t('Fica com o ícone do Atlético, abre em ecrã inteiro e atualiza-se sozinha. É grátis e não ocupa espaço.', 'You get the Atlético icon, it opens full screen and updates on its own. It’s free and takes up no space.'),
@@ -111,9 +126,36 @@
     };
   }
 
+  /* iPhone: a Apple não deixa instalar com um botão, por isso o guia fica no cimo do ecrã, à vista,
+     enquanto a pessoa toca nos botões do browser (o menu de partilha só tapa a metade de baixo). */
+  function guiaIOS() {
+    fechar(); guarda('acp-inst-visto', '1');
+    const v = +((ua.match(/Version\/(\d+)/) || [])[1]) || 0, novo = qual === 'safari' && v >= 26;
+    const um = qual === 'safari'
+      ? novo ? t(`Toca em ${ic('pontos')}, em baixo à direita, e depois em <b>Partilhar</b> ${ic('share')}<small>Se já vês ${ic('share')} na barra, toca-lhe logo.</small>`,
+                 `Tap ${ic('pontos')} in the bottom right, then <b>Share</b> ${ic('share')}<small>Already see ${ic('share')} in the bar? Tap that.</small>`)
+             : t(`Toca em <b>Partilhar</b> ${ic('share')}, na barra de baixo`, `Tap <b>Share</b> ${ic('share')} in the bottom bar`)
+      : qual === 'chrome' ? t('Toca em <b>Partilhar</b>, no fim da barra do endereço do Chrome:', 'Tap <b>Share</b> at the end of Chrome’s address bar:')
+          + `<span class="barra"><span>${location.host}</span>${ic('share')}</span>`
+      : t(`Abre o menu ${ic('pontos')} e toca em <b>Partilhar</b> ${ic('share')}`, `Open the ${ic('pontos')} menu and tap <b>Share</b> ${ic('share')}`);
+    const seta = qual !== 'safari' ? '' : `<div class="gi-seta ${novo ? 'dir' : 'meio'}"><span>${t('Começa aqui', 'Start here')}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5 13l7 7 7-7"/></svg></div>`;
+    bg = document.createElement('div'); bg.className = 'gi-bg';
+    bg.innerHTML = `<div class="gi" role="dialog" aria-labelledby="instT">
+      <div class="cab"><img src="icons/icon-192.png" alt=""><h3 id="instT">${t('Põe a app no teu iPhone', 'Add the app to your iPhone')}</h3><button class="x" type="button" data-a="fechar" aria-label="${t('Fechar', 'Close')}">×</button></div>
+      <ol>
+        <li><span>${um}</span></li>
+        <li><span>${t('Na lista, escolhe:', 'In the list, choose:')}<span class="ios"><span>${t('Adicionar ao ecrã principal', 'Add to Home Screen')}</span>${IC.mais}</span><small>${t('Não o vês? Desce na lista, ou toca em «Ver mais».', 'Don’t see it? Scroll down, or tap “View More”.')}</small></span></li>
+        <li><span>${t('Em cima, à direita, toca em', 'In the top right, tap')} <span class="ios az">${t('Adicionar', 'Add')}</span></span></li>
+      </ol></div>${seta}`;
+    bg.addEventListener('click', e => { if (e.target === bg || e.target.closest('[data-a="fechar"]')) fechar(); });
+    document.body.appendChild(bg);
+    requestAnimationFrame(() => bg && bg.classList.add('on'));
+  }
+
   function fechar() { if (!bg) return; const b = bg; bg = null; b.classList.remove('on'); setTimeout(() => b.remove(), 220); }
 
   function abrir() {
+    if (iOS && !dentro) return guiaIOS();
     fechar(); guarda('acp-inst-visto', '1');
     const p = passos();
     bg = document.createElement('div'); bg.className = 'inst-bg';
