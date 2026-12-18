@@ -5,9 +5,18 @@
 (() => {
   const ua = navigator.userAgent || '';
   const instalada = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
-  if (instalada) return;
   const iOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const android = /Android/i.test(ua);
+  if (instalada) {
+    // Conta as instalações, uma vez por telemóvel e sem dados de ninguém: só «iPhone, Android ou outro» e a data.
+    const conta = () => { try {
+      if (localStorage.getItem('acp-inst') || !window.firebase) return;
+      firebase.firestore().collection('instalacoes').add({p: iOS ? 'i' : android ? 'a' : 'o', em: firebase.firestore.FieldValue.serverTimestamp()})
+        .then(() => { try { localStorage.setItem('acp-inst', '1'); } catch (e) {} }).catch(() => {});
+    } catch (e) {} };
+    addEventListener('load', () => setTimeout(conta, 2500));
+    return;
+  }
   const movel = iOS || android;
   const dentro = /Instagram|FBAN|FBAV|FB_IAB|FBIOS|Messenger|TikTok|musical_ly|Bytedance|Snapchat|Line\/|LinkedInApp|Twitter|GSA\//i.test(ua) || (android && /; wv\)/.test(ua));
   const qual = /CriOS/.test(ua) ? 'chrome' : /FxiOS|Firefox/.test(ua) ? 'firefox' : /EdgiOS|EdgA/.test(ua) ? 'edge' : /SamsungBrowser/.test(ua) ? 'samsung' : 'safari';
