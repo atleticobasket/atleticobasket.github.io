@@ -234,6 +234,31 @@ function renderHoje() {
 }
 
 let eqAtual = 'sen';
+/* ---------- classificação (FPB: a série onde o Atlético está, em cada fase) ---------- */
+const faseTxt = f => {
+  const m = String(f || '').match(/^(\d+)ª Fase\s*-\s*(.+)$/);
+  if (!m) return String(f || '');
+  const g = m[2].match(/^F\d+G(\d+(?:-[A-Z])?)$/), s = m[2].match(/^Série (.+)$/);
+  const grupo = g ? t(`Grupo ${g[1]}`, `Group ${g[1]}`) : s ? t(`Série ${s[1]}`, `Group ${s[1]}`) : m[2];
+  return t(`${m[1]}.ª Fase · ${grupo}`, `Stage ${m[1]} · ${grupo}`);
+};
+const clasDe = eq => (D.classificacoes || []).filter(c => c && Array.isArray(c.linhas) && c.linhas.length && (EQUIPAS.find(e => e.m({comp: c.comp || '', fase: ''})) || {}).id === eq);
+const ordinal = n => LANG === 'en' ? n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th') : `${n}.º`;
+function tabelaClas(c) {
+  const th = (pt, en, tit, titEn) => `<th scope="col" title="${t(tit, titEn)}">${t(pt, en)}</th>`;
+  return `<table class="clas"><thead><tr><th scope="col" colspan="3"><span class="sr">${t('Equipa', 'Team')}</span></th>${th('J', 'GP', 'Jogos', 'Games played')}${th('V', 'W', 'Vitórias', 'Wins')}${th('D', 'L', 'Derrotas', 'Losses')}${th('+/−', '+/−', 'Diferença de pontos', 'Point differential')}${th('Pts', 'Pts', 'Pontos', 'Points')}</tr></thead><tbody>`
+    + c.linhas.map(l => { const k = l.nos ? 'emblema' : l.logo;
+      return `<tr${l.nos ? ' class="nos"' : ''}><td class="p">${esc(l.p)}</td><td class="l">${logoSrc(k) ? `<img src="${logoSrc(k)}" alt="" loading="lazy">` : ''}</td><th scope="row" class="n">${esc(l.nos ? curto(l.nome) : l.nome)}</th><td>${esc(l.j)}</td><td>${esc(l.v)}</td><td>${esc(l.d)}</td><td>${l.dif > 0 ? '+' : ''}${esc(l.dif)}</td><td class="pts">${esc(l.pts)}</td></tr>`; }).join('')
+    + '</tbody></table>';
+}
+function htmlClas(eq) {
+  const cs = clasDe(eq);
+  if (!cs.length) return '';
+  const atual = cs[cs.length - 1], antes = cs.slice(0, -1).reverse();
+  return `<h2>${t('Classificação', 'Standings')} <small class="fase">${esc(faseTxt(atual.fase))}</small></h2>${tabelaClas(atual)}`
+    + antes.map(c => `<details class="clant"><summary>${esc(faseTxt(c.fase))}</summary>${tabelaClas(c)}</details>`).join('')
+    + `<div class="clnota">${t('Vitória vale 2 pontos, derrota 1. Classificação da FPB.', 'A win is worth 2 points, a loss 1. Standings from the federation.')}</div>`;
+}
 function renderEquipa() {
   $('teamChips').innerHTML = EQUIPAS.map(e => `<button class="chip ${e.id === eqAtual ? 'on' : ''}" type="button" role="tab" aria-selected="${e.id === eqAtual}" data-eq="${e.id}">${esc(e.nome)}</button>`).join('');
   const e = EQ[eqAtual], n = numeros(eqAtual);
@@ -242,6 +267,8 @@ function renderEquipa() {
   let h = `<div class="team"><div><h3>${esc(e.nome)}</h3><div class="sub">${esc(e.liga)}</div></div><div class="rec">${n.v}–${n.d}<small>${t('vitórias–derrotas', 'W–L record')}</small></div>${n.n ? `<div class="form">${t('Últimos jogos', 'Last games')} ${forma}</div>` : ''}</div>`;
   if (n.n) {
     const tiles = [];
+    const cl = clasDe(eqAtual).slice(-1)[0], nos = cl && cl.linhas.find(l => l.nos);
+    if (nos) tiles.push([ordinal(nos.p), t('na classificação', 'in the standings'), faseTxt(cl.fase)]);
     if (n.d === 0) tiles.push([t('Invictos', 'Unbeaten'), t(`${n.v} jogos sem perder`, `${n.v}-0 start`), t('a época toda', 'perfect season so far')]);
     else if (n.seq >= 2) tiles.push([n.seq, t('vitórias seguidas', 'game win streak'), t('sequência atual', 'and counting')]);
     tiles.push([dec(n.med.toFixed(1)), t('pontos por jogo', 'points per game'), t(`sofremos ${dec(n.medS.toFixed(1))}`, `allowing ${dec(n.medS.toFixed(1))}`)]);
@@ -257,6 +284,7 @@ function renderEquipa() {
     h += `<div class="stats">${tiles.map(t => `<div class="st"><b>${esc(t[0])}</b><span>${esc(t[1])}</span><small>${esc(t[2])}</small></div>`).join('')}</div>`;
     h += `<div class="acts" style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn b" type="button" data-story="epoca" data-eq="${eqAtual}">${t('Story da época', 'Season story')}</button><button class="btn" type="button" data-story="numeros" data-eq="${eqAtual}">${t('Story dos números', 'Stats story')}</button></div>`;
   }
+  h += htmlClas(eqAtual);
   h += htmlPlantel();
   const fut = todos.filter(g => !g.jogado && g.data && g.data >= hoje()).concat(todos.filter(g => !g.jogado && (!g.data || g.data < hoje()))), pas = todos.filter(g => g.jogado).reverse();
   h += `<h2>${t('Próximos jogos', 'Upcoming games')}</h2>${fut.length ? fut.map(linha).join('') : `<div class="empty">${eqAtual === 'mini' ? t('O minibasquete não aparece na FPB: os jogos lançam-se no separador Lançar.', 'Minis games are not on the federation site: the club posts them here.') : t('Sem jogos marcados.', 'No games on the schedule.')}</div>`}`;

@@ -8,10 +8,10 @@ EPOCA = '2026/2027'
 UA = 'Mozilla/5.0'
 MESES = {'JAN':1,'FEV':2,'MAR':3,'ABR':4,'MAI':5,'JUN':6,'JUL':7,'AGO':8,'SET':9,'OUT':10,'NOV':11,'DEZ':12}
 
-def get(url, params=None):
+def get(url, params=None, post=False):
     cmd = ['curl', '-sL', '-A', UA, '--max-time', '60']
     if params:
-        cmd += ['-G', url] + sum([['--data-urlencode', f'{k}={v}'] for k, v in params], [])
+        cmd += ([] if post else ['-G']) + [url] + sum([['--data-urlencode', f'{k}={v}'] for k, v in params], [])
     else:
         cmd += [url]
     return subprocess.run(cmd, capture_output=True, text=True, check=True).stdout
@@ -113,6 +113,66 @@ def plantel_fpb(eid):
             j['st'] = st
     return list(jog.values())
 
+# ---- classificações ----
+# A FPB tem a classificação de cada competição por fase e série (as distritais são da AB Lisboa, associação 1).
+# Guarda-se só a série onde o Atlético está, em cada fase, tal como a FPB a ordena.
+AJAX = 'https://www.fpb.pt/wp-admin/admin-ajax.php'
+def norm(n):
+    return re.sub(r'\s+', ' ', html.unescape(n)).strip().lower()
+def ids_competicoes():
+    ids = {}
+    for cid, n in re.findall(r'href="/competicao/(\d+)"[^>]*>(.*?)</a>', get('https://www.fpb.pt/competicoes/'), re.S):
+        ids.setdefault(norm(limpa(n)), cid)
+    for esc in ['Sub 14', 'Sub 16', 'Sub 18', 'Sénior']:
+        r = get(AJAX, [('action', 'get_competicoes'), ('epoca', EPOCA), ('escalao', esc), ('genero', 'masculino'), ('radio', 'true'), ('associacao', '1')], post=True)
+        for cid, n in re.findall(r'data-id="(\d+)"[^>]*value="([^"]*)"', r):
+            ids.setdefault(norm(n), cid)
+        time.sleep(0.3)
+    return ids
+def linhas_fase(corpo):
+    out = []
+    for r in corpo.split('<div class="team-row')[1:]:
+        nome = re.search(r'only-desktop">(.*?)</h5>', r, re.S)
+        sig = re.search(r'only-mobile">(.*?)</h5>', r, re.S)
+        logo = re.search(r'<img[^>]+src="([^"]*)"', r)
+        pos = re.search(r'class="number[^"]*">\s*<h5>(.*?)</h5>', r, re.S)
+        n = [limpa(x) for x in re.findall(r'<h5>(.*?)</h5>', r.split('</a>')[-1], re.S)]
+        if not nome or len(n) < 8 or not all(re.fullmatch(r'-?\d+', x) for x in n[:8]):
+            continue
+        j, v, d, fc, pm, ps, dif, pts = map(int, n[:8])
+        nm = limpa(nome.group(1))
+        out.append({'p': int(limpa(pos.group(1))) if pos and limpa(pos.group(1)).isdigit() else len(out) + 1, 'nome': nm, 'sig': limpa(sig.group(1)) if sig else '',
+                    'logo': logo.group(1) if logo else '', 'j': j, 'v': v, 'd': d, 'fc': fc, 'pm': pm, 'ps': ps, 'dif': dif, 'pts': pts,
+                    'nos': bool(re.match(r'Atl[ée]tico Clube (de )?Portugal', nm, re.I))})
+    return out
+def classificacoes(comps):
+    cache_p = AQUI / 'cache_fases.json'
+    cache = json.loads(cache_p.read_text()) if cache_p.exists() else {}
+    hoje = datetime.date.today().isoformat()
+    ids, out = ids_competicoes(), []
+    for comp in comps:
+        cid = ids.get(norm(comp))
+        if not cid:
+            continue
+        fases = re.findall(r'value="(\d+)"[^>]*>(.*?)</li>', get(AJAX, [('action', 'get_phase_classificacao'), ('competicao[]', cid)], post=True), re.S)
+        vistos = cache.setdefault(cid, {})
+        for fid, fnome in fases:
+            # as séries sem o Atlético só se voltam a ver uma vez por dia (pode entrar numa fase nova)
+            if vistos.get(fid) == hoje:
+                continue
+            try:
+                lin = linhas_fase(json.loads(get(AJAX, [('action', 'get_more_fase_regular'), ('competicao[]', cid), ('fase', fid)]))['result']['body'])
+            except Exception:
+                continue
+            time.sleep(0.3)
+            if any(l['nos'] for l in lin):
+                vistos.pop(fid, None)
+                out.append({'comp': comp, 'fase': limpa(fnome), 'linhas': lin})
+            else:
+                vistos[fid] = hoje
+    cache_p.write_text(json.dumps(cache))
+    return out
+
 def main():
     res = get(f'https://www.fpb.pt/resultados/clube_41/?clube=41&epoca={EPOCA}')
     i = res.find('my-loadmore-target')
@@ -180,9 +240,21 @@ def main():
             for j in unicos:
                 if not j.get('hora') and antes.get(j['id']): j['hora'] = antes[j['id']]
         except Exception: pass
+    # Classificações: se a FPB falhar ou vier vazia, fica a última que se conhecia (os jogos nunca ficam por gravar).
+    clas = []
+    try:
+        clas = classificacoes(sorted({j['competicao'] for j in unicos if j['competicao']}))
+    except Exception as e:
+        print('classificações: falhou', e)
+    if SAIDA.exists():
+        try:
+            antigas = json.loads(SAIDA.read_text()).get('classificacoes', [])
+            tenho = {c['comp'] for c in clas}
+            clas += [c for c in antigas if c['comp'] not in tenho]
+        except Exception: pass
     SAIDA.parent.mkdir(parents=True, exist_ok=True)
-    SAIDA.write_text(json.dumps({'atualizado': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), 'epoca': EPOCA, 'jogos': unicos, 'planteis': planteis, 'sugestoes': sugestoes}, ensure_ascii=False, indent=1))
-    print(len(unicos), 'jogos;', sum('ptsCasa' in j for j in unicos), 'com resultado →', SAIDA)
+    SAIDA.write_text(json.dumps({'atualizado': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), 'epoca': EPOCA, 'jogos': unicos, 'planteis': planteis, 'sugestoes': sugestoes, 'classificacoes': clas}, ensure_ascii=False, indent=1))
+    print(len(unicos), 'jogos;', sum('ptsCasa' in j for j in unicos), 'com resultado;', len(clas), 'classificações →', SAIDA)
 
 if __name__ == '__main__':
     main()
@@ -193,8 +265,8 @@ def gerar_js():
     d = json.loads(SAIDA.read_text())
     pasta = AQUI / 'cache_logos'; pasta.mkdir(exist_ok=True)
     logos = {}
-    for j in d['jogos']:
-        for k in ('logoCasa', 'logoFora'):
+    for j in d['jogos'] + [l for c in d.get('classificacoes', []) for l in c['linhas']]:
+        for k in (('logo',) if 'logo' in j else ('logoCasa', 'logoFora')):
             u = j[k]
             if not u: continue
             h = hashlib.md5(u.encode()).hexdigest()[:10]
