@@ -1,7 +1,7 @@
 /* Avisos de dia de jogo: «O Atlético joga em casa».
    A inscrição vai cifrada para a base de dados; só o programa que envia os avisos a consegue abrir. Não leva nomes. */
 (() => {
-  const ABERTO = false;   // passa a true quando for para toda a gente; até lá abre com 5 toques no emblema
+  const ABERTO = true;    // aberto a toda a gente desde 18/12/2026 (os 5 toques no emblema marcam o telemóvel como de ensaio)
   const VAPID = 'BFE42-TX4GVBk56KNk0uUjH3PARabFboyRwsSRAcXBrsmuK0giUJXw7NGLuTv8Nn0aEgqpMdLwsIhtfbeulbre8', RSA = 'MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAp7iu/Ux7F/7uJdA6bq0+MsHMrOV/3EnbEWJkqVO0WtqbGT7aEE5hOP9UCeDyb+CFqaxTlR1xixt2EDGULCIA4F5eP8iv89dRMcg+gv4HslpP5E5FdXxHoGUyoip+YPgLIbxgK0pLxGMqj0uqYaKrWVkFtP7oAE6jlCcw2oIVgtjMlGT6Q71w+y327sdH4PRWh78JTIlmsNrw7fAHmY7lJ0S93GWYIshfRZREieBzNN+Uequ671v8r/E4iYRWLgZqcWiUT5sm1HDpkV5dT6ucBaw/2o4IFUK+wXhDMbqEOGAiJglmvMbvRijt2ndGO36fgsAivYnTW4YrDWQKNtG0wwIDAQAB';
   const EQS = [['sen', 'Seniores', 'Senior Team'], ['b', 'Seniores B', 'Senior B'], ['s21', 'Sub-21', 'U21'], ['s18', 'Sub-18', 'U18'], ['s16', 'Sub-16', 'U16'], ['s14', 'Sub-14', 'U14']];
   const le = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
