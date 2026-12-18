@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-18 15:56",
+ "atualizado": "2026-12-18 19:12",
  "epoca": "2026/2027",
  "jogos": [
   {
@@ -5629,6 +5629,20 @@
     }
    },
    {
+    "nome": "Martin Varela",
+    "n": 2,
+    "pos": "",
+    "st": {
+     "j": 2,
+     "min": 6,
+     "pts": 0,
+     "tr": 2,
+     "as": 0,
+     "rb": 0,
+     "val": -0.5
+    }
+   },
+   {
     "nome": "Pedro Cristo",
     "n": 1,
     "pos": "Base",
@@ -5696,20 +5710,6 @@
      "as": 0,
      "rb": 1,
      "val": 5.5
-    }
-   },
-   {
-    "nome": "Martin Varela",
-    "n": 2,
-    "pos": "",
-    "st": {
-     "j": 2,
-     "min": 6,
-     "pts": 0,
-     "tr": 2,
-     "as": 0,
-     "rb": 0,
-     "val": -0.5
     }
    }
   ]
