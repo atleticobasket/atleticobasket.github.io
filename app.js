@@ -306,7 +306,7 @@ const MODELOS = [
   {id: 'epoca', t: 'A nossa época', te: 'Our season', s: 'registo e forma', se: 'record and last 5', jogo: null},
   {id: 'numeros', t: 'Números', te: 'By the numbers', s: 'os recordes da equipa', se: 'team highs', jogo: null},
   {id: 'jogador', t: 'Cartão de jogador', te: 'Player card', s: 'nome, número, foto', se: 'name, number, photo', jogo: 'opcional'},
-  {id: 'semana', t: 'Fim de semana', te: 'Weekend slate', s: 'todos os jogos do clube', se: 'every game, every team', jogo: null}
+  {id: 'semana', t: 'Fim de semana', te: 'This weekend', s: 'todos os jogos do clube', se: 'every game, every team', jogo: null}
 ];
 const FUNDOS = [{id: 'azul', c: '#1f4fbf'}, {id: 'noite', c: '#0b1633'}, {id: 'amarelo', c: '#ffd100'}, {id: 'vermelho', c: '#e30613'}];
 const S = {eq: 'sen', modelo: 'vitoria', jogo: null, fundo: 'azul', foto: null};
@@ -556,7 +556,7 @@ const DESENHO = {
   semana() {
     topo(t('Clube inteiro', 'All teams'));
     const p = P();
-    let lista = futuros().filter(g => dias(hoje(), g.data) <= 7), titulo = t('FIM DE SEMANA', 'WEEKEND SLATE'), sub = t('OS JOGOS DE TODAS AS EQUIPAS', 'EVERY TEAM, EVERY GAME');
+    let lista = futuros().filter(g => dias(hoje(), g.data) <= 7), titulo = t('FIM DE SEMANA', 'THIS WEEKEND'), sub = t('OS JOGOS DE TODAS AS EQUIPAS', 'EVERY TEAM, EVERY GAME');
     if (!lista.length) { lista = jogados().filter(g => !g.atribuido && g.data && dias(g.data, hoje()) <= 7).reverse(); titulo = t('A SEMANA', 'WEEK IN REVIEW'); sub = t('OS RESULTADOS DE TODAS AS EQUIPAS', 'EVERY SCORE, EVERY TEAM'); }
     lista = lista.slice(0, 7);
     txt(titulo, W / 2, 500, 190, {max: W - 120});
