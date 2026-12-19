@@ -129,7 +129,7 @@ let G = [];
 /* Jogos ganhos em campo a que a Federação deu derrota de secretaria (20–0) e que o clube contestou.
    Enquanto a decisão não sai, a app conta-os como vitória e diz sempre que estão em disputa.
    nos / eles = resultado em campo (null quando não se sabe). adv = nome por extenso do adversário. */
-const EM_DISPUTA = {'419480': {nos: null, eles: 75, adv: 'Paço de Arcos'}};
+const EM_DISPUTA = {'419480': {nos: 78, eles: 75, adv: 'Paço de Arcos'}};
 function montar() {
   const fpb = D.jogos.map(j => {
     const g = {id: j.id, data: j.data, hora: j.hora, video: j.video, casa: j.casa, fora: j.fora, lc: j.logoCasa, lf: j.logoFora, pav: j.pavilhao, comp: j.competicao, fase: j.fase || '', pc: j.ptsCasa, pf: j.ptsFora, per: j.periodos || [], box: Array.isArray(j.box) ? j.box : null};
@@ -301,9 +301,9 @@ function renderEquipa() {
   $('teamChips').innerHTML = EQUIPAS.map(e => `<button class="chip ${e.id === eqAtual ? 'on' : ''}" type="button" role="tab" aria-selected="${e.id === eqAtual}" data-eq="${e.id}">${esc(e.nome)}</button>`).join('');
   const e = EQ[eqAtual], n = numeros(eqAtual);
   const todos = G.filter(g => g.eq === eqAtual);
-  const forma = n.forma.map(g => `<i class="${g.win ? 'v' : 'd'}" title="${esc(g.disputa ? g.disputa.adv + t(': vitória em campo, em disputa', ': won on the court, under appeal') : g.adv + ' ' + g.nos + '–' + g.eles)}">${g.win ? t('V', 'W') : t('D', 'L')}</i>`).join('');
+  const forma = n.forma.map(g => `<i class="${g.win ? 'v' : 'd'}" title="${esc(g.disputa ? g.disputa.adv + (g.disputa.nos != null ? ' ' + g.disputa.nos + '–' + g.disputa.eles : '') + t(': vitória em campo, em disputa', ': won on the court, under appeal') : g.adv + ' ' + g.nos + '–' + g.eles)}">${g.win ? t('V', 'W') : t('D', 'L')}</i>`).join('');
   let h = `<div class="team"><div><h3>${esc(e.nome)}</h3><div class="sub">${esc(e.liga)}</div></div><div class="rec">${n.v}–${n.d}<small>${t('vitórias–derrotas', 'W–L record')}</small></div>${n.n ? `<div class="form">${t('Últimos jogos', 'Last 5')} ${forma}</div>` : ''}</div>`;
-  disputas(eqAtual).forEach(g => { const f = fdata(g.data); h += `<div class="dpbox"><b>${t('1 vitória em disputa', '1 win under appeal')}</b>${t(`Ganhámos em campo ao ${g.disputa.adv}, a ${f.d} ${f.mes}. A Federação registou derrota de secretaria (20–0) e o clube contestou. Enquanto não há decisão, a app conta o jogo como vitória.`, `We beat ${g.disputa.adv} on the court on ${f.mes} ${f.d}. The federation recorded a 20–0 forfeit loss and the club has appealed. Until there’s a ruling, the app counts it as a win.`)}</div>`; });
+  disputas(eqAtual).forEach(g => { const f = fdata(g.data); h += `<div class="dpbox"><b>${t('1 vitória em disputa', '1 win under appeal')}</b>${t(`Ganhámos em campo ao ${g.disputa.adv}${g.disputa.nos != null ? ` por ${g.disputa.nos}–${g.disputa.eles}` : ''}, a ${f.d} ${f.mes}. A Federação registou derrota de secretaria (20–0) e o clube contestou. Enquanto não há decisão, a app conta o jogo como vitória.`, `We beat ${g.disputa.adv}${g.disputa.nos != null ? ` ${g.disputa.nos}–${g.disputa.eles}` : ''} on the court on ${f.mes} ${f.d}. The federation recorded a 20–0 forfeit loss and the club has appealed. Until there’s a ruling, the app counts it as a win.`)}</div>`; });
   if (n.n) {
     const tiles = [];
     const cl = clasDe(eqAtual).slice(-1)[0], nos = cl && cl.linhas.find(l => l.nos);
@@ -907,7 +907,7 @@ document.addEventListener('click', e => {
   const st = e.target.closest('[data-story]');
   if (st) { const g = st.dataset.g && G.find(x => x.id === st.dataset.g); S.eq = g ? g.eq : (st.dataset.eq || S.eq); S.modelo = st.dataset.story; S.jogo = g ? g.id : null; ir('stories'); return; }
   const r = e.target.closest('.row[data-g]');
-  if (r) { const g = G.find(x => x.id === r.dataset.g); if (!g) return; if (g.disputa) { toast(t('Ganhámos em campo. A derrota de secretaria está em disputa.', 'We won on the court. The forfeit loss is under appeal.'), 4500); return; } if (g.atribuido) { toast(t('Resultado atribuído: não tem story', 'Forfeit result: no story for this one')); return; } S.eq = g.eq; S.jogo = g.id; S.modelo = g.jogado ? 'vitoria' : 'diajogo'; ir('stories'); }
+  if (r) { const g = G.find(x => x.id === r.dataset.g); if (!g) return; if (g.disputa) { toast(g.disputa.nos != null ? t(`Ganhámos em campo por ${g.disputa.nos}–${g.disputa.eles}. A derrota de secretaria está em disputa.`, `We won ${g.disputa.nos}–${g.disputa.eles} on the court. The forfeit loss is under appeal.`) : t('Ganhámos em campo. A derrota de secretaria está em disputa.', 'We won on the court. The forfeit loss is under appeal.'), 4500); return; } if (g.atribuido) { toast(t('Resultado atribuído: não tem story', 'Forfeit result: no story for this one')); return; } S.eq = g.eq; S.jogo = g.id; S.modelo = g.jogado ? 'vitoria' : 'diajogo'; ir('stories'); }
 });
 $('sTeam').addEventListener('change', e => { S.eq = e.target.value; S.jogo = null; opcoesJogo(); desenhar(); });
 $('sGame').addEventListener('change', e => { S.jogo = e.target.value || null; desenhar(); });
