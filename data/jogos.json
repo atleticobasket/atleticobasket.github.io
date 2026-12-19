@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19 19:00",
+ "atualizado": "2026-12-19 21:51",
  "epoca": "2026/2027",
  "jogos": [
   {
@@ -4935,38 +4935,6 @@
    "fase": "2ª Fase - F2G5"
   },
   {
-   "id": "424196",
-   "data": "2026-12-13",
-   "hora": "09:30",
-   "casa": "Alenquer Basket Clube",
-   "fora": "Atlético Clube Portugal",
-   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9141793385307.png",
-   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
-   "pavilhao": "Escola Básica 2, 3 Alenquer, Alenquer",
-   "competicao": "Campeonato Distrital Sub 16 Masculinos",
-   "ptsCasa": 56,
-   "ptsFora": 66,
-   "periodos": [
-    [
-     12,
-     14
-    ],
-    [
-     19,
-     18
-    ],
-    [
-     13,
-     15
-    ],
-    [
-     12,
-     19
-    ]
-   ],
-   "fase": "2ª Fase - F2G8"
-  },
-  {
    "id": "425142",
    "data": "2026-12-13",
    "hora": "09:30",
@@ -4994,6 +4962,38 @@
     [
      17,
      8
+    ]
+   ],
+   "fase": "2ª Fase - F2G8"
+  },
+  {
+   "id": "424196",
+   "data": "2026-12-13",
+   "hora": "09:30",
+   "casa": "Alenquer Basket Clube",
+   "fora": "Atlético Clube Portugal",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9141793385307.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "pavilhao": "Escola Básica 2, 3 Alenquer, Alenquer",
+   "competicao": "Campeonato Distrital Sub 16 Masculinos",
+   "ptsCasa": 56,
+   "ptsFora": 66,
+   "periodos": [
+    [
+     12,
+     14
+    ],
+    [
+     19,
+     18
+    ],
+    [
+     13,
+     15
+    ],
+    [
+     12,
+     19
     ]
    ],
    "fase": "2ª Fase - F2G8"
@@ -5072,6 +5072,389 @@
    "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1691784559051.png",
    "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
    "competicao": "1ª Divisão Masculina",
+   "ptsCasa": 84,
+   "ptsFora": 51,
+   "periodos": [
+    [
+     19,
+     7
+    ],
+    [
+     22,
+     16
+    ],
+    [
+     26,
+     10
+    ],
+    [
+     17,
+     18
+    ]
+   ],
+   "fase": "1ª Fase - Série C",
+   "box": [
+    {
+     "n": 0,
+     "nome": "Pedro Delgado",
+     "tit": false,
+     "min": 14.1,
+     "pts": 3,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      1,
+      4
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 0,
+     "rb": 2,
+     "to": 3,
+     "dl": 0,
+     "fc": 1,
+     "fs": 1,
+     "mm": 4,
+     "val": -1
+    },
+    {
+     "n": 1,
+     "nome": "Pedro Cristo",
+     "tit": false,
+     "min": 12.1,
+     "pts": 3,
+     "l2": [
+      1,
+      4
+     ],
+     "l3": [
+      0,
+      1
+     ],
+     "ll": [
+      1,
+      2
+     ],
+     "ro": 1,
+     "rd": 2,
+     "tr": 3,
+     "as": 1,
+     "rb": 1,
+     "to": 2,
+     "dl": 0,
+     "fc": 0,
+     "fs": 2,
+     "mm": 12,
+     "val": 2.5
+    },
+    {
+     "n": 3,
+     "nome": "João Caeiro",
+     "tit": false,
+     "min": 9.8,
+     "pts": 3,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      1,
+      3
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 1,
+     "rd": 0,
+     "tr": 1,
+     "as": 1,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 0,
+     "fs": 0,
+     "mm": 10,
+     "val": 3.5
+    },
+    {
+     "n": 4,
+     "nome": "David Almeida",
+     "tit": true,
+     "min": 17.9,
+     "pts": 5,
+     "l2": [
+      1,
+      3
+     ],
+     "l3": [
+      1,
+      2
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 1,
+     "rd": 1,
+     "tr": 2,
+     "as": 3,
+     "rb": 3,
+     "to": 2,
+     "dl": 0,
+     "fc": 3,
+     "fs": 1,
+     "mm": 15,
+     "val": 7.5
+    },
+    {
+     "n": 7,
+     "nome": "Jaysen Williams",
+     "tit": true,
+     "min": 24.5,
+     "pts": 13,
+     "l2": [
+      5,
+      5
+     ],
+     "l3": [
+      1,
+      4
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 4,
+     "rd": 5,
+     "tr": 9,
+     "as": 0,
+     "rb": 2,
+     "to": 3,
+     "dl": 1,
+     "fc": 1,
+     "fs": 0,
+     "mm": 22,
+     "val": 20.5
+    },
+    {
+     "n": 8,
+     "nome": "Andrew Gardner",
+     "tit": true,
+     "min": 27.6,
+     "pts": 30,
+     "l2": [
+      7,
+      11
+     ],
+     "l3": [
+      3,
+      10
+     ],
+     "ll": [
+      7,
+      8
+     ],
+     "ro": 3,
+     "rd": 6,
+     "tr": 9,
+     "as": 3,
+     "rb": 3,
+     "to": 2,
+     "dl": 1,
+     "fc": 2,
+     "fs": 5,
+     "mm": 22,
+     "val": 35
+    },
+    {
+     "n": 11,
+     "nome": "André Silva",
+     "tit": false,
+     "min": 15.4,
+     "pts": 6,
+     "l2": [
+      1,
+      1
+     ],
+     "l3": [
+      0,
+      1
+     ],
+     "ll": [
+      4,
+      6
+     ],
+     "ro": 1,
+     "rd": 3,
+     "tr": 4,
+     "as": 1,
+     "rb": 1,
+     "to": 0,
+     "dl": 0,
+     "fc": 1,
+     "fs": 3,
+     "mm": 12,
+     "val": 10.5
+    },
+    {
+     "n": 12,
+     "nome": "Gonçalo Damas",
+     "tit": false,
+     "min": 7.2,
+     "pts": 0,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      0,
+      0
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 2,
+     "rb": 0,
+     "to": 0,
+     "dl": 0,
+     "fc": 2,
+     "fs": 1,
+     "mm": 3,
+     "val": 1.5
+    },
+    {
+     "n": 15,
+     "nome": "Martim Santos",
+     "tit": true,
+     "min": 17.3,
+     "pts": 3,
+     "l2": [
+      1,
+      3
+     ],
+     "l3": [
+      0,
+      2
+     ],
+     "ll": [
+      1,
+      4
+     ],
+     "ro": 2,
+     "rd": 3,
+     "tr": 5,
+     "as": 4,
+     "rb": 2,
+     "to": 0,
+     "dl": 0,
+     "fc": 2,
+     "fs": 3,
+     "mm": 11,
+     "val": 8.5
+    },
+    {
+     "n": 16,
+     "nome": "Diogo Lopes",
+     "tit": false,
+     "min": 11.1,
+     "pts": 3,
+     "l2": [
+      0,
+      0
+     ],
+     "l3": [
+      1,
+      3
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 1,
+     "rd": 0,
+     "tr": 1,
+     "as": 0,
+     "rb": 0,
+     "to": 1,
+     "dl": 0,
+     "fc": 1,
+     "fs": 1,
+     "mm": 3,
+     "val": 1.5
+    },
+    {
+     "n": 17,
+     "nome": "Henrique Martins",
+     "tit": false,
+     "min": 24.8,
+     "pts": 8,
+     "l2": [
+      1,
+      1
+     ],
+     "l3": [
+      2,
+      4
+     ],
+     "ll": [
+      0,
+      0
+     ],
+     "ro": 2,
+     "rd": 1,
+     "tr": 3,
+     "as": 1,
+     "rb": 1,
+     "to": 1,
+     "dl": 0,
+     "fc": 0,
+     "fs": 0,
+     "mm": 29,
+     "val": 11
+    },
+    {
+     "n": 20,
+     "nome": "Tomás Graciano",
+     "tit": true,
+     "min": 18.2,
+     "pts": 7,
+     "l2": [
+      1,
+      1
+     ],
+     "l3": [
+      1,
+      4
+     ],
+     "ll": [
+      2,
+      2
+     ],
+     "ro": 0,
+     "rd": 0,
+     "tr": 0,
+     "as": 0,
+     "rb": 0,
+     "to": 1,
+     "dl": 0,
+     "fc": 1,
+     "fs": 1,
+     "mm": 22,
+     "val": 3
+    }
+   ],
    "video": "GHlPY9yCeuA"
   },
   {
@@ -5500,13 +5883,13 @@
     "n": 8,
     "pos": "",
     "st": {
-     "j": 9,
-     "min": 279,
-     "pts": 187,
-     "tr": 69,
-     "as": 27,
-     "rb": 20,
-     "val": 236.5
+     "j": 10,
+     "min": 306,
+     "pts": 217,
+     "tr": 78,
+     "as": 30,
+     "rb": 23,
+     "val": 271.5
     }
    },
    {
@@ -5514,13 +5897,13 @@
     "n": 11,
     "pos": "Base/Extremo",
     "st": {
-     "j": 8,
-     "min": 186,
-     "pts": 86,
-     "tr": 26,
-     "as": 7,
-     "rb": 21,
-     "val": 97.5
+     "j": 9,
+     "min": 202,
+     "pts": 92,
+     "tr": 30,
+     "as": 8,
+     "rb": 22,
+     "val": 108
     }
    },
    {
@@ -5528,13 +5911,13 @@
     "n": 4,
     "pos": "Base",
     "st": {
-     "j": 9,
-     "min": 156,
-     "pts": 59,
-     "tr": 25,
-     "as": 28,
-     "rb": 9,
-     "val": 87
+     "j": 10,
+     "min": 174,
+     "pts": 64,
+     "tr": 27,
+     "as": 31,
+     "rb": 12,
+     "val": 94.5
     }
    },
    {
@@ -5542,13 +5925,13 @@
     "n": 16,
     "pos": "Extremo/Poste",
     "st": {
-     "j": 5,
-     "min": 33,
-     "pts": 14,
-     "tr": 3,
+     "j": 6,
+     "min": 44,
+     "pts": 17,
+     "tr": 4,
      "as": 0,
      "rb": 0,
-     "val": 6
+     "val": 7.5
     }
    },
    {
@@ -5556,13 +5939,13 @@
     "n": 12,
     "pos": "Base/Extremo",
     "st": {
-     "j": 1,
-     "min": 1,
+     "j": 2,
+     "min": 8,
      "pts": 1,
      "tr": 0,
-     "as": 0,
+     "as": 2,
      "rb": 0,
-     "val": 0.5
+     "val": 2
     }
    },
    {
@@ -5570,13 +5953,13 @@
     "n": 17,
     "pos": "Extremo",
     "st": {
-     "j": 9,
-     "min": 110,
-     "pts": 21,
-     "tr": 28,
-     "as": 12,
-     "rb": 5,
-     "val": 42
+     "j": 10,
+     "min": 135,
+     "pts": 29,
+     "tr": 31,
+     "as": 13,
+     "rb": 6,
+     "val": 53
     }
    },
    {
@@ -5584,13 +5967,13 @@
     "n": 7,
     "pos": "",
     "st": {
-     "j": 9,
-     "min": 268,
-     "pts": 147,
-     "tr": 93,
+     "j": 10,
+     "min": 293,
+     "pts": 160,
+     "tr": 102,
      "as": 15,
-     "rb": 20,
-     "val": 200
+     "rb": 22,
+     "val": 220.5
     }
    },
    {
@@ -5612,13 +5995,13 @@
     "n": 3,
     "pos": "Extremo",
     "st": {
-     "j": 6,
-     "min": 33,
-     "pts": 9,
-     "tr": 3,
-     "as": 3,
+     "j": 7,
+     "min": 43,
+     "pts": 12,
+     "tr": 4,
+     "as": 4,
      "rb": 0,
-     "val": 11
+     "val": 14.5
     }
    },
    {
@@ -5640,13 +6023,13 @@
     "n": 15,
     "pos": "Base",
     "st": {
-     "j": 8,
-     "min": 163,
-     "pts": 63,
-     "tr": 29,
-     "as": 26,
-     "rb": 21,
-     "val": 96.5
+     "j": 9,
+     "min": 181,
+     "pts": 66,
+     "tr": 34,
+     "as": 30,
+     "rb": 23,
+     "val": 105
     }
    },
    {
@@ -5668,13 +6051,13 @@
     "n": 1,
     "pos": "Base",
     "st": {
-     "j": 8,
-     "min": 85,
-     "pts": 40,
-     "tr": 12,
-     "as": 9,
-     "rb": 3,
-     "val": 49.5
+     "j": 9,
+     "min": 97,
+     "pts": 43,
+     "tr": 15,
+     "as": 10,
+     "rb": 4,
+     "val": 52
     }
    },
    {
@@ -5682,13 +6065,13 @@
     "n": 0,
     "pos": "Base/Extremo",
     "st": {
-     "j": 6,
-     "min": 30,
-     "pts": 5,
+     "j": 7,
+     "min": 44,
+     "pts": 8,
      "tr": 2,
      "as": 3,
-     "rb": 1,
-     "val": 2
+     "rb": 3,
+     "val": 1
     }
    },
    {
@@ -5710,13 +6093,13 @@
     "n": 20,
     "pos": "Extremo",
     "st": {
-     "j": 9,
-     "min": 168,
-     "pts": 70,
+     "j": 10,
+     "min": 186,
+     "pts": 77,
      "tr": 27,
      "as": 9,
      "rb": 7,
-     "val": 82.5
+     "val": 85.5
     }
    },
    {
@@ -5775,14 +6158,14 @@
      "nome": "Atlético Clube Portugal",
      "sig": "ACP",
      "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
-     "j": 9,
-     "v": 9,
+     "j": 10,
+     "v": 10,
      "d": 0,
      "fc": 0,
-     "pm": 817,
-     "ps": 588,
-     "dif": 229,
-     "pts": 18,
+     "pm": 901,
+     "ps": 639,
+     "dif": 262,
+     "pts": 20,
      "nos": true
     },
     {
@@ -5790,14 +6173,14 @@
      "nome": "Eléctrico Futebol Clube",
      "sig": "EFC",
      "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_28391734894783.png",
-     "j": 9,
-     "v": 8,
+     "j": 10,
+     "v": 9,
      "d": 1,
      "fc": 0,
-     "pm": 707,
-     "ps": 646,
-     "dif": 61,
-     "pts": 17,
+     "pm": 800,
+     "ps": 707,
+     "dif": 93,
+     "pts": 19,
      "nos": false
     },
     {
@@ -5835,14 +6218,14 @@
      "nome": "Sporting Clube Marinhense",
      "sig": "SCM",
      "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_261700861687.png",
-     "j": 9,
+     "j": 10,
      "v": 4,
-     "d": 5,
+     "d": 6,
      "fc": 0,
-     "pm": 631,
-     "ps": 675,
-     "dif": -44,
-     "pts": 13,
+     "pm": 692,
+     "ps": 768,
+     "dif": -76,
+     "pts": 14,
      "nos": false
     },
     {
@@ -5880,14 +6263,14 @@
      "nome": "Sporting CP B",
      "sig": "SCP",
      "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1691784559051.png",
-     "j": 9,
+     "j": 10,
      "v": 1,
-     "d": 8,
+     "d": 9,
      "fc": 0,
-     "pm": 600,
-     "ps": 694,
-     "dif": -94,
-     "pts": 10,
+     "pm": 651,
+     "ps": 778,
+     "dif": -127,
+     "pts": 11,
      "nos": false
     }
    ]
