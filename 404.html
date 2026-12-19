@@ -173,6 +173,15 @@ h2 small.fase{font-family:Barlow,sans-serif;font-size:15px;color:var(--mut);font
 .yt{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 12px;margin:0 0 8px;border-radius:0 0 14px 14px;background:var(--card);border-top:1px solid var(--line);box-shadow:0 1px 0 var(--line);font-weight:700;font-size:14.5px;color:var(--n);text-decoration:none}
 .yt span{flex:1}.yt small{font-weight:600;font-size:13px;color:var(--mut)}
 .yt svg{flex:none}
+.yt.mid{margin-bottom:0;border-radius:0}
+.yt.mp{color:var(--ink,inherit);font-weight:600;padding-top:7px;padding-bottom:7px;line-height:1.25}.yt.mp svg{color:var(--b)}.yt.mp span{min-width:0}.yt.mp small{background:var(--b);color:#fff;font-weight:700;padding:5px 13px;border-radius:999px}
+/* cada jogo é um cartão só (jogo + direto + mapa), com sombra, que sobe ao passar o rato e afunda ao tocar */
+.jg{margin-bottom:10px;border-radius:14px;box-shadow:0 1px 0 var(--line),0 4px 12px rgba(11,22,51,.09);transition:transform .16s ease,box-shadow .16s ease;-webkit-tap-highlight-color:transparent}
+.jg>.row,.jg>.yt{margin-bottom:0;box-shadow:none;-webkit-tap-highlight-color:transparent}
+.jg.past{box-shadow:0 2px 6px rgba(11,22,51,.06)}
+@media (hover:hover){.jg:hover{transform:translateY(-2px);box-shadow:0 1px 0 var(--line),0 10px 22px rgba(11,22,51,.15)}}
+.jg:active{transform:translateY(1px) scale(.988);box-shadow:0 1px 0 var(--line),0 1px 3px rgba(11,22,51,.10)}
+@media (prefers-reduced-motion:reduce){.jg{transition:none}.jg:hover,.jg:active{transform:none}}
 .row.past+.yt{background:#e9ecf2;border-top-color:#d2d7e0;box-shadow:none}
 .yt.agora{background:#e30613;color:#fff;border-top-color:#e30613}.yt.agora small{color:rgba(255,255,255,.85)}
 .pt{width:10px;height:10px;border-radius:50%;background:#fff;flex:none;display:inline-block;animation:pt 1.4s ease-in-out infinite}
@@ -272,16 +281,16 @@ h2 small.fase{font-family:Barlow,sans-serif;font-size:15px;color:var(--mut);font
 </nav>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="data/patrocinios.js?v=20261219161939"></script>
+<script src="data/patrocinios.js?v=20261219164451"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>window.FB_CONFIG={"apiKey": "AIzaSyAy_btZouc1LoJfKCpEQdpLTV-HgkDjxIc", "authDomain": "atletico-basket.firebaseapp.com", "projectId": "atletico-basket", "storageBucket": "atletico-basket.firebasestorage.app", "messagingSenderId": "578437153656", "appId": "1:578437153656:web:86a0dfced7338e6fa27e8d"};</script>
-<script src="fb.js?v=20261219161939"></script>
+<script src="fb.js?v=20261219164451"></script>
 <script src="data/jogos.js"></script>
-<script src="app.js?v=20261219161939"></script>
-<script src="instalar.js?v=20261219161939"></script>
-<script src="avisos.js?v=20261219161939"></script>
+<script src="app.js?v=20261219164451"></script>
+<script src="instalar.js?v=20261219164451"></script>
+<script src="avisos.js?v=20261219164451"></script>
 <script>if('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js'));</script>
 </body>
 </html>

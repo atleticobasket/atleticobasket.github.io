@@ -195,6 +195,9 @@ const $ = id => document.getElementById(id);
 const logoSrc = k => L[k] || '';
 const toast = (t, ms) => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), ms || 2200); };
 
+// no iPhone, o estado «a ser tocado» (:active) só funciona com um ouvinte de toque na página
+document.addEventListener('touchstart', () => {}, {passive: true});
+
 /* ---------- YouTube do clube: ver em direto e rever o jogo ----------
    A recolha liga cada jogo ao vídeo do canal (g.video). Nos Seniores na Tapadinha, que o clube costuma transmitir,
    no dia do jogo o botão aparece mesmo sem vídeo agendado e abre o direto do canal. */
@@ -208,6 +211,16 @@ function tiraYT(g) {
   if (daDireto(g)) return `<a class="yt${aDar(g) ? ' agora' : ''}" target="_blank" rel="noopener" href="${ytUrl(g)}">${aDar(g) ? '<i class="pt"></i>' : PLAY}<span>${aDar(g) ? t('A dar agora: ver em direto', 'Live now: watch') : t('Em direto no YouTube', 'Live on YouTube')}</span><small>${aDar(g) ? 'YouTube' : esc(g.hora || '')}</small></a>`;
   return '';
 }
+/* ---------- Mapa do pavilhão: nos jogos por jogar que não são na Tapadinha ----------
+   Abre o Google Maps com o nome do pavilhão e a terra, tal como a Federação os dá. */
+const PIN = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7z" fill="currentColor"/><circle cx="12" cy="9" r="2.6" fill="#fff"/></svg>';
+/* Pavilhões que a Federação dá sem a terra: [nome, terra que se mostra, morada para o mapa (da página do recinto na FPB)] */
+const TERRAS = [[/José Cardoso Pires/i, 'Santo António dos Cavaleiros', 'Rua Vergílio Ferreira, 2660-350 Santo António dos Cavaleiros']];
+const terra = g => TERRAS.find(x => x[0].test(g.pav || ''));
+const pavLongo = g => { const p = String(g.pav || '').replace(/[\s,]+$/, '').replace(/\s+/g, ' ').trim(), x = terra(g); return x && !p.includes(',') ? p + ', ' + x[1] : p; };
+const mapaUrl = g => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(terra(g) ? String(g.pav).replace(/[\s,]+$/, '') + ', ' + terra(g)[2] : pavLongo(g));
+const temMapa = g => !g.jogado && !g.manual && !g.tap && !/Tapadinha/i.test(g.pav || '') && pavLongo(g).length > 3 && !(g.data && g.data < hoje());
+const tiraMapa = g => temMapa(g) ? `<a class="yt mp" target="_blank" rel="noopener" href="${mapaUrl(g)}" aria-label="${esc(t('Abrir no mapa: ', 'Open in Maps: ') + pavLongo(g))}">${PIN}<span>${esc(pavLongo(g))}</span><small>${t('Mapa', 'Map')}</small></a>` : '';
 function linha(g) {
   const atrasado = !g.jogado && g.data && g.data < hoje();
   const f = g.data && !atrasado ? fdata(g.data) : null;
@@ -217,8 +230,8 @@ function linha(g) {
   if (g.disputa) { const dp = g.disputa, sabe = dp.nos != null && dp.eles != null; dir = `<div class="sc"${sabe ? '' : ' style="font-size:17px"'}>${sabe ? (g.emCasa ? `${dp.nos}–${dp.eles}` : `${dp.eles}–${dp.nos}`) : t('em campo', 'on court')}<small><span class="tag v">${t('V', 'W')}</span></small></div>`; }
   else if (g.jogado) dir = `<div class="sc">${g.pc}–${g.pf}<small><span class="tag ${g.win ? 'v' : 'dd'}">${g.win ? t('V', 'W') : t('D', 'L')}</span></small></div>`;
   else dir = `<div class="sc" style="font-size:18px">${g.hora ? esc(g.hora) : '—'}<small style="color:var(--mut)">${atrasado ? t('por jogar', 'postponed') : g.hora ? '' : t('hora a definir', 'tip-off TBD')}</small></div>`;
-  const yt = tiraYT(g);
-  return `<button class="row${g.jogado ? ' past' : ''}${yt ? ' tv' : ''}" type="button" data-g="${esc(g.id)}"><div class="d">${f ? `<i>${f.dow}</i><b>${f.d}</b><i>${f.mes}</i>` : t('<i>a</i><b>?</b><i>definir</i>', '<i>date</i><b>?</b><i>TBD</i>')}</div><div><div class="t">${quem}</div><div class="s"><span class="tag e">${esc(eq)}</span>${esc(compCurta(g))}${!g.jogado && pavCurto(g) ? ' · ' + esc(pavCurto(g)) : ''}${g.manual ? t(' · lançado pelo clube', ' · posted by the club') : ''}${g.disputa ? `<span class="dp">${t('Em disputa: ganhámos em campo, a Federação registou derrota de secretaria e o clube contestou', 'Under appeal: we won on the court, the federation recorded a forfeit loss and the club has appealed')}</span>` : g.atribuido ? (g.win ? t(' · vitória atribuída', ' · W by forfeit') : t(' · derrota atribuída, ganhámos em campo', ' · forfeit L, we won on the court')) : ''}${atrasado ? t(` · estava marcado para ${fdata(g.data).d} ${fdata(g.data).mes}`, ` · originally ${fdata(g.data).mes} ${fdata(g.data).d}`) : ''}</div></div>${dir}</button>${yt}`;
+  const mp = tiraMapa(g), yt = mp ? tiraYT(g).replace('class="yt', 'class="yt mid') + mp : tiraYT(g);
+  return `<div class="jg${g.jogado ? ' past' : ''}"><button class="row${g.jogado ? ' past' : ''}${yt ? ' tv' : ''}" type="button" data-g="${esc(g.id)}"><div class="d">${f ? `<i>${f.dow}</i><b>${f.d}</b><i>${f.mes}</i>` : t('<i>a</i><b>?</b><i>definir</i>', '<i>date</i><b>?</b><i>TBD</i>')}</div><div><div class="t">${quem}</div><div class="s"><span class="tag e">${esc(eq)}</span>${esc(compCurta(g))}${!g.jogado && !mp && pavCurto(g) ? ' · ' + esc(pavCurto(g)) : ''}${g.manual ? t(' · lançado pelo clube', ' · posted by the club') : ''}${g.disputa ? `<span class="dp">${t('Em disputa: ganhámos em campo, a Federação registou derrota de secretaria e o clube contestou', 'Under appeal: we won on the court, the federation recorded a forfeit loss and the club has appealed')}</span>` : g.atribuido ? (g.win ? t(' · vitória atribuída', ' · W by forfeit') : t(' · derrota atribuída, ganhámos em campo', ' · forfeit L, we won on the court')) : ''}${atrasado ? t(` · estava marcado para ${fdata(g.data).d} ${fdata(g.data).mes}`, ` · originally ${fdata(g.data).mes} ${fdata(g.data).d}`) : ''}</div></div>${dir}</button>${yt}</div>`;
 }
 
 /* ---------- patrocinador (ecrã inicial, por baixo do jogo em destaque) ---------- */
@@ -253,7 +266,7 @@ function renderHoje() {
     $('nextBox').innerHTML = `<div class="next"><div class="k"><span>${t('Próximo jogo', 'Next up')} · ${esc(EQ[prox.eq].nome)}</span><span>${esc(compCurta(prox))}</span></div>
       <div class="vs">${prox.emCasa ? casaL + `<div class="mid">${esc(prox.hora || '--:--')}<small>${esc(quando)}</small></div>` + advL : advL + `<div class="mid">${esc(prox.hora || '--:--')}<small>${esc(quando)}</small></div>` + casaL}</div>
       <div class="w">${esc(prox.pav)}</div>
-      <div class="acts"><button class="btn p" type="button" data-story="diajogo" data-g="${esc(prox.id)}">${t('Story do jogo', 'Game day story')}</button><a class="btn g" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(prox.pav)}">${t('Mapa', 'Directions')}</a>${daDireto(prox) ? `<a class="btn dir" target="_blank" rel="noopener" href="${ytUrl(prox)}"><i class="pt"></i>${t('Ver em direto', 'Watch live')}</a>` : ''}</div></div>`;
+      <div class="acts"><button class="btn p" type="button" data-story="diajogo" data-g="${esc(prox.id)}">${t('Story do jogo', 'Game day story')}</button><a class="btn g" target="_blank" rel="noopener" href="${mapaUrl(prox)}">${t('Mapa', 'Directions')}</a>${daDireto(prox) ? `<a class="btn dir" target="_blank" rel="noopener" href="${ytUrl(prox)}"><i class="pt"></i>${t('Ver em direto', 'Watch live')}</a>` : ''}</div></div>`;
   } else $('nextBox').innerHTML = `<div class="empty">${t('Sem jogos marcados.', 'No games on the schedule.')}</div>`;
   const n = numeros(), eqs = new Set(jogados().map(g => g.eq)).size;
   $('clubNums').innerHTML = `<div class="st"><b>${n.v}</b><span>${t('vitórias', 'wins')}</span><small>${t(`em ${n.n} jogos oficiais`, `in ${n.n} official games`)}</small></div><div class="st"><b>${n.pm.toLocaleString(LOC())}</b><span>${t('pontos marcados', 'points scored')}</span><small>${t(`${eqs} equipas a jogar`, `${eqs} teams in action`)}</small></div><div class="st"><b>${numeros('sen').seq}</b><span>${t('seguidas', 'straight wins')}</span><small>${t('dos seniores', 'senior team streak')}</small></div>`;
