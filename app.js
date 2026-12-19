@@ -126,6 +126,10 @@ if (PARTILHADO) {
 }
 
 let G = [];
+/* Jogos ganhos em campo a que a Federação deu derrota de secretaria (20–0) e que o clube contestou.
+   Enquanto a decisão não sai, a app conta-os como vitória e diz sempre que estão em disputa.
+   nos / eles = resultado em campo (null quando não se sabe). adv = nome por extenso do adversário. */
+const EM_DISPUTA = {'419480': {nos: null, eles: 75, adv: 'Paço de Arcos'}};
 function montar() {
   const fpb = D.jogos.map(j => {
     const g = {id: j.id, data: j.data, hora: j.hora, video: j.video, casa: j.casa, fora: j.fora, lc: j.logoCasa, lf: j.logoFora, pav: j.pavilhao, comp: j.competicao, fase: j.fase || '', pc: j.ptsCasa, pf: j.ptsFora, per: j.periodos || [], box: Array.isArray(j.box) ? j.box : null};
@@ -155,6 +159,7 @@ function montar() {
       // 20-0 é o resultado de secretaria (derrota ou vitória atribuída): conta no registo, não nos números de jogo
       g.atribuido = (g.pc === 20 && g.pf === 0) || (g.pc === 0 && g.pf === 20);
       if (g.atribuido) g.q = [];
+      if (g.atribuido && !g.win && EM_DISPUTA[g.id]) { g.disputa = EM_DISPUTA[g.id]; g.win = true; }
     }
   });
   G.sort((a, b) => (a.data || '9999').localeCompare(b.data || '9999') || (a.hora || '').localeCompare(b.hora || ''));
@@ -188,7 +193,7 @@ function numeros(eq) {
 /* ---------- interface ---------- */
 const $ = id => document.getElementById(id);
 const logoSrc = k => L[k] || '';
-const toast = t => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2200); };
+const toast = (t, ms) => { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), ms || 2200); };
 
 /* ---------- YouTube do clube: ver em direto e rever o jogo ----------
    A recolha liga cada jogo ao vídeo do canal (g.video). Nos Seniores na Tapadinha, que o clube costuma transmitir,
@@ -209,10 +214,11 @@ function linha(g) {
   const eq = EQ[g.eq].nome;
   const x = t('×', 'vs'), quem = g.emCasa ? `Atlético ${x} ${esc(g.adv)}` : `${esc(g.adv)} ${x} Atlético`;
   let dir;
-  if (g.jogado) dir = `<div class="sc">${g.pc}–${g.pf}<small><span class="tag ${g.win ? 'v' : 'dd'}">${g.win ? t('V', 'W') : t('D', 'L')}</span></small></div>`;
+  if (g.disputa) { const dp = g.disputa, sabe = dp.nos != null && dp.eles != null; dir = `<div class="sc"${sabe ? '' : ' style="font-size:17px"'}>${sabe ? (g.emCasa ? `${dp.nos}–${dp.eles}` : `${dp.eles}–${dp.nos}`) : t('em campo', 'on court')}<small><span class="tag v">${t('V', 'W')}</span></small></div>`; }
+  else if (g.jogado) dir = `<div class="sc">${g.pc}–${g.pf}<small><span class="tag ${g.win ? 'v' : 'dd'}">${g.win ? t('V', 'W') : t('D', 'L')}</span></small></div>`;
   else dir = `<div class="sc" style="font-size:18px">${g.hora ? esc(g.hora) : '—'}<small style="color:var(--mut)">${atrasado ? t('por jogar', 'postponed') : g.hora ? '' : t('hora a definir', 'tip-off TBD')}</small></div>`;
   const yt = tiraYT(g);
-  return `<button class="row${g.jogado ? ' past' : ''}${yt ? ' tv' : ''}" type="button" data-g="${esc(g.id)}"><div class="d">${f ? `<i>${f.dow}</i><b>${f.d}</b><i>${f.mes}</i>` : t('<i>a</i><b>?</b><i>definir</i>', '<i>date</i><b>?</b><i>TBD</i>')}</div><div><div class="t">${quem}</div><div class="s"><span class="tag e">${esc(eq)}</span>${esc(compCurta(g))}${!g.jogado && pavCurto(g) ? ' · ' + esc(pavCurto(g)) : ''}${g.manual ? t(' · lançado pelo clube', ' · posted by the club') : ''}${g.atribuido ? (g.win ? t(' · vitória atribuída', ' · W by forfeit') : t(' · derrota atribuída, ganhámos em campo', ' · forfeit L, we won on the court')) : ''}${atrasado ? t(` · estava marcado para ${fdata(g.data).d} ${fdata(g.data).mes}`, ` · originally ${fdata(g.data).mes} ${fdata(g.data).d}`) : ''}</div></div>${dir}</button>${yt}`;
+  return `<button class="row${g.jogado ? ' past' : ''}${yt ? ' tv' : ''}" type="button" data-g="${esc(g.id)}"><div class="d">${f ? `<i>${f.dow}</i><b>${f.d}</b><i>${f.mes}</i>` : t('<i>a</i><b>?</b><i>definir</i>', '<i>date</i><b>?</b><i>TBD</i>')}</div><div><div class="t">${quem}</div><div class="s"><span class="tag e">${esc(eq)}</span>${esc(compCurta(g))}${!g.jogado && pavCurto(g) ? ' · ' + esc(pavCurto(g)) : ''}${g.manual ? t(' · lançado pelo clube', ' · posted by the club') : ''}${g.disputa ? `<span class="dp">${t('Em disputa: ganhámos em campo, a Federação registou derrota de secretaria e o clube contestou', 'Under appeal: we won on the court, the federation recorded a forfeit loss and the club has appealed')}</span>` : g.atribuido ? (g.win ? t(' · vitória atribuída', ' · W by forfeit') : t(' · derrota atribuída, ganhámos em campo', ' · forfeit L, we won on the court')) : ''}${atrasado ? t(` · estava marcado para ${fdata(g.data).d} ${fdata(g.data).mes}`, ` · originally ${fdata(g.data).mes} ${fdata(g.data).d}`) : ''}</div></div>${dir}</button>${yt}`;
 }
 
 /* ---------- patrocinador (ecrã inicial, por baixo do jogo em destaque) ---------- */
@@ -274,20 +280,30 @@ function tabelaClas(c) {
       return `<tr${l.nos ? ' class="nos"' : ''}><td class="p">${esc(l.p)}</td><td class="l">${logoSrc(k) ? `<img src="${logoSrc(k)}" alt="" loading="lazy">` : ''}</td><th scope="row" class="n">${esc(l.nos ? curto(l.nome) : l.nome)}</th><td>${esc(l.j)}</td><td>${esc(l.v)}</td><td>${esc(l.d)}</td><td>${l.dif > 0 ? '+' : ''}${esc(l.dif)}</td><td class="pts">${esc(l.pts)}</td></tr>`; }).join('')
     + '</tbody></table>';
 }
+const disputas = eq => G.filter(g => g.disputa && g.eq === eq);
+// A tabela é a da Federação, tal como ela a publica; a nota diz o que muda se a decisão for revertida.
+function notaDisputa(eq, c) {
+  const js = disputas(eq).filter(g => (g.fase || '') === (c.fase || '')), nos = c.linhas.find(l => l.nos);
+  if (!js.length || !nos) return '';
+  const v = nos.v + js.length, d = Math.max(0, nos.d - js.length), adv = js.map(g => g.disputa.adv).join(', ');
+  return `<div class="clnota dp">${t(`Esta tabela conta uma derrota de secretaria com o ${adv} que o clube contestou. Em campo, o Atlético ganhou. Se a decisão for revertida, fica com ${d ? `${v} vitórias e ${d} derrotas` : `${v} vitórias em ${nos.j} jogos`}.`,
+    `This table includes a forfeit loss to ${adv} that the club has appealed. Atlético won on the court. If the ruling is overturned, the record becomes ${v}–${d}.`)}</div>`;
+}
 function htmlClas(eq) {
   const cs = clasDe(eq);
   if (!cs.length) return '';
   const atual = cs[cs.length - 1], antes = cs.slice(0, -1).reverse();
-  return `<h2>${t('Classificação', 'Standings')} <small class="fase">${esc(faseTxt(atual.fase))}</small></h2>${tabelaClas(atual)}`
-    + antes.map(c => `<details class="clant"><summary>${esc(faseTxt(c.fase))}</summary>${tabelaClas(c)}</details>`).join('')
+  return `<h2>${t('Classificação', 'Standings')} <small class="fase">${esc(faseTxt(atual.fase))}</small></h2>${tabelaClas(atual)}${notaDisputa(eq, atual)}`
+    + antes.map(c => `<details class="clant"${notaDisputa(eq, c) ? ' open' : ''}><summary>${esc(faseTxt(c.fase))}</summary>${tabelaClas(c)}${notaDisputa(eq, c)}</details>`).join('')
     + `<div class="clnota">${t('Vitória vale 2 pontos, derrota 1. Classificação da FPB.', '2 points for a win, 1 for a loss. Source: Portuguese Basketball Federation.')}</div>`;
 }
 function renderEquipa() {
   $('teamChips').innerHTML = EQUIPAS.map(e => `<button class="chip ${e.id === eqAtual ? 'on' : ''}" type="button" role="tab" aria-selected="${e.id === eqAtual}" data-eq="${e.id}">${esc(e.nome)}</button>`).join('');
   const e = EQ[eqAtual], n = numeros(eqAtual);
   const todos = G.filter(g => g.eq === eqAtual);
-  const forma = n.forma.map(g => `<i class="${g.win ? 'v' : 'd'}" title="${esc(g.adv)} ${g.nos}–${g.eles}">${g.win ? t('V', 'W') : t('D', 'L')}</i>`).join('');
+  const forma = n.forma.map(g => `<i class="${g.win ? 'v' : 'd'}" title="${esc(g.disputa ? g.disputa.adv + t(': vitória em campo, em disputa', ': won on the court, under appeal') : g.adv + ' ' + g.nos + '–' + g.eles)}">${g.win ? t('V', 'W') : t('D', 'L')}</i>`).join('');
   let h = `<div class="team"><div><h3>${esc(e.nome)}</h3><div class="sub">${esc(e.liga)}</div></div><div class="rec">${n.v}–${n.d}<small>${t('vitórias–derrotas', 'W–L record')}</small></div>${n.n ? `<div class="form">${t('Últimos jogos', 'Last 5')} ${forma}</div>` : ''}</div>`;
+  disputas(eqAtual).forEach(g => { const f = fdata(g.data); h += `<div class="dpbox"><b>${t('1 vitória em disputa', '1 win under appeal')}</b>${t(`Ganhámos em campo ao ${g.disputa.adv}, a ${f.d} ${f.mes}. A Federação registou derrota de secretaria (20–0) e o clube contestou. Enquanto não há decisão, a app conta o jogo como vitória.`, `We beat ${g.disputa.adv} on the court on ${f.mes} ${f.d}. The federation recorded a 20–0 forfeit loss and the club has appealed. Until there’s a ruling, the app counts it as a win.`)}</div>`; });
   if (n.n) {
     const tiles = [];
     const cl = clasDe(eqAtual).slice(-1)[0], nos = cl && cl.linhas.find(l => l.nos);
@@ -891,7 +907,7 @@ document.addEventListener('click', e => {
   const st = e.target.closest('[data-story]');
   if (st) { const g = st.dataset.g && G.find(x => x.id === st.dataset.g); S.eq = g ? g.eq : (st.dataset.eq || S.eq); S.modelo = st.dataset.story; S.jogo = g ? g.id : null; ir('stories'); return; }
   const r = e.target.closest('.row[data-g]');
-  if (r) { const g = G.find(x => x.id === r.dataset.g); if (!g) return; if (g.atribuido) { toast(t('Resultado atribuído: não tem story', 'Forfeit result: no story for this one')); return; } S.eq = g.eq; S.jogo = g.id; S.modelo = g.jogado ? 'vitoria' : 'diajogo'; ir('stories'); }
+  if (r) { const g = G.find(x => x.id === r.dataset.g); if (!g) return; if (g.disputa) { toast(t('Ganhámos em campo. A derrota de secretaria está em disputa.', 'We won on the court. The forfeit loss is under appeal.'), 4500); return; } if (g.atribuido) { toast(t('Resultado atribuído: não tem story', 'Forfeit result: no story for this one')); return; } S.eq = g.eq; S.jogo = g.id; S.modelo = g.jogado ? 'vitoria' : 'diajogo'; ir('stories'); }
 });
 $('sTeam').addEventListener('change', e => { S.eq = e.target.value; S.jogo = null; opcoesJogo(); desenhar(); });
 $('sGame').addEventListener('change', e => { S.jogo = e.target.value || null; desenhar(); });
