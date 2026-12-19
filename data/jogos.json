@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-18 21:54",
+ "atualizado": "2026-12-19 01:26",
  "epoca": "2026/2027",
  "jogos": [
   {
@@ -4935,38 +4935,6 @@
    "fase": "2ª Fase - F2G5"
   },
   {
-   "id": "425142",
-   "data": "2026-12-13",
-   "hora": "09:30",
-   "casa": "Atlético Clube Portugal",
-   "fora": "Alenquer Basket Clube",
-   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
-   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9141793385307.png",
-   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
-   "competicao": "Campeonato Distrital Sub 14 Masculinos",
-   "ptsCasa": 79,
-   "ptsFora": 24,
-   "periodos": [
-    [
-     25,
-     4
-    ],
-    [
-     16,
-     8
-    ],
-    [
-     21,
-     4
-    ],
-    [
-     17,
-     8
-    ]
-   ],
-   "fase": "2ª Fase - F2G8"
-  },
-  {
    "id": "424196",
    "data": "2026-12-13",
    "hora": "09:30",
@@ -4994,6 +4962,38 @@
     [
      12,
      19
+    ]
+   ],
+   "fase": "2ª Fase - F2G8"
+  },
+  {
+   "id": "425142",
+   "data": "2026-12-13",
+   "hora": "09:30",
+   "casa": "Atlético Clube Portugal",
+   "fora": "Alenquer Basket Clube",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9141793385307.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Distrital Sub 14 Masculinos",
+   "ptsCasa": 79,
+   "ptsFora": 24,
+   "periodos": [
+    [
+     25,
+     4
+    ],
+    [
+     16,
+     8
+    ],
+    [
+     21,
+     4
+    ],
+    [
+     17,
+     8
     ]
    ],
    "fase": "2ª Fase - F2G8"
@@ -6516,18 +6516,33 @@
      "nome": "Linces de Mafra",
      "sig": "LIN",
      "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_34191697063426.png",
-     "j": 6,
-     "v": 6,
+     "j": 7,
+     "v": 7,
      "d": 0,
      "fc": 0,
-     "pm": 504,
-     "ps": 250,
-     "dif": 254,
-     "pts": 12,
+     "pm": 585,
+     "ps": 307,
+     "dif": 278,
+     "pts": 14,
      "nos": false
     },
     {
      "p": 2,
+     "nome": "SIMECQ-B",
+     "sig": "SCQ",
+     "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_991737484055.png",
+     "j": 7,
+     "v": 2,
+     "d": 5,
+     "fc": 0,
+     "pm": 442,
+     "ps": 470,
+     "dif": -28,
+     "pts": 9,
+     "nos": false
+    },
+    {
+     "p": 3,
      "nome": "SL Benfica-B",
      "sig": "SLB",
      "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1271793981707.png",
@@ -6542,7 +6557,7 @@
      "nos": false
     },
     {
-     "p": 3,
+     "p": 4,
      "nome": "Basket de Loures",
      "sig": "NBL",
      "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_33191683490955.png",
@@ -6553,21 +6568,6 @@
      "pm": 261,
      "ps": 339,
      "dif": -78,
-     "pts": 8,
-     "nos": false
-    },
-    {
-     "p": 4,
-     "nome": "SIMECQ-B",
-     "sig": "SCQ",
-     "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_991737484055.png",
-     "j": 6,
-     "v": 2,
-     "d": 4,
-     "fc": 0,
-     "pm": 385,
-     "ps": 389,
-     "dif": -4,
      "pts": 8,
      "nos": false
     },
@@ -6684,6 +6684,21 @@
     },
     {
      "p": 6,
+     "nome": "Basket de Loures",
+     "sig": "NBL",
+     "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_33191683490955.png",
+     "j": 9,
+     "v": 3,
+     "d": 6,
+     "fc": 0,
+     "pm": 545,
+     "ps": 687,
+     "dif": -142,
+     "pts": 12,
+     "nos": false
+    },
+    {
+     "p": 7,
      "nome": "Atlético Clube Portugal",
      "sig": "ACP",
      "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
@@ -6698,7 +6713,7 @@
      "nos": true
     },
     {
-     "p": 7,
+     "p": 8,
      "nome": "Clube Nacional Natação",
      "sig": "NAC",
      "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1301734460394.png",
@@ -6713,33 +6728,18 @@
      "nos": false
     },
     {
-     "p": 8,
+     "p": 9,
      "nome": "Seixal SUPERVEDA",
      "sig": "SxC",
      "logo": "https://sav2.fpb.pt/old_uploads/CLU/CLU_3254_LOGO.png",
-     "j": 8,
+     "j": 9,
      "v": 2,
-     "d": 6,
+     "d": 7,
      "fc": 0,
-     "pm": 603,
-     "ps": 606,
-     "dif": -3,
-     "pts": 10,
-     "nos": false
-    },
-    {
-     "p": 9,
-     "nome": "Basket de Loures",
-     "sig": "NBL",
-     "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_33191683490955.png",
-     "j": 8,
-     "v": 2,
-     "d": 6,
-     "fc": 0,
-     "pm": 464,
-     "ps": 630,
-     "dif": -166,
-     "pts": 10,
+     "pm": 660,
+     "ps": 687,
+     "dif": -27,
+     "pts": 11,
      "nos": false
     },
     {
