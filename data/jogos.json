@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19 09:55",
+ "atualizado": "2026-12-19 13:10",
  "epoca": "2026/2027",
  "jogos": [
   {
@@ -4935,38 +4935,6 @@
    "fase": "2ª Fase - F2G5"
   },
   {
-   "id": "425142",
-   "data": "2026-12-13",
-   "hora": "09:30",
-   "casa": "Atlético Clube Portugal",
-   "fora": "Alenquer Basket Clube",
-   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
-   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9141793385307.png",
-   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
-   "competicao": "Campeonato Distrital Sub 14 Masculinos",
-   "ptsCasa": 79,
-   "ptsFora": 24,
-   "periodos": [
-    [
-     25,
-     4
-    ],
-    [
-     16,
-     8
-    ],
-    [
-     21,
-     4
-    ],
-    [
-     17,
-     8
-    ]
-   ],
-   "fase": "2ª Fase - F2G8"
-  },
-  {
    "id": "424196",
    "data": "2026-12-13",
    "hora": "09:30",
@@ -4994,6 +4962,38 @@
     [
      12,
      19
+    ]
+   ],
+   "fase": "2ª Fase - F2G8"
+  },
+  {
+   "id": "425142",
+   "data": "2026-12-13",
+   "hora": "09:30",
+   "casa": "Atlético Clube Portugal",
+   "fora": "Alenquer Basket Clube",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9141793385307.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Distrital Sub 14 Masculinos",
+   "ptsCasa": 79,
+   "ptsFora": 24,
+   "periodos": [
+    [
+     25,
+     4
+    ],
+    [
+     16,
+     8
+    ],
+    [
+     21,
+     4
+    ],
+    [
+     17,
+     8
     ]
    ],
    "fase": "2ª Fase - F2G8"
@@ -5039,7 +5039,28 @@
    "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
    "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/Maria_Pia_Sport_Clube1603547802.png",
    "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
-   "competicao": "Campeonato Distrital Sub 18 Masculinos"
+   "competicao": "Campeonato Distrital Sub 18 Masculinos",
+   "ptsCasa": 82,
+   "ptsFora": 31,
+   "periodos": [
+    [
+     18,
+     10
+    ],
+    [
+     21,
+     8
+    ],
+    [
+     25,
+     8
+    ],
+    [
+     18,
+     5
+    ]
+   ],
+   "fase": "2ª Fase - F2G5"
   },
   {
    "id": "414612",
@@ -6576,14 +6597,14 @@
      "nome": "Maria Pia",
      "sig": "MAR",
      "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/Maria_Pia_Sport_Clube1603547802.png",
-     "j": 5,
+     "j": 6,
      "v": 0,
-     "d": 5,
+     "d": 6,
      "fc": 0,
-     "pm": 153,
-     "ps": 455,
-     "dif": -302,
-     "pts": 5,
+     "pm": 184,
+     "ps": 537,
+     "dif": -353,
+     "pts": 6,
      "nos": false
     },
     {
@@ -6591,14 +6612,14 @@
      "nome": "Atlético Clube Portugal",
      "sig": "ACP",
      "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
-     "j": 2,
-     "v": 1,
+     "j": 3,
+     "v": 2,
      "d": 1,
      "fc": 0,
-     "pm": 73,
-     "ps": 71,
-     "dif": 2,
-     "pts": 3,
+     "pm": 155,
+     "ps": 102,
+     "dif": 53,
+     "pts": 5,
      "nos": true
     }
    ]
