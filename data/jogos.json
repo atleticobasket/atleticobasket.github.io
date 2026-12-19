@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-19 15:53",
+ "atualizado": "2026-12-19 19:00",
  "epoca": "2026/2027",
  "jogos": [
   {
@@ -4935,38 +4935,6 @@
    "fase": "2ª Fase - F2G5"
   },
   {
-   "id": "425142",
-   "data": "2026-12-13",
-   "hora": "09:30",
-   "casa": "Atlético Clube Portugal",
-   "fora": "Alenquer Basket Clube",
-   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
-   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9141793385307.png",
-   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
-   "competicao": "Campeonato Distrital Sub 14 Masculinos",
-   "ptsCasa": 79,
-   "ptsFora": 24,
-   "periodos": [
-    [
-     25,
-     4
-    ],
-    [
-     16,
-     8
-    ],
-    [
-     21,
-     4
-    ],
-    [
-     17,
-     8
-    ]
-   ],
-   "fase": "2ª Fase - F2G8"
-  },
-  {
    "id": "424196",
    "data": "2026-12-13",
    "hora": "09:30",
@@ -4994,6 +4962,38 @@
     [
      12,
      19
+    ]
+   ],
+   "fase": "2ª Fase - F2G8"
+  },
+  {
+   "id": "425142",
+   "data": "2026-12-13",
+   "hora": "09:30",
+   "casa": "Atlético Clube Portugal",
+   "fora": "Alenquer Basket Clube",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9141793385307.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Distrital Sub 14 Masculinos",
+   "ptsCasa": 79,
+   "ptsFora": 24,
+   "periodos": [
+    [
+     25,
+     4
+    ],
+    [
+     16,
+     8
+    ],
+    [
+     21,
+     4
+    ],
+    [
+     17,
+     8
     ]
    ],
    "fase": "2ª Fase - F2G8"
@@ -5805,18 +5805,33 @@
      "nome": "Estoril Basket",
      "sig": "EBC",
      "logo": "https://sav2.fpb.pt/old_uploads/CLU/CLU_2428_LOGO.png",
-     "j": 9,
-     "v": 5,
+     "j": 10,
+     "v": 6,
      "d": 4,
      "fc": 0,
-     "pm": 641,
-     "ps": 568,
-     "dif": 73,
-     "pts": 14,
+     "pm": 726,
+     "ps": 636,
+     "dif": 90,
+     "pts": 16,
      "nos": false
     },
     {
      "p": 4,
+     "nome": "ABA/IPCB",
+     "sig": "ABA",
+     "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/2620_1675810028.jpg",
+     "j": 10,
+     "v": 5,
+     "d": 5,
+     "fc": 0,
+     "pm": 718,
+     "ps": 690,
+     "dif": 28,
+     "pts": 15,
+     "nos": false
+    },
+    {
+     "p": 5,
      "nome": "Sporting Clube Marinhense",
      "sig": "SCM",
      "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_261700861687.png",
@@ -5831,33 +5846,18 @@
      "nos": false
     },
     {
-     "p": 5,
-     "nome": "ABA/IPCB",
-     "sig": "ABA",
-     "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/2620_1675810028.jpg",
-     "j": 9,
-     "v": 4,
-     "d": 5,
-     "fc": 0,
-     "pm": 630,
-     "ps": 650,
-     "dif": -20,
-     "pts": 13,
-     "nos": false
-    },
-    {
      "p": 6,
      "nome": "Chamusca BC",
      "sig": "CBC",
      "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_23021762176432.png",
-     "j": 9,
+     "j": 10,
      "v": 3,
-     "d": 6,
+     "d": 7,
      "fc": 0,
-     "pm": 645,
-     "ps": 726,
-     "dif": -81,
-     "pts": 12,
+     "pm": 713,
+     "ps": 811,
+     "dif": -98,
+     "pts": 13,
      "nos": false
     },
     {
@@ -5865,14 +5865,14 @@
      "nome": "União de Leiria",
      "sig": "UDL",
      "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_4401736171274.png",
-     "j": 9,
+     "j": 10,
      "v": 2,
-     "d": 7,
+     "d": 8,
      "fc": 0,
-     "pm": 545,
-     "ps": 669,
-     "dif": -124,
-     "pts": 11,
+     "pm": 585,
+     "ps": 757,
+     "dif": -172,
+     "pts": 12,
      "nos": false
     },
     {
