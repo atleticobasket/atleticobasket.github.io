@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20 15:56",
+ "atualizado": "2026-12-20 19:07",
  "epoca": "2026/2027",
  "jogos": [
   {
@@ -6587,14 +6587,14 @@
      "nome": "Salesianos Estoril",
      "sig": "SAL",
      "logo": "https://sav2.fpb.pt/old_uploads/CLU/CLU_3060_LOGO.png",
-     "j": 4,
-     "v": 3,
+     "j": 5,
+     "v": 4,
      "d": 1,
      "fc": 0,
-     "pm": 255,
-     "ps": 115,
-     "dif": 140,
-     "pts": 7,
+     "pm": 334,
+     "ps": 131,
+     "dif": 203,
+     "pts": 9,
      "nos": false
     },
     {
@@ -6629,6 +6629,21 @@
     },
     {
      "p": 4,
+     "nome": "Alenquer Basket Clube",
+     "sig": "ABC",
+     "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9141793385307.png",
+     "j": 5,
+     "v": 0,
+     "d": 5,
+     "fc": 0,
+     "pm": 117,
+     "ps": 361,
+     "dif": -244,
+     "pts": 5,
+     "nos": false
+    },
+    {
+     "p": 5,
      "nome": "Queluz-C",
      "sig": "CAQ",
      "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1901763134433.png",
@@ -6639,21 +6654,6 @@
      "pm": 116,
      "ps": 175,
      "dif": -59,
-     "pts": 4,
-     "nos": false
-    },
-    {
-     "p": 5,
-     "nome": "Alenquer Basket Clube",
-     "sig": "ABC",
-     "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9141793385307.png",
-     "j": 4,
-     "v": 0,
-     "d": 4,
-     "fc": 0,
-     "pm": 101,
-     "ps": 282,
-     "dif": -181,
      "pts": 4,
      "nos": false
     }
