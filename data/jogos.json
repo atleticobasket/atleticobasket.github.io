@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20 13:14",
+ "atualizado": "2026-12-20 15:56",
  "epoca": "2026/2027",
  "jogos": [
   {
@@ -5477,7 +5477,28 @@
    "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
    "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_36281675351494.png",
    "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
-   "competicao": "Campeonato Distrital Sub 16 Masculinos"
+   "competicao": "Campeonato Distrital Sub 16 Masculinos",
+   "ptsCasa": 81,
+   "ptsFora": 59,
+   "periodos": [
+    [
+     19,
+     21
+    ],
+    [
+     23,
+     12
+    ],
+    [
+     18,
+     17
+    ],
+    [
+     21,
+     9
+    ]
+   ],
+   "fase": "2ª Fase - F2G8"
   },
   {
    "id": "421404",
@@ -6740,6 +6761,21 @@
    "linhas": [
     {
      "p": 1,
+     "nome": "Atlético Clube Portugal",
+     "sig": "ACP",
+     "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+     "j": 7,
+     "v": 6,
+     "d": 1,
+     "fc": 0,
+     "pm": 502,
+     "ps": 356,
+     "dif": 146,
+     "pts": 13,
+     "nos": true
+    },
+    {
+     "p": 2,
      "nome": "Alenquer Basket Clube",
      "sig": "ABC",
      "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9141793385307.png",
@@ -6754,33 +6790,18 @@
      "nos": false
     },
     {
-     "p": 2,
-     "nome": "Atlético Clube Portugal",
-     "sig": "ACP",
-     "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
-     "j": 6,
-     "v": 5,
-     "d": 1,
-     "fc": 0,
-     "pm": 421,
-     "ps": 297,
-     "dif": 124,
-     "pts": 11,
-     "nos": true
-    },
-    {
      "p": 3,
      "nome": "União Mira Sintra",
      "sig": "SIN",
      "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_36281675351494.png",
-     "j": 6,
+     "j": 7,
      "v": 4,
-     "d": 2,
+     "d": 3,
      "fc": 0,
-     "pm": 433,
-     "ps": 289,
-     "dif": 144,
-     "pts": 10,
+     "pm": 492,
+     "ps": 370,
+     "dif": 122,
+     "pts": 11,
      "nos": false
     },
     {
@@ -6788,14 +6809,14 @@
      "nome": "Academia do Lumiar-B",
      "sig": "ACA",
      "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9531736592313.jpg",
-     "j": 6,
-     "v": 3,
+     "j": 7,
+     "v": 4,
      "d": 3,
      "fc": 0,
-     "pm": 349,
-     "ps": 389,
-     "dif": -40,
-     "pts": 9,
+     "pm": 457,
+     "ps": 441,
+     "dif": 16,
+     "pts": 11,
      "nos": false
     },
     {
@@ -6818,14 +6839,14 @@
      "nome": "NBA",
      "sig": "NBA",
      "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/3340_1667931919.jpg",
-     "j": 6,
+     "j": 7,
      "v": 0,
-     "d": 6,
+     "d": 7,
      "fc": 0,
-     "pm": 249,
-     "ps": 550,
-     "dif": -301,
-     "pts": 6,
+     "pm": 301,
+     "ps": 658,
+     "dif": -357,
+     "pts": 7,
      "nos": false
     }
    ]
@@ -6932,6 +6953,36 @@
     },
     {
      "p": 2,
+     "nome": "SL Benfica-B",
+     "sig": "SLB",
+     "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1271793981707.png",
+     "j": 6,
+     "v": 4,
+     "d": 2,
+     "fc": 0,
+     "pm": 450,
+     "ps": 291,
+     "dif": 159,
+     "pts": 10,
+     "nos": false
+    },
+    {
+     "p": 3,
+     "nome": "Basket de Loures",
+     "sig": "NBL",
+     "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_33191683490955.png",
+     "j": 7,
+     "v": 2,
+     "d": 5,
+     "fc": 0,
+     "pm": 299,
+     "ps": 408,
+     "dif": -109,
+     "pts": 9,
+     "nos": false
+    },
+    {
+     "p": 4,
      "nome": "SIMECQ-B",
      "sig": "SCQ",
      "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_991737484055.png",
@@ -6943,36 +6994,6 @@
      "ps": 470,
      "dif": -28,
      "pts": 9,
-     "nos": false
-    },
-    {
-     "p": 3,
-     "nome": "SL Benfica-B",
-     "sig": "SLB",
-     "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_1271793981707.png",
-     "j": 5,
-     "v": 3,
-     "d": 2,
-     "fc": 0,
-     "pm": 381,
-     "ps": 253,
-     "dif": 128,
-     "pts": 8,
-     "nos": false
-    },
-    {
-     "p": 4,
-     "nome": "Basket de Loures",
-     "sig": "NBL",
-     "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_33191683490955.png",
-     "j": 6,
-     "v": 2,
-     "d": 4,
-     "fc": 0,
-     "pm": 261,
-     "ps": 339,
-     "dif": -78,
-     "pts": 8,
      "nos": false
     },
     {
