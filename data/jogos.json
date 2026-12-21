@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-20 22:02",
+ "atualizado": "2026-12-21 01:51",
  "epoca": "2026/2027",
  "jogos": [
   {
@@ -6761,6 +6761,21 @@
    "linhas": [
     {
      "p": 1,
+     "nome": "Alenquer Basket Clube",
+     "sig": "ABC",
+     "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9141793385307.png",
+     "j": 7,
+     "v": 6,
+     "d": 1,
+     "fc": 0,
+     "pm": 533,
+     "ps": 302,
+     "dif": 231,
+     "pts": 13,
+     "nos": false
+    },
+    {
+     "p": 2,
      "nome": "Atlético Clube Portugal",
      "sig": "ACP",
      "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
@@ -6773,21 +6788,6 @@
      "dif": 146,
      "pts": 13,
      "nos": true
-    },
-    {
-     "p": 2,
-     "nome": "Alenquer Basket Clube",
-     "sig": "ABC",
-     "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9141793385307.png",
-     "j": 6,
-     "v": 5,
-     "d": 1,
-     "fc": 0,
-     "pm": 469,
-     "ps": 263,
-     "dif": 206,
-     "pts": 11,
-     "nos": false
     },
     {
      "p": 3,
@@ -6824,14 +6824,14 @@
      "nome": "UD Vilafranquense-B",
      "sig": "UDV",
      "logo": "https://sav2.fpb.pt/uploads/clubes/logotipo/Uniao_Desportiva_Vilafranquense1606349522.png",
-     "j": 6,
+     "j": 7,
      "v": 1,
-     "d": 5,
+     "d": 6,
      "fc": 0,
-     "pm": 277,
-     "ps": 410,
-     "dif": -133,
-     "pts": 7,
+     "pm": 316,
+     "ps": 474,
+     "dif": -158,
+     "pts": 8,
      "nos": false
     },
     {
