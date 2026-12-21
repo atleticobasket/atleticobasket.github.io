@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-21 07:48",
+ "atualizado": "2026-12-21 10:20",
  "epoca": "2026/2027",
  "jogos": [
   {
@@ -4935,38 +4935,6 @@
    "fase": "2ª Fase - F2G5"
   },
   {
-   "id": "425142",
-   "data": "2026-12-13",
-   "hora": "09:30",
-   "casa": "Atlético Clube Portugal",
-   "fora": "Alenquer Basket Clube",
-   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
-   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9141793385307.png",
-   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
-   "competicao": "Campeonato Distrital Sub 14 Masculinos",
-   "ptsCasa": 79,
-   "ptsFora": 24,
-   "periodos": [
-    [
-     25,
-     4
-    ],
-    [
-     16,
-     8
-    ],
-    [
-     21,
-     4
-    ],
-    [
-     17,
-     8
-    ]
-   ],
-   "fase": "2ª Fase - F2G8"
-  },
-  {
    "id": "424196",
    "data": "2026-12-13",
    "hora": "09:30",
@@ -4994,6 +4962,38 @@
     [
      12,
      19
+    ]
+   ],
+   "fase": "2ª Fase - F2G8"
+  },
+  {
+   "id": "425142",
+   "data": "2026-12-13",
+   "hora": "09:30",
+   "casa": "Atlético Clube Portugal",
+   "fora": "Alenquer Basket Clube",
+   "logoCasa": "https://sav2.fpb.pt/uploads/clubes/logotipo/Atletico_Clube_de_Portugal1629569954.png",
+   "logoFora": "https://sav2.fpb.pt/uploads/clubes/logotipo/CLU_9141793385307.png",
+   "pavilhao": "Pavilhão da Tapadinha - Engº Santos e Castro, Lisboa",
+   "competicao": "Campeonato Distrital Sub 14 Masculinos",
+   "ptsCasa": 79,
+   "ptsFora": 24,
+   "periodos": [
+    [
+     25,
+     4
+    ],
+    [
+     16,
+     8
+    ],
+    [
+     21,
+     4
+    ],
+    [
+     17,
+     8
     ]
    ],
    "fase": "2ª Fase - F2G8"
